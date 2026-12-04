@@ -1,0 +1,12 @@
+/* Abertura (sections/intro.js): carmim chapado que vira uma grade de blocos; a persona fica por cima, no lugar exato da do hero.
+   Só aparece com .is-intro (marcada pelo <head>, antes do primeiro quadro) ou .is-on (o JS assumiu). */
+.intro { display: none; }
+.is-intro .intro, .intro.is-on {
+  position: fixed; inset: 0; z-index: 250; display: grid; background: var(--red); cursor: pointer;
+  grid-template-columns: repeat(var(--cols, 12), 1fr); grid-template-rows: repeat(var(--rows, 8), 1fr);
+}
+.intro.is-split { background: none; }
+/* contorno da mesma cor: sem frestas de subpixel entre os blocos enquanto a grade está fechada */
+.intro i { background: var(--red); box-shadow: 0 0 0 1px var(--red); backface-visibility: hidden; }
+.intro__ava { position: fixed; pointer-events: none; }
+.intro__ava .persona { display: block; width: 100%; height: auto; }

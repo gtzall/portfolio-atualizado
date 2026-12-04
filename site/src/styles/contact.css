@@ -2,15 +2,14 @@
 
 /* ---------------- Contato ---------------- */
 .contact { position: relative; isolation: isolate; padding: 18vh var(--pad) 24px; overflow: hidden; }
-/* ref 25: céu granulado; o mesmo tratamento das outras fotos */
+/* rosácea gerada no Higgsfield, em multiply com o carmim fundo */
 .contact::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(circle at 50% 50%, transparent 0 1.1px, rgb(20 5 7 / .5) 1.4px) 0 0 / 4px 4px,
     linear-gradient(var(--ink) 0%, transparent 15%),
     linear-gradient(var(--red-deep), var(--red-deep)),
     url("/img/rose-bg.webp") right center / cover no-repeat;
-  background-blend-mode: normal, normal, multiply, normal;
+  background-blend-mode: normal, multiply, normal;
 }
 .contact__eye {
   position: absolute; right: var(--pad); top: 4vh; width: clamp(100px, 13vw, 200px);
@@ -19,7 +18,6 @@
 .contact__eye circle { fill: var(--blood-ink); stroke: none; }
 .contact__eye .lid { transform-box: fill-box; transform-origin: center; }
 .contact__title { margin: 0; font: 400 clamp(4rem, 13vw, 12rem)/.8 var(--f-goth); color: var(--cream); }
-.contact__title::after { display: none; } /* o olho da seção já faz esse papel */
 .contact__mail {
   display: inline-block; margin-top: 2vh; font: 800 clamp(1.4rem, 5.2vw, 5.6rem)/1 var(--f-sans); letter-spacing: -.045em;
   text-decoration: none; overflow-wrap: anywhere;

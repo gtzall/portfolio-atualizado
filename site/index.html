@@ -8,6 +8,15 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#d7192d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- prévia ao compartilhar o link (scripts/build-cover.mjs gera og.png). Pendente: trocar por URL absoluta quando o domínio existir -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gustavo Almeida, portfólio">
+  <meta property="og:description" content="Estudante de ADS na FIAP, construindo sistemas web da tela ao banco.">
+  <meta property="og:image" content="/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A persona do Gustavo, desenhada, num palco carmim.">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     // mesma regra de src/core/prefs.js, mas antes do CSS: nada anima enquanto os módulos carregam
     {
@@ -18,6 +27,9 @@
       if (stored ? stored === 'reduced' : matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-motion');
       // troca de idioma (src/core/i18n.js): a página recarrega já coberta pela cortina, que sai quando tudo montou
       try { if (sessionStorage.getItem('swap')) { root.classList.add('swapping'); root.dataset.swap = sessionStorage.getItem('swap-label') || ''; } } catch {}
+      // abertura da persona (src/sections/intro.js): uma vez por sessão, só para quem chega pelo topo; o carmim cobre antes do primeiro quadro
+      try { if (!sessionStorage.getItem('intro-seen') && !sessionStorage.getItem('swap') && !location.hash) root.classList.add('is-intro'); } catch {}
+      setTimeout(() => root.classList.remove('is-intro'), 6000);
       // se algum módulo falhar antes de levantar a cortina, ela sai sozinha: o idioma nunca prende a página
       setTimeout(() => root.classList.remove('swapping', 'swap-in'), 5000);
     }
@@ -27,6 +39,7 @@
 <body>
   <!-- Textos em português; data-en leva o inglês (src/core/i18n.js troca antes dos módulos lerem a página) -->
   <a class="skip" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
+  <div class="intro" data-intro aria-hidden="true"></div>
 
   <!-- Barra em vidro, sempre visível: a marca, a seção onde a pessoa está, o idioma e o menu (a navegação mora nele) -->
   <header class="pill glass" data-pill>
@@ -43,6 +56,8 @@
       <h1 id="hero-name" class="sr-only">Gustavo Almeida</h1>
       <div class="hero__stage" data-hero-stage>
         <div class="stage">
+          <div class="stage__photo" aria-hidden="true"><img src="/img/hero-bg-1920.webp" srcset="/img/hero-bg-960.webp 960w, /img/hero-bg-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+          <span class="stage__band" aria-hidden="true"></span>
           <div class="stage__ctrl">
             <button class="ctrl ctrl--pause" type="button" data-pause data-en="pause">pausar</button>
           </div>
@@ -110,62 +125,10 @@
         <h2 id="stack-title" class="stack__title sect-title" data-en="tools">ferramentas</h2>
         <div class="stack__lead">
           <p data-en="From the screen to the database: the languages I study at FIAP, what I use in my own projects and how I ship them.">Da tela ao banco: as linguagens que estudo na FIAP, o que uso nos meus projetos e como eu entrego.</p>
-          <p class="stack__note" data-en="Everything comes from my public GitHub repositories: each dot is a repository where the tool shows up.">Tudo sai dos meus repositórios públicos no GitHub: cada ponto é um repositório onde a ferramenta aparece.</p>
+          <p class="stack__note" data-en="Everything comes from my public GitHub repositories: each tag says where I used the tool.">Tudo sai dos meus repositórios públicos no GitHub: cada etiqueta diz onde usei a ferramenta.</p>
         </div>
       </header>
       <div class="shelves" data-shelves></div>
-    </section>
-
-    <!-- DESIGN: o Brand Project deste portfólio, montado como uma prancha (ref.: prancha de marca no Figma).
-         Marca, paleta, tipografia, persona e cartazes feitos com as imagens dele. Tudo em HTML e CSS, sem imagem de prancha. -->
-    <section id="design" class="design" aria-labelledby="design-title" data-tone="dark">
-      <header class="design__head">
-        <h2 id="design-title" class="sect-title" data-alt="marca" data-en-data-alt="brand">design</h2>
-        <p class="design__lead" data-en="Brand Project: the identity of this portfolio, designed by me. The gt mark, the carmine palette, the type and the posters made with my own images.">Brand Project: a identidade deste portfólio, desenhada por mim. A marca gt, a paleta carmim, a tipografia e os cartazes feitos com as minhas imagens.</p>
-      </header>
-      <div class="bp">
-          <figure class="bp__tile bp__tile--mark">
-            <figcaption data-en="mark">marca</figcaption>
-            <div class="bp__mark"><svg class="bp__orbit" viewBox="-120 -40 240 80" aria-hidden="true"><ellipse rx="112" ry="26" transform="rotate(-10)"/></svg><span aria-hidden="true">gt</span></div>
-          </figure>
-          <figure class="bp__tile bp__tile--inv">
-            <figcaption data-en="mark on carmine">marca no carmim</figcaption>
-            <div class="bp__mark bp__mark--inv"><span aria-hidden="true">gt</span></div>
-          </figure>
-          <figure class="bp__tile bp__tile--pal">
-            <figcaption data-en="palette">paleta</figcaption>
-            <ul class="bp__pal">
-              <li style="--c:var(--red)"><b data-en="carmine">carmim</b> #D7192D</li>
-              <li style="--c:var(--red-deep)"><b data-en="deep carmine">carmim fundo</b> #9A0F1F</li>
-              <li style="--c:var(--blood-ink)"><b data-en="ink">tinta</b> #240509</li>
-              <li style="--c:var(--cream)"><b data-en="paper">papel</b> #EFE4D6</li>
-            </ul>
-          </figure>
-          <figure class="bp__tile bp__tile--type">
-            <figcaption data-en="type">tipografia</figcaption>
-            <div class="bp__type">
-              <p><span class="bp__aa bp__aa--goth" aria-hidden="true">Aa</span>UnifrakturMaguntia <small data-en="titles and the mark">títulos e marca</small></p>
-              <p><span class="bp__aa" aria-hidden="true">Aa</span>Hanken Grotesk <small data-en="text and interface">texto e interface</small></p>
-            </div>
-          </figure>
-          <figure class="bp__tile bp__tile--per">
-            <figcaption data-en="persona, three faces of the rig">persona, três caras do rig</figcaption>
-            <div class="bp__per" data-design-faces></div>
-          </figure>
-          <figure class="bp__tile bp__tile--p1">
-            <figcaption data-en="poster">cartaz</figcaption>
-            <div class="bp__poster"><img src="/img/lights-bg.webp" alt="" loading="lazy"><p data-en="I design the interface">eu desenho a interface</p><span aria-hidden="true">gt</span></div>
-          </figure>
-          <figure class="bp__tile bp__tile--p2">
-            <figcaption data-en="poster">cartaz</figcaption>
-            <div class="bp__poster"><img src="/img/ruins-bg.webp" alt="" loading="lazy"><p data-en="and write the system">e escrevo o sistema</p><span aria-hidden="true">gt</span></div>
-          </figure>
-          <figure class="bp__tile bp__tile--p3">
-            <figcaption data-en="poster">cartaz</figcaption>
-            <div class="bp__poster"><img src="/img/medusa-bg.webp" alt="" loading="lazy"><p data-en="that makes it work">que faz ela funcionar</p><span aria-hidden="true">gt</span></div>
-          </figure>
-      </div>
-      <p class="pending" data-en="Pending: your other design pieces (logos, posters, social) for a gallery here.">Pendente: suas outras peças de design (marcas, cartazes, social) para uma galeria aqui.</p>
     </section>
 
     <!-- SOBRE: mesa de papel (ficha e texto). Formação, idioma e disponibilidade vêm do LinkedIn dele (dez. 2026). -->
@@ -204,8 +167,7 @@
       </div>
       <p class="contact__status" role="status" aria-live="polite"></p>
       <footer class="foot">
-        <p><span data-en="Guarulhos, SP, now">Guarulhos, SP, agora</span> <span data-clock>--:--</span></p>
-        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.13.">Protótipo v0.13.</span></p>
+        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.14.">Protótipo v0.14.</span></p>
         <button class="foot__motion" type="button" aria-pressed="false" data-motion-toggle data-en="reduce motion">reduzir movimento</button>
         <a href="#inicio" data-en="back to top">voltar ao topo</a>
       </footer>
@@ -224,7 +186,7 @@
         <ul class="menu__links">
           <li><a class="menu__link" href="#projetos" data-face="interested"><span class="menu__word" data-en="projects">projetos</span><small data-en="what I've built">o que eu construí</small></a></li>
           <li><a class="menu__link" href="#ferramentas" data-face="smirk"><span class="menu__word" data-en="tools">ferramentas</span><small data-en="what I build with">com o que eu construo</small></a></li>
-          <li><a class="menu__link" href="#design" data-face="surprised"><span class="menu__word">design</span><small data-en="brand project">brand project</small></a></li>
+          <li><a class="menu__link" href="#designs" data-face="surprised" data-panel aria-haspopup="dialog"><span class="menu__word">designs</span><small data-en="brand projects">brand projects</small></a></li>
           <li><a class="menu__link" href="#sobre" data-face="smile"><span class="menu__word" data-en="about">sobre</span><small data-en="who I am">quem eu sou</small></a></li>
           <li><a class="menu__link" href="#contato" data-face="happy"><span class="menu__word" data-en="contact">contato</span><small data-en="reach out">me chama</small></a></li>
         </ul>
@@ -251,6 +213,16 @@
       <form method="dialog"><button class="chip" type="submit" data-en="close">fechar</button></form>
     </div>
     <div data-case-body></div>
+  </dialog>
+
+  <!-- Designs: pranchas de marca (src/designs.js). Abre só pelo menu (ou /#designs), fora da rolagem da página -->
+  <dialog class="designs" id="designs" aria-labelledby="designs-title" data-lenis-prevent>
+    <div class="designs__top">
+      <h2 id="designs-title" class="designs__title">designs</h2>
+      <form method="dialog"><button class="chip" type="submit" data-en="close">fechar</button></form>
+    </div>
+    <nav class="designs__index" aria-label="Pranchas" data-en-aria-label="Boards" data-designs-index></nav>
+    <div data-designs-board></div>
   </dialog>
 
   <!-- Companheiro: mini avatar em vidro que reage ao que acontece na página (aparece depois do hero) -->

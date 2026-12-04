@@ -1,5 +1,5 @@
 // Ferramentas, tiradas dos repositórios públicos de github.com/gtzall (linguagens e package.json de cada um, nov. 2026).
-// "where" lista os repositórios onde a ferramenta aparece; o site desenha um ponto para cada um.
+// "where" lista os repositórios onde a ferramenta aparece; a etiqueta mostra o primeiro e quantos mais.
 // Nomes curtos: os projetos em destaque pelo nome, os outros pelo nome do repositório. t(pt, en): texto no idioma da página.
 import { t } from './core/i18n.js';
 

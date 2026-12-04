@@ -2,6 +2,7 @@
 // Uso: npm run assets
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,19 +15,33 @@ const src = (p) => path.join(root, p);
 const webp = { quality: 78, effort: 5 };
 
 // Camadas de colagem (referências enviadas pelo Gustavo). Licença a confirmar antes de publicar.
-// Só sai o que o site usa: manifesto (lights, ruins, medusa), projetos (flowers) e 404 (iris).
+// Só sai o que o site usa: manifesto (lights, ruins, medusa) e projetos (flowers).
 const layers = {
   lights: 'assets-src/refs/24.webp',
   flowers: 'assets-src/refs/3.png',
-  iris: 'assets-src/refs/20.webp',
   ruins: 'assets-src/refs/29.webp',
   medusa: 'assets-src/refs/30.webp',
 };
 // fundo de tela cheia: um arquivo por foto, no tamanho real da fonte (até 1600) e mais comprimido;
-// a retícula e o escurecimento por cima escondem a compressão
+// o escurecimento por cima esconde a compressão
 for (const [name, file] of Object.entries(layers)) {
-  // blur leve antes de comprimir: o grão da foto não comprime e some sob a retícula de qualquer jeito
+  // blur leve antes de comprimir: o grão da foto não comprime e some sob o escurecimento de qualquer jeito
   await sharp(src(file)).resize({ width: 1600, withoutEnlargement: true }).blur(0.9).webp({ quality: 58, effort: 6 }).toFile(path.join(out, `${name}-bg.webp`));
+}
+// palco do hero: a cena gerada no Higgsfield (assets-src/higgsfield/hero.png) quando existir;
+// até lá, a colagem 23 (rosas e azulejo), a única peça dele que o site ainda não usava
+const heroSrc = existsSync(src('assets-src/higgsfield/hero.png')) ? 'assets-src/higgsfield/hero.png' : 'assets-src/refs/23.webp';
+// já sai em cinza (o palco multiplica pelo carmim), com blur leve que o duotom esconde, e em duas larguras: o celular baixa a de 960
+for (const w of [960, 1920]) {
+  await sharp(src(heroSrc)).resize({ width: w, withoutEnlargement: true }).grayscale().blur(0.6).webp({ quality: 56, effort: 6 }).toFile(path.join(out, `hero-bg-${w}.webp`));
+}
+// faixa de Ferramentas (27, óculos com código) e 404 (25, nuvens): fundo, mesmo tratamento das camadas acima
+for (const [name, file] of Object.entries({ glasses: 'assets-src/refs/27.webp', clouds: 'assets-src/refs/25.webp' })) {
+  await sharp(src(file)).resize({ width: 1600, withoutEnlargement: true }).blur(0.6).webp({ quality: 62, effort: 6 }).toFile(path.join(out, `${name}-bg.webp`));
+}
+// cartazes da prancha de design (página Designs): peças dele que o resto do site não usa
+for (const [name, file] of Object.entries({ paradise: 'assets-src/refs/26.webp', cross: 'assets-src/refs/28.webp', roses: 'assets-src/refs/22.webp' })) {
+  await sharp(src(file)).resize({ width: 900, withoutEnlargement: true }).webp(webp).toFile(path.join(out, `${name}-poster.webp`));
 }
 // mancha de tinta do sobre (about.css): textura em multiply, não fundo de tela cheia, então só a de 960
 await sharp(src('assets-src/refs/11.webp')).resize({ width: 960, withoutEnlargement: true }).webp(webp).toFile(path.join(out, 'ink-960.webp'));

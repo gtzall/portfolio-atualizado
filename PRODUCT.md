@@ -14,7 +14,7 @@ brand (portfólio: o design é o produto).
 Mostrar o Gustavo (18 anos, ADS na FIAP, front-end e direção visual, rumo ao full-stack) como alguém que desenha a interface e escreve o sistema. O site é a prova: ele precisa ser memorável, rápido e funcionar. Os projetos (SADEC, QuizMaster, Garimpário, Conecta Campus) são o conteúdo central.
 
 ## Brand personality
-Autoral, noturno, gótico-romântico com humor. Um personagem (o avatar que ele desenhou) apresenta o site como numa visual novel: reage, fala, dorme, se irrita. Carmim como superfície, tinta puxada para o vinho, papel creme, retícula de impressão, blackletter, estrelas de 4 pontas, correntes.
+Autoral, noturno, gótico-romântico com humor. Um personagem (o avatar que ele desenhou) apresenta o site como numa visual novel: reage, fala, dorme, se irrita. Carmim como superfície, tinta puxada para o vinho, papel creme, fotos autorais em duotom carmim, blackletter, estrelas de 4 pontas, correntes.
 
 ## Anti-references
 - Template de SaaS: cards idênticos, gradiente decorativo, hero com número grande.

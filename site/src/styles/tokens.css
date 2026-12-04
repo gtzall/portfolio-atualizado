@@ -26,6 +26,9 @@
 
   --pad: clamp(16px, 2.4vw, 36px);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+  /* cartão base de papel (órbita do hero, ferramentas): creme, canto de 3px, sombra macia e um leve giro por --r */
+  --card-radius: 3px;
+  --card-shadow: 0 16px 26px -15px rgb(36 5 9 / .85);
   --t-micro: 160ms;
   --strip-h: 158px;
 }

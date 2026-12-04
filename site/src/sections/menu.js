@@ -84,7 +84,7 @@ export function initMenu() {
     removeEventListener('pointermove', look);
     persona.pause();
     persona.setFace('neutral', 0);
-    if (!$('#case').open) lenis?.start();
+    if (!$('dialog[open]')) lenis?.start(); // estudo de caso ou Designs abertos seguram a rolagem
   });
 
   btn.addEventListener('click', open);
@@ -93,12 +93,18 @@ export function initMenu() {
   // atalho M: abre e fecha (fora de campos de texto e sem outro diálogo aberto)
   addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() !== 'm' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    if (e.target.closest('input, textarea, [contenteditable]') || $('#case').open) return;
+    if (e.target.closest('input, textarea, [contenteditable]') || $('#case').open || $('#designs').open) return;
     if (dlg.open) close(); else open();
   });
 
   $$('.menu__link', dlg).forEach((a) => {
-    a.addEventListener('click', (e) => { e.preventDefault(); close(a.hash); });
+    // data-panel: a seção não está na rolagem (Designs); o menu fecha e a página abre por cima
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!a.hasAttribute('data-panel')) { close(a.hash); return; }
+      close();
+      document.dispatchEvent(new CustomEvent('designs:open'));
+    });
     const face = () => !persona.busy && persona.setFace(a.dataset.face);
     a.addEventListener('pointerenter', face);
     a.addEventListener('focus', face);

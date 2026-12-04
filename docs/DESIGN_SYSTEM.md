@@ -1,4 +1,12 @@
-# DESIGN_SYSTEM — v0.9 "Carmim" (atual)
+# DESIGN_SYSTEM — v0.14 "Carmim" (atual)
+
+## v0.14: a persona abre o site, fotos no lugar dos pontos
+- **Abertura direto da persona** (`sections/intro.js`): carmim chapado, ela abre os olhos, olha para os lados, sorri de canto e uma grade de blocos (12×8; 6×10 no celular) vira em ondas a partir do rosto, revelando o hero com a persona já no mesmo lugar. Cerca de 2 s; clique, tecla ou toque acelera; uma vez por sessão e só para quem chega pelo topo; movimento reduzido vira um fade de 300 ms. Cada bloco vira uma vez só (nada pisca).
+- **Sem retícula**: os pontos saíram de todo o site (hero, fotos de fundo, menu, ferramentas, contato, 404, capa). No lugar, foto em cinza multiplicada pelo carmim cheio: o branco vira carmim, nunca rosa.
+- **Fotos por seção**: hero com colagem dele (ref 23, provisória até a cena do Higgsfield) e a faixa vertical vermelha das refs 21/31; ferramentas com os óculos de código (ref 27); 404 com o céu (ref 25); cartazes da página Designs com as refs 22, 26 e 28.
+- **Designs** saiu da rolagem e virou página em tela cheia pelo menu (`#designs`), montada de `src/designs.js`: uma prancha por projeto de marca.
+- **Limpeza**: órbita com 3 projetos publicados; estrela só nas aberturas (projetos e designs); ferramentas dizem onde ele usou (primeiro repositório e quantos mais) em vez de pontos; cartões de papel com o mesmo token (`--card-radius`, `--card-shadow`); o companheiro sai de cima de texto (vai para o canto livre quando a pose ou o scroll o põem sobre título, parágrafo ou etiqueta); relógio do rodapé removido.
+- **Compartilhar**: `og:image` 1200×630 (`public/og.png`, gerada por `scripts/build-cover.mjs`). Pendente: URL absoluta quando houver domínio.
 
 ## v0.9.1: revisão (critique 26/40, audit 14/20) e refs
 - **Sem marcas de design de IA**: rótulos em caixa-alta espaçada e mono saíram de nav, chips, filtros, cartões, interruptor, estudo de caso e rodapé (ficam na faixa do comp e no que é sistema); sem número nos cartões da órbita (não são sequência); sem ponto médio nos metadados; sem palavra solta em destaque no manifesto; sem fade de entrada nos saves (o preenchimento do nome é a revelação).

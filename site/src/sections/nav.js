@@ -67,7 +67,7 @@ function scrollFx() {
 /* ---------- Onde a pessoa está: nome da seção na barra e link marcado no menu ---------- */
 // o nome rola para cima ao trocar (o antigo sai, o novo entra por baixo)
 function spy() {
-  const here = $('[data-here]'), links = $$('.menu__link');
+  const here = $('[data-here]'), links = $$('.menu__link:not([data-panel])'); // Designs não está na rolagem
   const say = (text) => {
     if (here.textContent === text) return;
     if (reduced) { here.textContent = text; return; }

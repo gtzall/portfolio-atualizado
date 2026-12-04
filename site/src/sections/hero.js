@@ -1,4 +1,4 @@
-// Hero: palco carmim limpo, a persona no centro e os projetos em órbita em volta dela.
+// Hero: foto autoral em duotom carmim, a faixa vermelha das colagens dele, a persona no centro e três projetos em órbita.
 // A persona acompanha o scroll com o olhar e comemora o projeto clicado.
 // A órbita gira sozinha, freia quando um projeto recebe o cursor ou o foco, acelera com o scroll e gira no arrasto
 // (mouse ou dedo). "pausar" para tudo o que se mexe sozinho no palco, a persona inclusive. revealHero() é idempotente.
@@ -7,7 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$ } from '../core/dom.js';
 import { reduced, finePointer, lenis } from '../core/motion.js';
 import { heroPersona } from '../persona/instances.js';
-import { halftone } from '../fx/shader.js';
 import { PROJECTS } from '../projects.js';
 import { t } from '../core/i18n.js';
 
@@ -15,14 +14,15 @@ let heroDone = false; // a entrada já rodou?
 let heroOn = true; // hero visível? (órbita, luz e vida própria só trabalham com ele na tela)
 let paused = false; // botão "pausar": a vida própria do palco para inteira (WCAG 2.2.2)
 let loops = [];
-let shader = null;
 // spread: 0 = cartões juntos no centro (antes da entrada), 1 = órbita aberta; alpha: os cartões aparecem com ela
 const orbit = { spread: reduced ? 1 : 0, alpha: reduced ? 1 : 0 };
+// três projetos no ar giram no palco (com cinco, a órbita cobria o rosto no celular); a lista completa fica em Projetos
+const FEATURED = PROJECTS.filter((p) => p.live).slice(0, 3);
 
 /* ---------- Montagem: cartões da órbita ---------- */
 export function mountHeroArt() {
   // cada projeto vira um cartão de papel; o clique abre o estudo de caso (sections/work.js escuta data-case-open)
-  $('[data-orbit]').innerHTML = PROJECTS.map((p, i) => `<li>
+  $('[data-orbit]').innerHTML = FEATURED.map((p, i) => `<li>
     <button class="ocard" type="button" data-case-open="${p.id}" aria-haspopup="dialog" aria-label="${t('Abrir o projeto', 'Open the project')} ${p.name}" style="--r:${(i % 2 ? 1 : -1) * (3 + i)}deg">
       <img src="/img/${p.cover}${p.widths ? `-${p.widths[0]}` : ''}.webp" alt="" width="320" height="200" decoding="async">
       <span class="ocard__name" aria-hidden="true">${p.name}</span>
@@ -33,20 +33,21 @@ export function mountHeroArt() {
 export function initHero() {
   heroAmbient();
   pointerFx();
-  heroShader();
+  heroPhoto();
   heroOrbit();
   pauseSwitch();
 }
 
 /* ---------- Hero: entrada (sem intro: a persona já está lá, o resto do palco chega em volta dela) ---------- */
-export function revealHero() {
+// ava: false quando a abertura (sections/intro.js) já deixou a persona no lugar
+export function revealHero({ ava = true, delay = 0 } = {}) {
   if (heroDone) return;
   heroDone = true;
   if (reduced) return;
   // a fala de abertura já está escrita no HTML: quem chega lê na hora quem é e o que faz
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.hero__ava', { y: 40, autoAlpha: 0, duration: 1.1 }, 0)
-    .to(orbit, { spread: 1, duration: 1.6 }, 0.1)
+  const tl = gsap.timeline({ delay, defaults: { ease: 'expo.out' } });
+  if (ava) tl.from('.hero__ava', { y: 40, autoAlpha: 0, duration: 1.1 }, 0);
+  tl.to(orbit, { spread: 1, duration: 1.6 }, 0.1)
     .to(orbit, { alpha: 1, duration: 0.7, ease: 'power2.out' }, 0.1)
     .from('.orbit__path', { autoAlpha: 0, duration: 1 }, 0.4)
     .from('.stage__ctrl', { y: -16, autoAlpha: 0, duration: 0.8 }, 0.5)
@@ -196,7 +197,7 @@ function heroOrbit() {
     clearTimeout(back);
     if (i >= 0 && i !== captioned) {
       captioned = i;
-      typeVN(`${PROJECTS[i].name}: ${PROJECTS[i].line}`);
+      typeVN(`${FEATURED[i].name}: ${FEATURED[i].line}`);
     }
     if (i < 0 && captioned >= 0) back = setTimeout(() => { captioned = -1; typeVN(intro); }, 3000);
     if (i >= 0 && fromKeys) {
@@ -268,7 +269,7 @@ function heroOrbit() {
 }
 
 /* ---------- Pausar: tudo o que se mexe sozinho no palco para (WCAG 2.2.2) ---------- */
-// órbita, flutuação, retícula, a vida própria da persona (respiração, piscadas, olhadas)
+// órbita, flutuação, a vida própria da persona (respiração, piscadas, olhadas)
 // e o brilho que varre os botões. A persona avisa reactions.js pelo evento, para não ser religada ao rolar.
 function pauseSwitch() {
   const pause = $('[data-pause]');
@@ -278,27 +279,23 @@ function pauseSwitch() {
     pause.classList.toggle('is-paused', paused);
     document.documentElement.classList.toggle('fx-paused', paused);
     loops.forEach((l) => (paused || !heroOn ? l.pause() : l.play()));
-    shader?.pause?.(paused);
     document.dispatchEvent(new CustomEvent('hero:pause', { detail: { paused } }));
   });
 }
 
-/* ---------- Shader de retícula (21st.dev / Paper Shaders) no palco ---------- */
-function heroShader() {
-  const stage = $('.stage');
-  const canvas = document.createElement('canvas');
-  canvas.className = 'stage__shader';
-  canvas.setAttribute('aria-hidden', 'true');
-  stage.prepend(canvas);
-  // carmim no fundo; pontos do carmim escuro ao vermelho claro
-  shader = halftone(canvas, {
-    colors: ['#d7192d', '#9a0f1f', '#e8323f', '#ff7a7f'],
-    radius: 0.95,
-    intensity: 0.16,
-    grain: 0.05,
-    scale: 1.4,
-    still: reduced,
-    cursor: finePointer,
-  });
-  if (shader) stage.classList.add('has-shader');
+/* ---------- Foto do palco: parallax leve (cursor no desktop, scroll no celular); a foto em si não pulsa nem gira ---------- */
+function heroPhoto() {
+  if (reduced) return;
+  const img = $('.stage__photo img');
+  if (finePointer) {
+    const px = gsap.quickTo(img, 'xPercent', { duration: 1.6, ease: 'expo.out' });
+    const py = gsap.quickTo(img, 'yPercent', { duration: 1.6, ease: 'expo.out' });
+    addEventListener('pointermove', (e) => {
+      if (!heroOn) return;
+      px((e.clientX / innerWidth - 0.5) * -2.4);
+      py((e.clientY / innerHeight - 0.5) * -2.4);
+    }, { passive: true });
+  } else {
+    gsap.to(img, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
 }

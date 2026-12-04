@@ -13,7 +13,7 @@ export function initStack() {
     <ul class="shelf__tools">${l.tools.map((tool) => `<li class="tool" tabindex="0">
       <span class="tool__sym" aria-hidden="true">${tool.sym}</span>
       <span class="tool__name">${tool.name}</span>
-      <span class="tool__dots" aria-hidden="true">${'<i></i>'.repeat(tool.where.length)}</span>
+      <span class="tool__used" aria-hidden="true">${tool.where[0]}${tool.where.length > 1 ? ` +${tool.where.length - 1}` : ''}</span>
       <span class="tool__where">${tool.note ? `${tool.note}. ` : ''}${t('Em', 'In')} ${tool.all ?? `${plural(tool.where.length)}: ${tool.where.join(', ')}`}.</span>
     </li>`).join('')}</ul>
   </div>`).join('');
@@ -30,7 +30,6 @@ function shelvesIn() {
       .from($$('.tool', shelf), {
         y: -70, rotation: () => gsap.utils.random(-14, 14), autoAlpha: 0,
         duration: 0.9, ease: 'back.out(1.5)', stagger: 0.05,
-      }, 0.15)
-      .from($$('.tool__dots i', shelf), { scale: 0, duration: 0.3, stagger: 0.012, ease: 'back.out(3)' }, 0.5);
+      }, 0.15);
   });
 }

@@ -1,4 +1,4 @@
-/* 404: a página "perdido" (404.html), com a persona tonta sobre a foto da íris. */
+/* 404: a página "perdido" (404.html), com a persona tonta sobre o céu de nuvens (ref 25). */
 
 /* ---------------- 404 ---------------- */
 .nf {
@@ -8,9 +8,8 @@
 .nf::before {
   content: ""; position: absolute; inset: 0; z-index: -1; filter: saturate(.85);
   background:
-    radial-gradient(circle at 50% 50%, transparent 0 1.1px, rgb(20 5 7 / .5) 1.4px) 0 0 / 4px 4px,
     radial-gradient(90% 70% at 50% 40%, rgb(20 5 7 / .2), var(--ink)),
-    url("/img/iris-bg.webp") center / cover no-repeat;
+    url("/img/clouds-bg.webp") center / cover no-repeat;
 }
 .nf__ava { width: min(70vw, 360px); }
 .nf__title { color: var(--red-hi); }

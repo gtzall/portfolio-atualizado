@@ -4,11 +4,11 @@ import './styles.css';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { applyLang, finishSwap } from './core/i18n.js';
 import { initMotion, lenis } from './core/motion.js';
-import { initClock } from './core/clock.js';
 import { initPersonas } from './persona/instances.js';
 import { initPersonaReactions } from './persona/reactions.js';
 import { initTravel } from './persona/travel.js';
 import { mountHeroArt, initHero, revealHero } from './sections/hero.js';
+import { playIntro } from './sections/intro.js';
 import { initNav } from './sections/nav.js';
 import { initMenu } from './sections/menu.js';
 import { initManifesto } from './sections/manifesto.js';
@@ -28,7 +28,6 @@ if (new URLSearchParams(location.search).has('draft')) document.documentElement.
 // antes das fontes: o que não mede texto (o idioma primeiro: os outros módulos leem o texto já traduzido)
 applyLang();
 initMotion();
-initClock();
 initPersonas();
 mountHeroArt();
 
@@ -49,7 +48,7 @@ document.fonts.ready.then(() => {
   initMagnetic();
   initRevealTitles();
   initCursor();
-  revealHero();
+  playIntro(revealHero);
   ScrollTrigger.refresh();
   finishSwap(lenis); // veio de uma troca de idioma: volta ao mesmo ponto e levanta a cortina
 });

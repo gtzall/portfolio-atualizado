@@ -95,18 +95,18 @@ html:has(dialog[open]) .cursor { display: none; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   filter: saturate(.85) contrast(1.1) brightness(.62);
 }
-/* retícula: pontinhos escuros por cima, como impressão em offset; --bgph-veil escurece mais onde há texto miúdo */
+/* escurecimento por cima da foto; --bgph-veil escurece mais onde há texto miúdo */
 .bgph::after { content: ""; position: absolute; inset: 0; background:
-  radial-gradient(circle at 50% 50%, transparent 0 1.1px, rgb(20 5 7 / .55) 1.4px) 0 0 / 4px 4px,
   var(--bgph-veil, linear-gradient(transparent 0 0)),
   radial-gradient(120% 90% at 50% 50%, transparent 30%, var(--ink) 100%); }
 
-/* títulos de seção: góticos, minúsculos, com a estrela do comp */
+/* títulos de seção: góticos, minúsculos. A estrela do comp marca só as aberturas (projetos aqui, designs no design.css):
+   repetida em todo título ela vira enfeite */
 .sect-title {
   position: relative; width: fit-content; margin: 0;
   font: 400 clamp(4rem, 12vw, 11rem)/.8 var(--f-goth); letter-spacing: -.01em;
 }
-.sect-title::after {
+.work__title::after {
   content: ""; display: inline-block; width: .32em; aspect-ratio: 1; margin-left: .12em; vertical-align: .55em; background: var(--red);
   clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
 }
