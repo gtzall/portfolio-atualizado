@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Gustavo Almeida, portfolio">Gustavo Almeida, portfólio</title>
+  <meta name="description" content="Gustavo Almeida Rodrigues: estudante de ADS na FIAP, construindo sistemas web da tela ao banco." data-en-content="Gustavo Almeida Rodrigues: Systems Analysis and Development student at FIAP, building web systems from the screen to the database.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d7192d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // mesma regra de src/core/prefs.js, mas antes do CSS: nada anima enquanto os módulos carregam
+    {
+      const root = document.documentElement;
+      let stored = null;
+      try { stored = localStorage.getItem('motion'); } catch {}
+      root.classList.replace('no-js', 'js');
+      if (stored ? stored === 'reduced' : matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-motion');
+      // troca de idioma (src/core/i18n.js): a página recarrega já coberta pela cortina, que sai quando tudo montou
+      try { if (sessionStorage.getItem('swap')) { root.classList.add('swapping'); root.dataset.swap = sessionStorage.getItem('swap-label') || ''; } } catch {}
+      // se algum módulo falhar antes de levantar a cortina, ela sai sozinha: o idioma nunca prende a página
+      setTimeout(() => root.classList.remove('swapping', 'swap-in'), 5000);
+    }
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <!-- Textos em português; data-en leva o inglês (src/core/i18n.js troca antes dos módulos lerem a página) -->
+  <a class="skip" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
+
+  <!-- Barra em vidro, sempre visível: a marca, a seção onde a pessoa está, o idioma e o menu (a navegação mora nele) -->
+  <header class="pill glass" data-pill>
+    <a class="pill__logo" href="#inicio" aria-label="Gustavo Almeida, voltar ao início" data-en-aria-label="Gustavo Almeida, back to the top">gt</a>
+    <p class="pill__here" aria-hidden="true"><span data-here>início</span></p>
+    <button class="pill__lang" type="button" data-lang="en" aria-label="Ver o site em inglês" data-en-data-lang="pt" data-en-aria-label="View the site in Portuguese" data-en="PT">EN</button>
+    <button class="pill__menu" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" data-menu-open><span>menu</span><i aria-hidden="true"></i></button>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO: a persona no centro do palco carmim; os projetos orbitam em volta dela, em profundidade.
+         Passar o mouse num projeto faz ela olhar para ele; clicar abre o estudo de caso. -->
+    <section id="inicio" class="hero" aria-labelledby="hero-name" data-tone="dark">
+      <h1 id="hero-name" class="sr-only">Gustavo Almeida</h1>
+      <div class="hero__stage" data-hero-stage>
+        <div class="stage">
+          <div class="stage__ctrl">
+            <button class="ctrl ctrl--pause" type="button" data-pause data-en="pause">pausar</button>
+          </div>
+          <svg class="orbit__path" aria-hidden="true"><ellipse/></svg>
+          <ul class="orbit" data-orbit aria-label="Projetos em destaque" data-en-aria-label="Featured projects"></ul>
+          <div class="hero__ava" data-hero-ava></div>
+
+          <div class="vn" role="group" aria-labelledby="vn-line">
+            <p class="vn__name" aria-hidden="true">gustavo</p>
+            <p id="vn-line" class="vn__line is-done" data-en="hi! I'm gustavo. I build web systems from the screen to the database. these around me are my projects.">oi! eu sou o gustavo. construo sistemas web da tela ao banco. esses aqui em volta são meus projetos.</p>
+            <div class="vn__choices">
+              <a class="vn__choice" href="#projetos" data-en="see projects">ver projetos</a>
+              <a class="vn__choice" href="#contato" data-en="talk to me">falar comigo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <a class="logo" href="#inicio" aria-label="gt, início" data-en-aria-label="gt, home">
+          <svg class="logo__orbit" viewBox="-120 -40 240 80" aria-hidden="true"><ellipse rx="112" ry="26" transform="rotate(-10)"/></svg>
+          <span class="logo__gt" aria-hidden="true">gt</span>
+        </a>
+        <ul class="info">
+          <li data-en="Systems Analysis and Development at FIAP">ADS na FIAP</li>
+          <li data-en="18 years old">18 anos</li>
+          <li>Guarulhos, SP</li>
+        </ul>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO: frases presas ao scroll sobre as fotos de fundo (trocam a cada frase) -->
+    <section class="manifesto" aria-label="Como eu trabalho" data-en-aria-label="How I work" data-tone="dark">
+      <div class="manifesto__pin">
+        <div class="bgph manifesto__bg" aria-hidden="true"><img src="/img/lights-bg.webp" alt="" loading="lazy" data-step="0"><img src="/img/ruins-bg.webp" alt="" loading="lazy" data-step="1"><img src="/img/medusa-bg.webp" alt="" loading="lazy" data-step="2"></div>
+        <p class="manifesto__line" data-step="0" data-en="I design the interface">eu desenho a interface</p>
+        <p class="manifesto__line" data-step="1" data-en="and write the system">e escrevo o sistema</p>
+        <p class="manifesto__line" data-step="2" data-en="that makes it work">que faz ela funcionar</p>
+      </div>
+    </section>
+
+    <!-- PROJETOS: "saves" de jogo, montados de src/projects.js (repositórios públicos do GitHub) -->
+    <section id="projetos" class="work" aria-labelledby="work-title" data-tone="dark">
+      <div class="bgph work__bg" aria-hidden="true"><img src="/img/flowers-bg.webp" alt="" loading="lazy"></div>
+      <header class="work__head">
+        <h2 id="work-title" class="work__title sect-title" data-alt="saves" data-en="projects">projetos</h2>
+        <p class="work__count" aria-live="polite"><span data-count>05</span> <span data-en="projects">projetos</span></p>
+      </header>
+      <ol class="slots" data-slots></ol>
+      <div class="slot-preview" aria-hidden="true"><img src="/img/sadec-inicio-1280.webp" alt="" width="800" height="500" loading="lazy"></div>
+      <div class="dock" role="group" aria-label="Filtrar projetos" data-en-aria-label="Filter projects">
+        <div class="dock__filters" role="group" aria-label="Filtro" data-en-aria-label="Filter">
+          <button type="button" aria-pressed="true" data-filter="*" data-en="all">todos</button>
+          <button type="button" aria-pressed="false" data-filter="fullstack">full stack</button>
+          <button type="button" aria-pressed="false" data-filter="front" data-en="front end">front-end</button>
+          <button type="button" aria-pressed="false" data-filter="academico" data-en="academic">acadêmico</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FERRAMENTAS: tiradas dos repositórios públicos (src/stack.js), por camada, com um ponto por repositório onde aparecem. -->
+    <section id="ferramentas" class="stack" aria-labelledby="stack-title" data-tone="dark">
+      <header class="stack__head">
+        <h2 id="stack-title" class="stack__title sect-title" data-en="tools">ferramentas</h2>
+        <div class="stack__lead">
+          <p data-en="From the screen to the database: the languages I study at FIAP, what I use in my own projects and how I ship them.">Da tela ao banco: as linguagens que estudo na FIAP, o que uso nos meus projetos e como eu entrego.</p>
+          <p class="stack__note" data-en="Everything comes from my public GitHub repositories: each dot is a repository where the tool shows up.">Tudo sai dos meus repositórios públicos no GitHub: cada ponto é um repositório onde a ferramenta aparece.</p>
+        </div>
+      </header>
+      <div class="shelves" data-shelves></div>
+    </section>
+
+    <!-- DESIGN: o Brand Project deste portfólio, montado como uma prancha (ref.: prancha de marca no Figma).
+         Marca, paleta, tipografia, persona e cartazes feitos com as imagens dele. Tudo em HTML e CSS, sem imagem de prancha. -->
+    <section id="design" class="design" aria-labelledby="design-title" data-tone="dark">
+      <header class="design__head">
+        <h2 id="design-title" class="sect-title" data-alt="marca" data-en-data-alt="brand">design</h2>
+        <p class="design__lead" data-en="Brand Project: the identity of this portfolio, designed by me. The gt mark, the carmine palette, the type and the posters made with my own images.">Brand Project: a identidade deste portfólio, desenhada por mim. A marca gt, a paleta carmim, a tipografia e os cartazes feitos com as minhas imagens.</p>
+      </header>
+      <div class="bp">
+          <figure class="bp__tile bp__tile--mark">
+            <figcaption data-en="mark">marca</figcaption>
+            <div class="bp__mark"><svg class="bp__orbit" viewBox="-120 -40 240 80" aria-hidden="true"><ellipse rx="112" ry="26" transform="rotate(-10)"/></svg><span aria-hidden="true">gt</span></div>
+          </figure>
+          <figure class="bp__tile bp__tile--inv">
+            <figcaption data-en="mark on carmine">marca no carmim</figcaption>
+            <div class="bp__mark bp__mark--inv"><span aria-hidden="true">gt</span></div>
+          </figure>
+          <figure class="bp__tile bp__tile--pal">
+            <figcaption data-en="palette">paleta</figcaption>
+            <ul class="bp__pal">
+              <li style="--c:var(--red)"><b data-en="carmine">carmim</b> #D7192D</li>
+              <li style="--c:var(--red-deep)"><b data-en="deep carmine">carmim fundo</b> #9A0F1F</li>
+              <li style="--c:var(--blood-ink)"><b data-en="ink">tinta</b> #240509</li>
+              <li style="--c:var(--cream)"><b data-en="paper">papel</b> #EFE4D6</li>
+            </ul>
+          </figure>
+          <figure class="bp__tile bp__tile--type">
+            <figcaption data-en="type">tipografia</figcaption>
+            <div class="bp__type">
+              <p><span class="bp__aa bp__aa--goth" aria-hidden="true">Aa</span>UnifrakturMaguntia <small data-en="titles and the mark">títulos e marca</small></p>
+              <p><span class="bp__aa" aria-hidden="true">Aa</span>Hanken Grotesk <small data-en="text and interface">texto e interface</small></p>
+            </div>
+          </figure>
+          <figure class="bp__tile bp__tile--per">
+            <figcaption data-en="persona, three faces of the rig">persona, três caras do rig</figcaption>
+            <div class="bp__per" data-design-faces></div>
+          </figure>
+          <figure class="bp__tile bp__tile--p1">
+            <figcaption data-en="poster">cartaz</figcaption>
+            <div class="bp__poster"><img src="/img/lights-bg.webp" alt="" loading="lazy"><p data-en="I design the interface">eu desenho a interface</p><span aria-hidden="true">gt</span></div>
+          </figure>
+          <figure class="bp__tile bp__tile--p2">
+            <figcaption data-en="poster">cartaz</figcaption>
+            <div class="bp__poster"><img src="/img/ruins-bg.webp" alt="" loading="lazy"><p data-en="and write the system">e escrevo o sistema</p><span aria-hidden="true">gt</span></div>
+          </figure>
+          <figure class="bp__tile bp__tile--p3">
+            <figcaption data-en="poster">cartaz</figcaption>
+            <div class="bp__poster"><img src="/img/medusa-bg.webp" alt="" loading="lazy"><p data-en="that makes it work">que faz ela funcionar</p><span aria-hidden="true">gt</span></div>
+          </figure>
+      </div>
+      <p class="pending" data-en="Pending: your other design pieces (logos, posters, social) for a gallery here.">Pendente: suas outras peças de design (marcas, cartazes, social) para uma galeria aqui.</p>
+    </section>
+
+    <!-- SOBRE: mesa de papel (ficha e texto). Formação, idioma e disponibilidade vêm do LinkedIn dele (dez. 2026). -->
+    <section id="sobre" class="about" aria-labelledby="about-title">
+      <div class="about__inner">
+        <h2 id="about-title" class="about__title sect-title" data-alt="eu" data-en="about" data-en-data-alt="me">sobre</h2>
+        <figure class="idcard">
+          <span class="idcard__clip" aria-hidden="true"></span>
+          <div class="idcard__ava" data-about-ava role="img" aria-label="Avatar ilustrado do Gustavo" data-en-aria-label="Illustrated avatar of Gustavo"></div>
+          <figcaption>Gustavo, Guarulhos</figcaption>
+        </figure>
+        <div class="about__text">
+          <p class="about__lead" data-en="Hi, I'm Gustavo Almeida Rodrigues. I study Systems Analysis and Development at FIAP.">Oi, eu sou o Gustavo Almeida Rodrigues. Estudo Análise e Desenvolvimento de Sistemas na FIAP.</p>
+          <p data-en="I want to be a full stack developer: I care as much about the screen as about what runs behind it. In college and in my own projects I go through the interface, the API, the database and the deploy.">Quero ser full stack: gosto tanto da tela quanto do que roda por trás dela. Nos projetos da faculdade e nos meus, passo pela interface, pela API, pelo banco e pelo deploy.</p>
+          <p data-en="I like interfaces that feel handmade and systems that don't break.">Gosto de interfaces que parecem feitas à mão e de sistemas que não quebram.</p>
+          <dl class="about__facts">
+            <div><dt data-en="Studying">Formação</dt><dd data-en="Systems Analysis and Development at FIAP, finishing in 2028">Análise e Desenvolvimento de Sistemas na FIAP, conclusão em 2028</dd></div>
+            <div><dt data-en="Before">Antes</dt><dd data-en="Technical course in Systems Development at Escola Allyrio de Figueiredo, 2023 to 2025">Técnico em Desenvolvimento de Sistemas na Escola Allyrio de Figueiredo, 2023 a 2025</dd></div>
+            <div><dt data-en="English">Inglês</dt><dd data-en="Basic to intermediate">Básico a intermediário</dd></div>
+            <div><dt data-en="Looking for">Procuro</dt><dd data-en="A developer role: on site, hybrid or remote">Uma vaga em desenvolvimento: presencial, híbrida ou remota</dd></div>
+          </dl>
+          <p class="pending" data-en="Pending: a paragraph of yours, in first person, about what drives you.">Pendente: um parágrafo seu, em primeira pessoa, sobre o que te move.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="contact" aria-labelledby="contact-title" data-tone="dark">
+      <svg class="contact__eye" viewBox="0 0 96 48" aria-hidden="true"><g class="lid"><path d="M2 24C24-4 72-4 94 24 72 52 24 52 2 24Z"/><circle cx="48" cy="24" r="12"/></g></svg>
+      <h2 id="contact-title" class="contact__title sect-title" data-en="let's talk">vamos conversar</h2>
+      <a class="contact__mail" href="mailto:ogustavo.ctt@gmail.com">ogustavo.ctt@gmail.com</a>
+      <div class="contact__row">
+        <button class="chip" type="button" data-copy="ogustavo.ctt@gmail.com" data-en="copy email">copiar e-mail</button>
+        <a class="chip" href="https://www.linkedin.com/in/gustavo-almeida-rodrigues" target="_blank" rel="noopener">LinkedIn<span class="sr-only" data-en=" (opens in a new tab)"> (abre em nova aba)</span></a>
+        <a class="chip" href="https://github.com/gtzall" target="_blank" rel="noopener">GitHub<span class="sr-only" data-en=" (opens in a new tab)"> (abre em nova aba)</span></a>
+      </div>
+      <p class="contact__status" role="status" aria-live="polite"></p>
+      <footer class="foot">
+        <p><span data-en="Guarulhos, SP, now">Guarulhos, SP, agora</span> <span data-clock>--:--</span></p>
+        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.13.">Protótipo v0.13.</span></p>
+        <button class="foot__motion" type="button" aria-pressed="false" data-motion-toggle data-en="reduce motion">reduzir movimento</button>
+        <a href="#inicio" data-en="back to top">voltar ao topo</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Menu: painel carmim que abre em círculo a partir do botão; a persona grande olha para o link sob o cursor -->
+  <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+    <div class="menu__in">
+      <div class="menu__top">
+        <span class="menu__logo" aria-hidden="true">gt</span>
+        <p class="menu__hint" aria-hidden="true"><kbd>M</kbd> <span data-en="opens and closes">abre e fecha</span></p>
+        <button class="menu__close" type="button" data-menu-close><span data-en="close">fechar</span><i aria-hidden="true"></i></button>
+      </div>
+      <nav class="menu__nav" aria-label="Seções" data-en-aria-label="Sections">
+        <ul class="menu__links">
+          <li><a class="menu__link" href="#projetos" data-face="interested"><span class="menu__word" data-en="projects">projetos</span><small data-en="what I've built">o que eu construí</small></a></li>
+          <li><a class="menu__link" href="#ferramentas" data-face="smirk"><span class="menu__word" data-en="tools">ferramentas</span><small data-en="what I build with">com o que eu construo</small></a></li>
+          <li><a class="menu__link" href="#design" data-face="surprised"><span class="menu__word">design</span><small data-en="brand project">brand project</small></a></li>
+          <li><a class="menu__link" href="#sobre" data-face="smile"><span class="menu__word" data-en="about">sobre</span><small data-en="who I am">quem eu sou</small></a></li>
+          <li><a class="menu__link" href="#contato" data-face="happy"><span class="menu__word" data-en="contact">contato</span><small data-en="reach out">me chama</small></a></li>
+        </ul>
+      </nav>
+      <div class="menu__ava" data-menu-ava></div>
+      <div class="menu__foot">
+        <div class="menu__lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="pt" lang="pt-BR">Português</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+        </div>
+        <ul class="menu__social">
+          <li><a href="https://github.com/gtzall" target="_blank" rel="noopener">GitHub<span class="sr-only" data-en=" (opens in a new tab)"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/gustavo-almeida-rodrigues" target="_blank" rel="noopener">LinkedIn<span class="sr-only" data-en=" (opens in a new tab)"> (abre em nova aba)</span></a></li>
+          <li><a href="mailto:ogustavo.ctt@gmail.com" data-en="email">e-mail</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Estudo de caso: um diálogo só, preenchido com o projeto escolhido -->
+  <dialog class="case" id="case" aria-labelledby="case-title" data-lenis-prevent>
+    <div class="case__top">
+      <p class="case__ep" data-case-ep></p>
+      <form method="dialog"><button class="chip" type="submit" data-en="close">fechar</button></form>
+    </div>
+    <div data-case-body></div>
+  </dialog>
+
+  <!-- Companheiro: mini avatar em vidro que reage ao que acontece na página (aparece depois do hero) -->
+  <div class="buddy" data-buddy>
+    <p class="buddy__say" aria-hidden="true"></p>
+    <button class="buddy__btn" type="button" aria-label="Cutucar o avatar do Gustavo" data-en-aria-label="Poke Gustavo's avatar"><span class="buddy__ava" data-buddy-ava></span></button>
+  </div>
+  <div class="edgeblur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

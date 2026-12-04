@@ -1,0 +1,31 @@
+/* Tokens: paleta carmim (cor da cruz e das colagens do Gustavo), famílias tipográficas, espaçamento e tempos de movimento. */
+:root {
+  --red: #d7192d;       /* carmim: superfície principal, não só acento */
+  --red-hi: #f0414f;    /* destaque sobre tinta (5,2:1) e hover */
+  --red-lift: #e2283b;  /* luz do palco carmim */
+  --red-dim: #b5101f;   /* borda do palco carmim */
+  --red-deep: #9a0f1f;  /* fundo de texto pequeno em creme (6,8:1); creme sobre --red só em texto grande (4,1:1) */
+  --blood: #5e0b16;     /* traço e texto sobre papel */
+  --blood-ink: #240509; /* tinta: bordas, sombras duras */
+  --ink: #140507;       /* fundo escuro puxado para o vinho */
+  --ink-2: #200a0d;
+  --cream: #efe4d6;     /* papel dos adesivos, polaroids e recibo */
+  --bone: #f4ece7;
+  --muted: #c4a7a4;
+  --muted-hi: #d6bdb9;  /* texto miúdo sobre foto */
+  --line: rgb(239 228 214 / .2);
+  --paper: var(--cream);
+  --paper-hi: #fbf7ef;  /* papel da ficha (mais claro que a mesa) */
+  --paper-muted: #6b6158; /* texto secundário sobre papel (5,4:1) */
+  --steel: #8f9aa6;     /* clipe de metal */
+  --paper-ink: var(--blood-ink);
+
+  --f-goth: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --f-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --pad: clamp(16px, 2.4vw, 36px);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --t-micro: 160ms;
+  --strip-h: 158px;
+}

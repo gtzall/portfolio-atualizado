@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gustavo Almeida, protótipo visual v0.1</title>
+  <meta name="description" content="Protótipo visual do portfólio de Gustavo Almeida Rodrigues, estudante de ADS na FIAP.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- shortcut: Google Fonts via CDN só no protótipo; na produção, self-host com subset latin -->
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav">
+    <a class="nav__sig" href="#inicio" aria-label="Gustavo Almeida, início">Gustavo</a>
+    <nav aria-label="Seções">
+      <ul class="nav__list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li class="nav__dot" aria-hidden="true"></li>
+      </ul>
+    </nav>
+    <button class="nav__menu btn btn--ghost" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+  </header>
+
+  <dialog id="menu" class="menu" aria-label="Menu">
+    <form method="dialog"><button class="btn btn--ghost menu__close" type="submit">Fechar</button></form>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </dialog>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero" aria-labelledby="nome">
+      <canvas class="hero__dots" aria-hidden="true"></canvas>
+      <div class="wrap hero__inner">
+        <h1 id="nome" class="hero__name"><span>Gustavo</span><span>Almeida</span></h1>
+        <div class="hero__foot">
+          <p class="hero__lede">Estudante de Análise e Desenvolvimento de Sistemas na FIAP, em Guarulhos. Construo interfaces e sistemas de ponta a ponta, rumo ao desenvolvimento full-stack.</p>
+          <div class="dialogue" role="group" aria-labelledby="dialogue-q">
+            <p id="dialogue-q" class="dialogue__q">O que você quer ver primeiro?</p>
+            <div class="dialogue__choices">
+              <a class="btn btn--primary" href="#projetos">Ver projetos</a>
+              <a class="btn btn--ghost" href="#contato">Falar comigo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section wrap" aria-labelledby="sobre-t">
+      <h2 id="sobre-t" class="section__title reveal">Sobre</h2>
+      <div class="about">
+        <figure class="polaroid">
+          <div class="polaroid__photo pending" role="img" aria-label="Espaço para retrato de Gustavo, foto ainda não enviada">
+            <span class="pending__tag">Foto pendente</span>
+            <span class="pending__hint">Enviar retrato autorizado, vertical, boa luz</span>
+          </div>
+          <figcaption>Gustavo, Guarulhos</figcaption>
+        </figure>
+        <div class="about__text">
+          <p class="about__big">Sou Gustavo Almeida Rodrigues e estudo Análise e Desenvolvimento de Sistemas na FIAP.</p>
+          <p>Meu objetivo é atuar como desenvolvedor full-stack: entender o problema, desenhar a interface e fazer o sistema por trás dela funcionar.</p>
+          <p>Na Global Solution 2026, construí com mais três colegas o SADEC, um portal para uma rede de drones de entrega e cuidado.</p>
+          <p class="pending pending--text"><span class="pending__tag">Texto pendente</span> Um parágrafo seu, em primeira pessoa, sobre o que te move na programação e o que você quer construir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="section wrap" aria-labelledby="projetos-t">
+      <h2 id="projetos-t" class="section__title reveal">Projetos</h2>
+
+      <article class="project" aria-labelledby="p-sadec">
+        <figure class="project__media ht">
+          <img src="assets/inicio.webp" alt="Página inicial do SADEC: título, chamada para pedir uma entrega e o Drone Bot" width="1440" height="900" loading="lazy" decoding="async">
+        </figure>
+        <div class="project__body">
+          <p class="project__context">FIAP Global Solution 2026, equipe de quatro</p>
+          <h3 id="p-sadec" class="project__title">SADEC</h3>
+          <p class="project__summary">Portal web de uma rede de drones que leva órgãos para transplante, kits de emergência e remédios na frente de qualquer outra carga.</p>
+          <ul class="tags" aria-label="Tecnologias">
+            <li>HTML</li><li>CSS</li><li>JavaScript puro</li><li>Node-RED</li><li>node:test</li><li>ESLint</li>
+          </ul>
+          <button class="btn btn--ghost case-toggle" type="button" aria-expanded="false" aria-controls="case-sadec">Abrir estudo de caso</button>
+        </div>
+        <div id="case-sadec" class="case" inert>
+          <div class="case__inner">
+            <dl class="case__grid">
+              <div><dt>Problema</dt><dd>Cargas de saúde não podem esperar no trânsito. O portal simula uma operação em que órgãos, kits e remédios têm prioridade e as entregas comerciais sustentam a rede.</dd></div>
+              <div class="pending"><dt>Minha contribuição</dt><dd><span class="pending__tag">Pendente</span> O que foi seu: páginas, componentes, testes, apresentação.</dd></div>
+              <div><dt>Decisões</dt><dd>HTML, CSS e JavaScript sem frameworks. Mascote Drone Bot em SVG animado por CSS em vez de vídeo. Scripts que funcionam também abrindo o arquivo direto.</dd></div>
+              <div class="pending"><dt>Resultado</dt><dd><span class="pending__tag">Pendente</span> Nota, feedback da banca ou aprendizado principal.</dd></div>
+            </dl>
+            <div class="case__shots">
+              <img src="assets/central.png" alt="Central de operações do SADEC" loading="lazy" decoding="async" width="1440" height="900">
+              <img src="assets/rastreamento.png" alt="Tela de rastreamento de entrega do SADEC" loading="lazy" decoding="async" width="1440" height="900">
+            </div>
+            <p class="case__note">Projeto acadêmico: frota, pedidos e telemetria são fictícios.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="project project--empty pending" aria-label="Espaço para o próximo projeto">
+        <span class="pending__tag">Projeto pendente</span>
+        <p>Envie nome, link, imagem e o que você fez. Dois ou três projetos bem explicados bastam.</p>
+      </article>
+    </section>
+
+    <section id="stack" class="section wrap" aria-labelledby="stack-t">
+      <h2 id="stack-t" class="section__title reveal">Stack</h2>
+      <div class="stack">
+        <p class="stack__intro">Ferramentas comprovadas no repositório do SADEC. O que você usa fora dele entra depois da sua confirmação.</p>
+        <div class="receipt" role="group" aria-labelledby="receipt-t">
+          <p id="receipt-t" class="receipt__head">Recibo de ferramentas<br><span>Pedido SADEC, nov. 2026</span></p>
+          <dl class="receipt__lines">
+            <div><dt>HTML semântico</dt><dd>páginas</dd></div>
+            <div><dt>CSS responsivo</dt><dd>layout</dd></div>
+            <div><dt>JavaScript puro</dt><dd>interface</dd></div>
+            <div><dt>Node.js</dt><dd>servidor local</dd></div>
+            <div><dt>Node-RED</dt><dd>API do chatbot</dd></div>
+            <div><dt>node:test</dt><dd>testes</dd></div>
+            <div><dt>ESLint</dt><dd>qualidade</dd></div>
+            <div><dt>Docker</dt><dd>container</dd></div>
+            <div><dt>Railway</dt><dd>deploy</dd></div>
+          </dl>
+          <p class="receipt__total"><span>Itens fora do SADEC</span><span>a confirmar</span></p>
+          <p class="receipt__stamp" aria-hidden="true">Rascunho</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trajetoria" class="section wrap" aria-labelledby="traj-t">
+      <h2 id="traj-t" class="section__title reveal">Trajetória</h2>
+      <ol class="timeline">
+        <li class="pending">
+          <p class="timeline__when"><span class="pending__tag">Ano pendente</span></p>
+          <p class="timeline__what">Início de Análise e Desenvolvimento de Sistemas na FIAP</p>
+        </li>
+        <li>
+          <p class="timeline__when">Nov. 2026</p>
+          <p class="timeline__what">Global Solution: SADEC, portal de drones de entrega e cuidado, turma 1TDSPB</p>
+        </li>
+        <li class="timeline__next">
+          <p class="timeline__when">Próximo passo</p>
+          <p class="timeline__what">Primeira experiência como desenvolvedor full-stack</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contato" class="section wrap contact" aria-labelledby="contato-t">
+      <h2 id="contato-t" class="section__title reveal">Contato</h2>
+      <p class="contact__lead">Escreva para mim.</p>
+      <a class="contact__mail" href="mailto:ogustavo.ctt@gmail.com">ogustavo.ctt@gmail.com</a>
+      <div class="contact__actions">
+        <button class="btn btn--primary" type="button" data-copy="ogustavo.ctt@gmail.com">Copiar e-mail</button>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/gustavo-almeida-rodrigues" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+      <p class="contact__status" role="status" aria-live="polite"></p>
+      <p class="contact__place">Guarulhos, SP</p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <svg class="foot__sig" viewBox="0 0 620 140" role="img" aria-label="Assinatura de Gustavo">
+      <text x="10" y="105">Gustavo Almeida</text>
+    </svg>
+    <div class="foot__meta">
+      <p>© 2026 Gustavo Almeida Rodrigues</p>
+      <p>Protótipo visual v0.1, ainda não é o site final</p>
+      <button class="btn btn--ghost btn--sm" type="button" id="motion-toggle" aria-pressed="false">Movimento reduzido</button>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

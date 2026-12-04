@@ -1,0 +1,31 @@
+/* Base: reset, foco, seleção, utilitários (sr-only, skip, pending), grão e o corte de transições no modo reduzido. */
+*, *::before, *::after { box-sizing: border-box; }
+/* scroll-padding: âncoras e foco não param embaixo da nav em pílula */
+html { -webkit-text-size-adjust: 100%; background: var(--ink); scroll-padding-top: 96px; }
+body { margin: 0; color: var(--cream); background: var(--ink); font: 400 1rem/1.55 var(--f-sans); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; box-shadow: 0 0 0 5px var(--blood); }
+::selection { background: var(--red-deep); color: var(--cream); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 200; background: var(--cream); color: var(--ink); padding: 8px 12px; }
+.skip:focus { top: 12px; }
+.pending { outline: 1px dashed var(--red); outline-offset: 5px; color: var(--muted); }
+
+/* Grão de impressão sobre tudo (o comp é texturizado). Sem mix-blend-mode: a mistura numa camada de tela cheia
+   recompõe a página inteira a cada frame de scroll; opacidade baixa dá quase o mesmo grão. */
+.grain {
+  position: fixed; inset: 0; z-index: 150; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* no toque a tela é pequena e a GPU, modesta: o grão não paga o custo */
+@media (pointer: coarse) { .grain { display: none; } }
+
+/* ---------------- Movimento reduzido ---------------- */
+.no-motion *, .no-motion *::before, .no-motion *::after { transition-duration: 1ms !important; }
+
+/* recados "Pendente" só com ?draft */
+html:not(.draft) .pending { display: none; }

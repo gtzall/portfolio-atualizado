@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório da persona (dev)</title>
+<style>
+  body { margin: 0; background: #eedfcf; font: 14px/1.4 system-ui, sans-serif; color: #2a0718; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+  .stage { position: relative; aspect-ratio: 700/660; }
+  .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ref { opacity: 0; }
+  .controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 99px; border: 1px solid #631339; background: #fff8; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="stage"><img class="ref" src="/img/avatar-700.webp" alt=""><div data-p></div></div>
+  <div class="stage"><img src="/img/avatar-700.webp" alt=""></div>
+  <div class="controls" data-c></div>
+  <script type="module">
+    import { mountSprite, personaMarkup, createPersona, FACE_NAMES } from '/src/persona/persona.js';
+    mountSprite();
+    const host = document.querySelector('[data-p]');
+    host.innerHTML = personaMarkup();
+    const p = createPersona(host.querySelector('svg'));
+    window.persona = p;
+    const c = document.querySelector('[data-c]');
+    const btn = (t, fn) => { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; c.append(b); };
+    FACE_NAMES.forEach((n) => btn(n, () => p.setFace(n)));
+    ['poke', 'annoyed', 'dizzy', 'wink', 'yawn'].forEach((n) => btn('▶ ' + n, () => p.react(n)));
+    btn('falar', () => { p.talk(true); setTimeout(() => p.talk(false), 2500); });
+    btn('piscar', () => p.blink());
+    btn('sobrepor original', () => document.querySelector('.ref').style.opacity = document.querySelector('.ref').style.opacity === '0.5' ? '0' : '0.5');
+    host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); p.lookAt((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+  </script>
+</body>
+</html>

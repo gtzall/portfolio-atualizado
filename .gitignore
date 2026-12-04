@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.claude/
+# imagens de referência e fontes de arte: grandes, ficam fora do repositório
+refs/
+refs-lote01/
+refs-lote01.zip
+assets-src/

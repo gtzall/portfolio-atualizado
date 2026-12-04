@@ -1,0 +1,17 @@
+/* 404: a página "perdido" (404.html), com a persona tonta sobre a foto da íris. */
+
+/* ---------------- 404 ---------------- */
+.nf {
+  position: relative; isolation: isolate; min-height: 100svh; display: grid; place-content: center; justify-items: center;
+  gap: 18px; padding: 8vh var(--pad); text-align: center; overflow: hidden;
+}
+.nf::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; filter: saturate(.85);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 1.1px, rgb(20 5 7 / .5) 1.4px) 0 0 / 4px 4px,
+    radial-gradient(90% 70% at 50% 40%, rgb(20 5 7 / .2), var(--ink)),
+    url("/img/iris-bg.webp") center / cover no-repeat;
+}
+.nf__ava { width: min(70vw, 360px); }
+.nf__title { color: var(--red-hi); }
+.nf__text { max-width: 36ch; margin: 0 0 8px; color: var(--muted-hi); }

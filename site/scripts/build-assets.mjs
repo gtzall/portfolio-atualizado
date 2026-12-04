@@ -1,0 +1,68 @@
+// Gera os assets otimizados do site a partir de ../assets-src e ../prototype/assets.
+// Uso: npm run assets
+import sharp from 'sharp';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..', '..');
+const out = path.resolve(here, '..', 'public', 'img');
+await mkdir(out, { recursive: true });
+
+const src = (p) => path.join(root, p);
+const webp = { quality: 78, effort: 5 };
+
+// Camadas de colagem (referências enviadas pelo Gustavo). Licença a confirmar antes de publicar.
+// Só sai o que o site usa: manifesto (lights, ruins, medusa), projetos (flowers) e 404 (iris).
+const layers = {
+  lights: 'assets-src/refs/24.webp',
+  flowers: 'assets-src/refs/3.png',
+  iris: 'assets-src/refs/20.webp',
+  ruins: 'assets-src/refs/29.webp',
+  medusa: 'assets-src/refs/30.webp',
+};
+// fundo de tela cheia: um arquivo por foto, no tamanho real da fonte (até 1600) e mais comprimido;
+// a retícula e o escurecimento por cima escondem a compressão
+for (const [name, file] of Object.entries(layers)) {
+  // blur leve antes de comprimir: o grão da foto não comprime e some sob a retícula de qualquer jeito
+  await sharp(src(file)).resize({ width: 1600, withoutEnlargement: true }).blur(0.9).webp({ quality: 58, effort: 6 }).toFile(path.join(out, `${name}-bg.webp`));
+}
+// mancha de tinta do sobre (about.css): textura em multiply, não fundo de tela cheia, então só a de 960
+await sharp(src('assets-src/refs/11.webp')).resize({ width: 960, withoutEnlargement: true }).webp(webp).toFile(path.join(out, 'ink-960.webp'));
+
+// Rosácea gerada no Higgsfield (créditos do Gustavo); a faixa de baixo sai porque tem a marca d'água do plano free
+await sharp(src('assets-src/higgsfield/rose.png')).extract({ left: 0, top: 0, width: 2752, height: 1360 }).resize({ width: 1600 }).blur(0.6).webp({ quality: 62, effort: 6 }).toFile(path.join(out, 'rose-bg.webp'));
+
+// Capturas reais do SADEC
+for (const name of ['inicio', 'central', 'rastreamento']) {
+  const ext = name === 'inicio' ? 'webp' : 'png';
+  // 400: cartão da órbita do hero (até 196 px de largura em 2x)
+  for (const w of name === 'inicio' ? [400, 640, 1280] : [640, 1280]) {
+    await sharp(src(`prototype/assets/${name}.${ext}`)).resize({ width: w }).webp(webp).toFile(path.join(out, `sadec-${name}-${w}.webp`));
+  }
+}
+
+// Projetos do GitHub. QuizMaster e Garimpário: capturas provisórias de 800 px dos sites publicados
+// (trocar por prints em alta). Conecta Campus: prints do próprio repositório, recortados no topo.
+const shots = {
+  'quizmaster-inicio': ['assets-src/projetos/quizmaster-inicio.jpg', [400, 800]],
+  'garimpario-inicio': ['assets-src/projetos/garimpario-inicio.jpg', [400, 800]],
+  'conecta-inicio': ['assets-src/projetos/conecta-inicio.png', [400, 640, 1280]],
+  'conecta-locais': ['assets-src/projetos/conecta-locais.png', [640, 1280]],
+  'conecta-detalhes': ['assets-src/projetos/conecta-detalhes.png', [640, 1280]],
+};
+for (const [name, [file, widths]] of Object.entries(shots)) {
+  // recorte 16:10 do topo, na largura da fonte (as capturas provisórias têm 800 px, as do repositório 1280)
+  const { width: sw } = await sharp(src(file)).metadata();
+  const cw = Math.min(sw, 1280);
+  for (const w of widths) {
+    await sharp(src(file)).extract({ left: 0, top: 0, width: cw, height: Math.round(cw * 0.625) })
+      .resize({ width: w }).webp(webp).toFile(path.join(out, `${name}-${w}.webp`));
+  }
+}
+
+// O retrato real não é usado: o Gustavo aparece só pelo avatar (scripts/build-persona.mjs).
+// avatar-700.webp (scripts/build-avatar.mjs) só serve ao persona-lab.html, para comparar com o desenho original.
+
+console.log('assets ok ->', out);

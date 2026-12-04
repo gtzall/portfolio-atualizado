@@ -1,0 +1,17 @@
+/* Manifesto: seção alta com as frases presas no centro; no modo reduzido vira uma pilha estática. */
+
+/* ---------------- Manifesto ---------------- */
+.manifesto { position: relative; height: 220vh; }
+.manifesto__pin { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+.manifesto__bg img { opacity: 0; }
+.manifesto__bg img[data-step="0"] { opacity: 1; }
+.manifesto__line {
+  position: absolute; margin: 0; padding: 0 var(--pad); max-width: 14ch; text-align: center;
+  font: 800 clamp(2.8rem, 8.4vw, 8.6rem)/.88 var(--f-sans); letter-spacing: -.045em; text-transform: uppercase; text-wrap: balance;
+}
+/* duotone: as fotos dele passam a carmim e tinta (multiply sobre o cinza), como nos cartazes 21 e 31 */
+.manifesto__bg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); mix-blend-mode: multiply; }
+.manifesto__bg::after { z-index: 2; }
+.no-motion .manifesto { height: auto; }
+.no-motion .manifesto__pin { position: relative; height: auto; display: grid; gap: 18px; padding: 18vh 0; }
+.no-motion .manifesto__line { position: relative; }

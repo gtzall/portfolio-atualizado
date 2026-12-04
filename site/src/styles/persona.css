@@ -1,0 +1,34 @@
+/* Persona: o SVG do avatar (src/persona/persona.js) e o companheiro que viaja pela página. */
+
+/* ---------------- Persona (avatar vetorizado com rig de expressões, src/persona/persona.js) ---------------- */
+/* cada persona vira camada própria: respiração e pulo andam no compositor */
+.persona {
+  display: block; width: 100%; height: auto; aspect-ratio: 700 / 660; overflow: visible;
+  -webkit-tap-highlight-color: transparent; will-change: transform;
+}
+.hero__ava .persona, .idcard__ava .persona { cursor: pointer; }
+
+/* Persona viajante: sem bolha, o personagem solto na tela; posição, escala e inclinação vêm do JS (travel) */
+.buddy {
+  position: fixed; left: 0; top: 0; z-index: 88; width: clamp(92px, 10vw, 150px); pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity 400ms, visibility 0s 400ms; will-change: transform;
+}
+.buddy.is-on { opacity: 1; visibility: visible; transition: opacity 400ms; }
+.no-motion .buddy { left: auto; top: auto; right: 14px; bottom: 14px; width: 84px; }
+.buddy__btn {
+  pointer-events: auto; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 14px 18px rgb(20 5 7 / .45));
+}
+.buddy__btn:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 4px; border-radius: 50%; }
+.buddy__ava { display: block; width: 100%; pointer-events: none; transform-origin: 50% 90%; }
+/* balão: caixa de visual novel, como a do hero */
+.buddy__say {
+  position: absolute; bottom: 88%; right: 45%; width: max-content; max-width: 220px; margin: 0; padding: 8px 12px;
+  border: 2px solid var(--blood-ink); border-radius: 6px; background: var(--cream); color: var(--blood-ink); box-shadow: 4px 4px 0 var(--blood-ink);
+  font: 600 .82rem/1.25 var(--f-sans); opacity: 0; transform: translateY(8px) scale(.92); transform-origin: 100% 100%;
+  transition: opacity 250ms, transform 400ms var(--ease-out);
+}
+.buddy.is-left .buddy__say { right: auto; left: 45%; transform-origin: 0 100%; }
+.buddy__say.is-on { opacity: 1; transform: none; }
+.buddy__say:empty { display: none; }
+@media (max-width: 560px) { .no-motion .buddy { display: none; } }

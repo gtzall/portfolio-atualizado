@@ -1,0 +1,81 @@
+/* Menu em tela cheia (sections/menu.js): painel carmim fundo, links góticos grandes, a persona à direita,
+   idioma e redes no rodapé. O círculo de abertura é um clip-path animado pelo JS. */
+.menu {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 50%, rgb(20 5 7 / .28) 0 1.2px, transparent 1.6px) 0 0 / 6px 6px,
+    radial-gradient(70% 90% at 78% 70%, var(--red), var(--red-deep) 70%);
+}
+.menu::backdrop { background: transparent; }
+.menu__in {
+  height: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+  gap: 12px 4vw; padding: 14px var(--pad) 24px;
+}
+.menu__top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+.menu__logo { font: 400 2.2rem/1 var(--f-goth); }
+.menu__close {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 2px solid var(--cream); background: none; color: inherit; font: 600 .95rem/1 var(--f-sans); cursor: pointer;
+  transition: background var(--t-micro), color var(--t-micro);
+}
+.menu__close i { position: relative; width: 14px; height: 14px; }
+.menu__close i::before, .menu__close i::after {
+  content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; rotate: 45deg;
+}
+.menu__close i::after { rotate: -45deg; }
+.menu__close:hover, .menu__close:focus-visible { background: var(--cream); color: var(--red-deep); }
+
+.menu__links { align-self: center; list-style: none; margin: 0; padding: 0; display: grid; gap: 1vh; }
+.menu__link {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px;
+  color: inherit; text-decoration: none; overflow: hidden; padding-bottom: .06em;
+}
+.menu__word { display: inline-block; position: relative; overflow: hidden; font: 400 clamp(3.2rem, 8.4vw, 8rem)/1.08 var(--f-goth); }
+/* cada letra rola para cima e a cópia clara sobe por baixo, uma depois da outra (sections/menu.js divide as letras) */
+.menu__word .l { display: inline-block; position: relative; transition: translate 560ms var(--ease-out) calc(var(--i) * 24ms); }
+.menu__word .l::after { content: attr(data-l); position: absolute; left: 0; top: 100%; color: var(--paper-hi); }
+.menu__link:hover .l, .menu__link:focus-visible .l { translate: 0 -100%; }
+/* a seção onde a pessoa está ganha a estrela de quatro pontas antes da palavra */
+.menu__link[aria-current] .menu__word { padding-left: .62em; }
+.menu__link[aria-current] .menu__word::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: .42em; aspect-ratio: 1; translate: 0 -50%; background: var(--paper-hi);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+.menu__link small { font: 500 clamp(.9rem, 1.1vw, 1.05rem)/1.3 var(--f-sans); color: var(--muted-hi); }
+.menu__link small { transition: color var(--t-micro), translate 450ms var(--ease-out); }
+.menu__link:hover small, .menu__link:focus-visible small { color: var(--paper-hi); translate: 8px 0; }
+.menu__link:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+.menu.is-closing { pointer-events: none; }
+.menu__hint { margin: 0 auto 0 0; padding-left: 24px; font: 500 .9rem/1 var(--f-sans); color: var(--muted-hi); }
+.menu__hint kbd {
+  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; margin-right: 6px; border-radius: 6px;
+  border: 1.5px solid currentColor; border-bottom-width: 3px; font: 600 .85rem/1 var(--f-sans);
+}
+.menu__ava { grid-row: 2; grid-column: 2; align-self: end; position: relative; z-index: 0; justify-self: center; width: min(100%, 520px); }
+.menu__ava .persona { display: block; width: 100%; height: auto; max-height: 64vh; cursor: pointer; }
+
+.menu__foot {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  padding-top: 16px; border-top: 1px solid rgb(239 228 214 / .3);
+}
+.menu__lang { display: flex; gap: 6px; }
+.menu__lang button {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(239 228 214 / .5);
+  background: none; color: inherit; font: 600 .95rem/1 var(--f-sans); cursor: pointer;
+}
+.menu__lang button[aria-pressed="true"] { background: var(--cream); color: var(--red-deep); border-color: var(--cream); }
+.menu__social { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; }
+.menu__social a { display: inline-block; padding: 12px 0; color: inherit; font: 600 1rem/1 var(--f-sans); text-underline-offset: 6px; }
+.menu__social a:hover { color: var(--paper-hi); text-decoration-thickness: 2px; }
+
+@media (max-width: 760px) {
+  .menu__in { grid-template-columns: 1fr; }
+  .menu__hint { display: none; }
+  .menu__nav { grid-row: 2; }
+  .menu__links { align-self: start; margin-top: 2vh; position: relative; z-index: 1; }
+  .menu__link small { flex-basis: 100%; }
+  /* no celular a persona espia do canto, atrás dos links */
+  .menu__ava { position: absolute; right: -8%; bottom: 96px; width: 58vw; opacity: .9; }
+}

@@ -1,0 +1,52 @@
+/* Ferramentas: carmim fundo e as prateleiras por camada.
+   Cada ferramenta é uma etiqueta de papel com um ponto por repositório onde aparece (dados em src/stack.js). */
+
+.stack {
+  position: relative; isolation: isolate; overflow: clip; padding: 16vh var(--pad) 18vh;
+  background:
+    radial-gradient(circle at 50% 50%, rgb(36 5 9 / .28) 0 1.2px, transparent 1.5px) 0 0 / 6px 6px,
+    radial-gradient(120% 80% at 80% 0%, var(--red-dim), var(--red-deep) 60%);
+  color: var(--cream);
+}
+.stack__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: 9vh; }
+.stack__title { color: var(--cream); }
+.stack__title::after { background: var(--cream); }
+.stack__lead { max-width: 38ch; font: 500 clamp(1rem, 1.2vw, 1.15rem)/1.45 var(--f-sans); }
+.stack__lead p { margin: 0; }
+.stack__note { margin-top: 12px !important; font-size: .9rem; color: var(--muted-hi); }
+
+/* ---------------- Prateleiras ---------------- */
+.shelves { display: grid; gap: 8vh; }
+.shelf { --line: 1; position: relative; display: grid; grid-template-columns: minmax(130px, 15rem) 1fr; gap: 20px 28px; align-items: end; padding-bottom: 22px; }
+/* a tábua: cresce da esquerda quando a prateleira aparece */
+.shelf::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px;
+  background: var(--cream); box-shadow: 0 8px 0 -3px var(--blood-ink); transform: scaleX(var(--line)); transform-origin: 0 50%;
+}
+.shelf__name { margin: 0 0 6px; font: 400 clamp(2.2rem, 3.6vw, 3.4rem)/.9 var(--f-goth); }
+.shelf__tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tool {
+  position: relative; width: 118px; padding: 10px 10px 12px; border-radius: 3px; outline: none;
+  background: var(--cream); color: var(--blood-ink); box-shadow: 0 14px 22px -14px rgb(20 5 7 / .9);
+  rotate: var(--r, 0deg); transition: translate 300ms var(--ease-out), rotate 300ms var(--ease-out), box-shadow 300ms;
+}
+.tool:nth-child(3n + 1) { --r: 1.5deg; } .tool:nth-child(3n + 2) { --r: -1deg; } .tool:nth-child(3n) { --r: -2.2deg; }
+.tool__sym { display: block; font: 800 2.7rem/.9 var(--f-sans); letter-spacing: -.06em; color: var(--red-deep); }
+.tool__name { display: block; margin-top: 8px; font: 700 .86rem/1.15 var(--f-sans); }
+.tool__dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 10px; }
+.tool__dots i { width: 6px; height: 6px; border-radius: 1px; background: var(--blood-ink); }
+/* onde aparece: o leitor de tela lê sempre; na tela, aparece no hover ou no foco */
+.tool__where {
+  position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 10px); width: max-content; max-width: min(240px, 70vw);
+  padding: 10px 12px; border-radius: 4px; background: var(--ink); color: var(--cream); font: 500 .84rem/1.35 var(--f-sans);
+  translate: -50% 6px; opacity: 0; pointer-events: none; transition: opacity 200ms, translate 300ms var(--ease-out);
+}
+.tool:hover, .tool:focus-visible { z-index: 6; translate: 0 -8px; rotate: 0deg; box-shadow: 0 0 0 3px var(--cream), 0 22px 30px -14px rgb(20 5 7 / .9); }
+.tool:hover .tool__sym, .tool:focus-visible .tool__sym { color: var(--red); }
+.tool:is(:hover, :focus) .tool__where { opacity: 1; translate: -50% 0; }
+@media (max-width: 760px) {
+  .shelf { grid-template-columns: 1fr; }
+  .shelf__tools { gap: 10px; }
+  .tool { width: calc((100% - 20px) / 3); }
+  .tool__sym { font-size: 2.1rem; }
+}

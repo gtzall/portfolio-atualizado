@@ -1,0 +1,78 @@
+/* Design: o Brand Project do portfólio como prancha (marca, paleta, tipografia, persona, cartazes) sobre a tinta.
+   Cada peça é um quadro com o nome em cima, como numa prancha de Figma. */
+.design { position: relative; padding: 16vh var(--pad); background: var(--ink); color: var(--cream); }
+.design__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: 8vh; }
+.design__lead { max-width: 40ch; margin: 0; font: 500 clamp(1rem, 1.2vw, 1.15rem)/1.45 var(--f-sans); }
+
+.bp {
+  display: grid; gap: clamp(14px, 1.6vw, 24px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    "mark mark inv pal pal pal"
+    "mark mark typ typ per per"
+    "p1 p1 p2 p2 p3 p3";
+}
+.bp__tile { display: flex; flex-direction: column; gap: 8px; margin: 0; min-width: 0; }
+.bp__tile > figcaption { font: 600 .85rem/1 var(--f-sans); color: var(--muted); }
+.bp__tile > :not(figcaption) { flex: 1; border-radius: 6px; overflow: hidden; transition: translate 400ms var(--ease-out), box-shadow 400ms; }
+.bp__tile:hover > :not(figcaption) { translate: 0 -6px; box-shadow: 0 22px 34px -18px rgb(0 0 0 / .8); }
+.no-motion .bp__tile > :not(figcaption) { transition: none; }
+.bp__tile--mark { grid-area: mark; } .bp__tile--inv { grid-area: inv; } .bp__tile--pal { grid-area: pal; }
+.bp__tile--type { grid-area: typ; } .bp__tile--per { grid-area: per; }
+.bp__tile--p1 { grid-area: p1; } .bp__tile--p2 { grid-area: p2; } .bp__tile--p3 { grid-area: p3; }
+
+/* marca: o gt gótico com a órbita da logo */
+.bp__mark { position: relative; display: grid; place-items: center; min-height: 220px; background: var(--cream); color: var(--red); }
+.bp__mark span { position: relative; font: 400 clamp(6rem, 13vw, 13rem)/1 var(--f-goth); translate: 0 -.06em; }
+.bp__orbit { position: absolute; left: 50%; top: 50%; width: 82%; translate: -50% -50%; overflow: visible; fill: none; stroke: var(--blood); stroke-width: 3; }
+.bp__mark--inv {
+  color: var(--cream);
+  background: radial-gradient(circle, rgb(36 5 9 / .3) 0 1.2px, transparent 1.6px) 0 0 / 6px 6px, var(--red);
+}
+.bp__mark--inv span { font-size: clamp(4rem, 6vw, 6rem); }
+
+.bp__pal { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; min-height: 220px; }
+.bp__pal li {
+  display: flex; flex-direction: column; justify-content: end; gap: 4px; padding: 12px; background: var(--c);
+  font: 500 .78rem/1.2 var(--f-sans); color: var(--cream);
+}
+.bp__pal li:last-child { color: var(--blood-ink); }
+.bp__pal b { font-weight: 700; font-size: .9rem; }
+
+.bp__type { display: grid; align-content: center; gap: 14px; padding: 20px 22px; background: var(--paper-hi); color: var(--blood-ink); }
+.bp__type p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; margin: 0; font: 700 1rem/1.2 var(--f-sans); }
+.bp__type small { flex-basis: 100%; padding-left: calc(2.4em + 14px); font-weight: 500; color: var(--paper-muted); }
+.bp__aa { width: 2.4rem; font: 800 2.4rem/1 var(--f-sans); letter-spacing: -.04em; color: var(--red); }
+.bp__aa--goth { font: 400 2.6rem/1 var(--f-goth); letter-spacing: 0; }
+
+.bp__per { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding: 12px 8px 0; min-height: 220px; background: radial-gradient(90% 90% at 50% 100%, var(--red-lift), var(--red-deep)); }
+.bp__face { margin-inline: -9%; }
+.bp__face .persona { display: block; width: 100%; height: auto; }
+
+/* cartaz: imagem dele, retícula carmim por cima, frase grande e a marca no canto */
+.bp__poster { position: relative; isolation: isolate; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+.bp__poster img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--ease-out); }
+.bp__poster::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgb(36 5 9 / .55) 0 1.3px, transparent 1.7px) 0 0 / 6px 6px, rgb(215 25 45 / .55);
+}
+.bp__tile:hover .bp__poster img { scale: 1.05; }
+.no-motion .bp__poster img { transition: none; }
+.bp__poster p { margin: 0; max-width: 9ch; font: 800 clamp(1.8rem, 3vw, 3rem)/.92 var(--f-sans); letter-spacing: -.04em; color: var(--cream); }
+.bp__poster span { align-self: end; font: 400 2rem/1 var(--f-goth); color: var(--cream); }
+
+.design .pending { margin-top: 5vh; }
+
+@media (max-width: 900px) {
+  .bp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "mark inv" "per per" "pal pal" "typ typ" "p1 p2" "p3 p3";
+  }
+  .bp__mark, .bp__per, .bp__pal { min-height: 160px; }
+  .bp__mark span { font-size: 5rem; }
+  .bp__per { padding-inline: 14%; }
+  .bp__tile--p3 .bp__poster { aspect-ratio: 16 / 10; }
+  .bp__poster { padding: 14px; }
+  .bp__poster p { font-size: clamp(1.4rem, 6vw, 2.2rem); }
+  .bp__pal li { padding: 10px 8px; font-size: .72rem; }
+}

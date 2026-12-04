@@ -1,0 +1,89 @@
+/* Projetos: lista de saves, prévia que segue o cursor e o dock de filtros. */
+
+/* ---------------- Projetos (saves) ---------------- */
+.work { position: relative; isolation: isolate; padding: max(18vh, 140px) var(--pad) 140px; }
+/* duotone carmim igual ao do manifesto (as flores dele em carmim e tinta); o véu garante 4,5:1 no texto miúdo */
+.work__bg { bottom: auto; height: 90vh; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); --bgph-veil: linear-gradient(rgb(20 5 7 / .5) 0 0); }
+.work__bg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--red); mix-blend-mode: multiply; }
+.work__bg::after { z-index: 2; }
+.work__head {
+  display: flex; justify-content: space-between; align-items: end; gap: 20px;
+  padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.work__count { margin: 0; font: 600 .9rem/1 var(--f-sans); }
+.slots { list-style: none; margin: 0; padding: 0; }
+/* a faixa carmim entra por trás do save no hover/foco (vem da esquerda) */
+.slot { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); }
+.slot::before {
+  content: ""; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--red-deep);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 500ms var(--ease-out);
+}
+.slot:has(.slot__open:hover, .slot__open:focus-visible)::before { transform: none; }
+.slot__links { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 0; padding: 0 0 clamp(18px, 2.6vw, 30px) calc(7.5rem + clamp(14px, 3vw, 48px)); }
+.slot__links .chip { min-height: 38px; padding: 0 14px; font-size: .84rem; }
+.slot[hidden] { display: none; }
+.slot__open {
+  all: unset; box-sizing: border-box; display: grid; grid-template-columns: 7.5rem 1fr auto;
+  grid-template-areas: "no name year" "no meta year"; align-items: baseline; column-gap: clamp(14px, 3vw, 48px);
+  width: 100%; padding: clamp(18px, 2.6vw, 34px) 0; cursor: pointer; transition: color var(--t-micro), padding 500ms var(--ease-out);
+}
+.slot__open:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 4px; }
+.slot__no { grid-area: no; font: 600 .82rem/1.25 var(--f-sans); color: var(--muted-hi); }
+.slot__name { grid-area: name; font: 800 clamp(2rem, 5.4vw, 5rem)/.95 var(--f-sans); letter-spacing: -.04em; text-transform: uppercase; }
+/* tom mais claro que --muted só aqui: estes dois ficam sobre a foto */
+.slot__meta { grid-area: meta; margin-top: 10px; color: var(--muted-hi); font-size: .95rem; max-width: 60ch; }
+.slot__year { grid-area: year; font: 400 .8rem/1 var(--f-mono); color: var(--muted-hi); }
+.slot__thumb { display: none; }
+.slot__open:hover, .slot__open:focus-visible { padding-left: 18px; }
+/* nome se preenche com o scroll (ref. "Scroll Text Fill"): --fill vem do JS; sem JS ou com movimento reduzido fica cheio */
+.js:not(.no-motion) .slot__name {
+  background: linear-gradient(90deg, var(--cream) var(--fill, 0%), rgb(239 228 214 / .5) var(--fill, 0%));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.js:not(.no-motion) .slot__open:is(:hover, :focus-visible) .slot__name { -webkit-text-fill-color: var(--cream); }
+.slot__open:is(:hover, :focus-visible) :is(.slot__meta, .slot__year, .slot__no) { color: var(--cream); }
+/* prévia que segue o cursor (só com mouse) */
+.slot-preview {
+  position: fixed; left: 0; top: 0; z-index: 60; width: min(34vw, 440px); aspect-ratio: 16 / 10;
+  pointer-events: none; overflow: hidden; border-radius: 6px; opacity: 0; scale: .9;
+  transition: opacity 250ms, scale 400ms var(--ease-out); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7);
+}
+.slot-preview.is-on { opacity: 1; scale: 1; }
+.slot-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (hover: none), (max-width: 760px) {
+  .slot-preview { display: none; }
+  .slot__open { grid-template-columns: 1fr auto; grid-template-areas: "thumb thumb" "name year" "meta meta" "no no"; row-gap: 6px; }
+  .slot__thumb {
+    grid-area: thumb; display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top;
+    margin-bottom: 10px; border-radius: 4px;
+  }
+  .slot__no { margin-top: 6px; }
+  .slot__links { padding-left: 0; margin-top: -4px; }
+}
+
+.dock {
+  position: sticky; bottom: 18px; z-index: 85; margin: 48px auto 0; width: fit-content; max-width: 100%;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px;
+  border-radius: 999px; border: 1px solid rgb(239 228 214 / .3); background: rgb(20 5 7 / .92); color: var(--cream);
+  font: 600 .84rem/1 var(--f-sans);
+}
+.dock__filters { position: relative; display: flex; flex-wrap: wrap; gap: 4px; }
+.dock__filters button { position: relative; z-index: 1; border: 0; background: none; padding: 10px 14px; border-radius: 999px; cursor: pointer; }
+/* pílula carmim que desliza até o filtro ativo (ref. motion tabs); sem JS, o ativo pinta o próprio fundo */
+.dock__filters button[aria-pressed="true"] { background: var(--red-deep); color: var(--cream); }
+.dock__ind { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 999px; background: var(--red-deep); pointer-events: none; }
+.has-ind button[aria-pressed="true"] { background: none; }
+.dock__filters button:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / .12); }
+/* celular: sem o companheiro (sections/nav.js), o dock usa a largura toda */
+@media (max-width: 560px) { .dock { max-width: 100%; } .dock__filters button { padding: 8px 9px; } }
+
+/* prévia fixa à direita: a lista abre espaço para ela no desktop */
+.slot-preview { left: auto; right: 4vw; top: 50%; translate: 0 -50%; width: min(30vw, 420px); }
+@media (hover: hover) and (min-width: 761px) { .slots { padding-right: calc(min(30vw, 420px) + 6vw); } }
+/* o dock flutua por cima do fim da lista: espaço para ele não cobrir o último save */
+.slots { padding-bottom: 96px; }
+/* 375px: os quatro filtros não cabem inteiros; o trilho rola de lado em vez de cortar o último */
+@media (max-width: 560px) {
+  .dock__filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .dock__filters button { flex: none; padding: 9px 8px; font-size: .76rem; }
+}
