@@ -40,6 +40,6 @@ npm run build    # gera a pasta site/dist
 
 Vite e JavaScript puro, sem framework. GSAP com ScrollTrigger pras animações e Lenis pra rolagem. Tem português e inglês, e quem prefere menos movimento pode desligar as animações pelo botão no rodapé (o site também respeita a configuração do sistema).
 
-Cada push na `main` publica sozinho no Railway.
+O site fica no Railway.
 
 Anotei as decisões de design em [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) e as referências em [docs/REFERENCES.md](docs/REFERENCES.md).
