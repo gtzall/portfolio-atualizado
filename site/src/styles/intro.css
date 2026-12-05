@@ -1,29 +1,56 @@
-/* Abertura em colagem (sections/intro.js): tinta escura, recortes rasgados das fotos dele em cinza × carmim,
-   fita, um papel com a estrela e a persona como adesivo. Só aparece com .is-intro (marcada pelo <head>,
-   antes do primeiro quadro) ou .is-on (o JS assumiu). */
+/* Abertura (sections/intro.js): uma folha em grade como as colagens dele, com fotos em cinza × carmim,
+   xerox em papel, carmim chapado, a estrela e blocos de código; a persona entra como adesivo.
+   Só aparece com .is-intro (marcada pelo <head>, antes do primeiro quadro) ou .is-on (o JS assumiu). */
 .intro { display: none; }
 .is-intro .intro, .intro.is-on { position: fixed; inset: 0; z-index: 250; display: block; overflow: hidden; background: var(--ink); cursor: pointer; }
-/* as duas metades da tinta cobrem a tela; o fundo do próprio .intro sai para o rasgo abrir de verdade */
-.intro.is-on:has(.intro__half) { background: none; }
-.intro__half { position: absolute; inset: 0; background: var(--ink); }
-/* recorte: a foto em cinza multiplicada pelo carmim, como no resto do site */
-.intro__p {
-  position: absolute; background: var(--red) center / cover no-repeat; background-blend-mode: multiply;
-  box-shadow: 0 30px 40px -20px rgb(0 0 0 / .6);
+/* .no-motion * (base.css) dá 1ms de transição a toda propriedade; aqui o GSAP leria a opacidade no meio dela e travaria em 0 */
+.no-motion .intro, .no-motion .intro * { transition: none !important; }
+/* as duas metades cobrem a tela; o fundo do próprio .intro só sai no rasgo (intro.js), para o hero aparecer */
+.intro__half { position: absolute; inset: 0; }
+.intro__clip { position: absolute; inset: 0; background: var(--ink); }
+/* fibra do papel: a mesma borda rasgada, em creme, um pouco para dentro do rasgo */
+.intro__fiber { position: absolute; inset: 0; background: var(--cream); visibility: hidden; }
+.intro__half--l .intro__fiber { translate: 6px 0; }
+.intro__half--r .intro__fiber { translate: -6px 0; }
+
+.intro__sheet {
+  position: absolute; inset: 0; display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr);
 }
-.intro__p:nth-of-type(3n) { background-color: var(--red-deep); }
-.intro__tape { position: absolute; width: clamp(70px, 9vw, 130px); height: 26px; background: rgb(239 228 214 / .72); rotate: -8deg; transform-origin: 0 50%; }
-.intro__paper {
-  position: absolute; left: 6%; bottom: 7%; display: grid; place-items: center;
-  width: clamp(90px, 11vw, 170px); aspect-ratio: 1; background: var(--cream); rotate: -7deg;
+/* linhas de corte da grade */
+.intro__vl, .intro__hl { position: absolute; z-index: 1; background: rgb(239 228 214 / .22); pointer-events: none; }
+.intro__vl { top: 0; bottom: 0; width: 1px; transform-origin: 50% 0; }
+.intro__hl { left: 0; right: 0; height: 1px; transform-origin: 0 50%; }
+
+.intro__c { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: center / cover no-repeat; }
+/* foto: cinza multiplicado pelo carmim cheio, como no resto do site */
+.intro__c--img { background-color: var(--red); background-blend-mode: multiply; }
+/* xerox: a mesma foto em papel, preto e branco duro */
+.intro__c--xer { background-color: var(--cream); background-blend-mode: multiply; filter: contrast(1.5) brightness(1.05); }
+.intro__c--red { background-color: var(--red); }
+.intro__c--deep { background-color: var(--red-deep); }
+.intro__c--star { display: grid; place-items: center; background-color: var(--cream); }
+.intro__c--star svg { width: 56%; max-width: 120px; fill: var(--red); }
+/* código: caixa preta, texto creme, o comentário em carmim claro */
+.intro__c--code { display: flex; align-items: flex-start; padding: clamp(8px, 1.2vw, 16px); background-color: #0a0203; }
+.intro__c--code pre {
+  margin: 0; font: 400 clamp(.68rem, 1.05vw, .95rem)/1.5 var(--f-mono); color: var(--cream); white-space: pre-wrap;
 }
-.intro__paper svg { width: 62%; fill: var(--red); }
+.intro__c--code pre::first-line { color: var(--red-hi); }
+.intro__c--code pre::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--red-hi); }
+
+/* luz do scanner: uma faixa clara que desce uma vez */
+.intro__scan {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 12vh; visibility: hidden; pointer-events: none;
+  background: linear-gradient(transparent, rgb(255 248 236 / .5) 48%, rgb(255 255 255 / .8) 50%, rgb(255 248 236 / .5) 52%, transparent);
+  mix-blend-mode: overlay;
+}
+
 /* adesivo: contorno de papel em volta da persona; o JS leva --o a 0 e ela vira a persona do hero */
-.intro__ava { --o: 1; position: fixed; pointer-events: none; }
+.intro__ava { --o: 1; position: fixed; z-index: 3; pointer-events: none; }
 .intro__ava .persona {
   display: block; width: 100%; height: auto;
   filter: drop-shadow(5px 0 0 rgb(239 228 214 / var(--o))) drop-shadow(-5px 0 0 rgb(239 228 214 / var(--o)))
     drop-shadow(0 5px 0 rgb(239 228 214 / var(--o))) drop-shadow(0 -5px 0 rgb(239 228 214 / var(--o)))
     drop-shadow(0 22px 24px rgb(0 0 0 / calc(.5 * var(--o))));
 }
-@media (max-width: 700px) { .intro__paper { left: auto; right: 6%; bottom: 4%; } }

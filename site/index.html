@@ -28,9 +28,18 @@
       if (stored ? stored === 'reduced' : matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-motion');
       // troca de idioma (src/core/i18n.js): a página recarrega já coberta pela cortina, que sai quando tudo montou
       try { if (sessionStorage.getItem('swap')) { root.classList.add('swapping'); root.dataset.swap = sessionStorage.getItem('swap-label') || ''; } } catch {}
-      // abertura em colagem (src/sections/intro.js): uma vez por sessão, só para quem chega pelo topo; a tinta cobre antes do primeiro quadro
-      try { if (!sessionStorage.getItem('intro-seen') && !sessionStorage.getItem('swap') && !location.hash) root.classList.add('is-intro'); } catch {}
-      setTimeout(() => root.classList.remove('is-intro'), 6000);
+      // abertura (src/sections/intro.js): a cada carregamento, menos na troca de idioma e em link para uma seção.
+      // A tinta cobre antes do primeiro quadro; a página volta ao topo (o celular restaurava a rolagem e pulava a abertura)
+      // e as fotos já começam a baixar. Rede lenta: depois de 9 s a cortina sai sozinha.
+      let swap = null;
+      try { swap = sessionStorage.getItem('swap'); } catch {}
+      if (!swap && !location.hash) {
+        root.classList.add('is-intro');
+        history.scrollRestoration = 'manual';
+        scrollTo(0, 0);
+        for (let i = 1; i <= 6; i++) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: `/img/intro-${i}.webp` }));
+      }
+      setTimeout(() => root.classList.remove('is-intro'), 9000);
       // se algum módulo falhar antes de levantar a cortina, ela sai sozinha: o idioma nunca prende a página
       setTimeout(() => root.classList.remove('swapping', 'swap-in'), 5000);
     }
@@ -169,7 +178,7 @@
       </div>
       <p class="contact__status" role="status" aria-live="polite"></p>
       <footer class="foot">
-        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.15.">Protótipo v0.15.</span></p>
+        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.16.">Protótipo v0.16.</span></p>
         <button class="foot__motion" type="button" aria-pressed="false" data-motion-toggle data-en="reduce motion">reduzir movimento</button>
         <a href="#inicio" data-en="back to top">voltar ao topo</a>
       </footer>

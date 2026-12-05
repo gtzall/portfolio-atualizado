@@ -10,7 +10,7 @@ O site tá no ar: **https://site-production-83166cc5.up.railway.app**
 
 Eu não queria um portfólio que fosse só uma lista de cards. Então peguei o avatar que eu desenhei e transformei num personagem em SVG que apresenta o site, meio visual novel: ele fala, olha pros lados, pisca, dorme se você some, se assusta e acompanha você pela página enquanto os projetos giram em volta dele.
 
-O visual vem das minhas colagens. Tudo que é foto passa pelo mesmo tratamento: cinza multiplicado pelo carmim, recorte, papel e gótico nos títulos. A abertura é uma colagem sendo montada na sua frente, recorte por recorte, até o personagem aparecer como um adesivo por cima.
+O visual vem das minhas colagens. Tudo que é foto passa pelo mesmo tratamento: cinza multiplicado pelo carmim, recorte, papel e gótico nos títulos. A abertura é uma folha em grade que se imprime na sua frente, como as minhas colagens: fotos, xerox, um pedaço de código. O personagem bate na folha como um adesivo, o código manda ele acordar, olhar pros lados e dar um sorriso de canto, e aí a folha rasga ao meio e abre o site.
 
 ## brand project
 

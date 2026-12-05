@@ -1,4 +1,12 @@
-# DESIGN_SYSTEM — v0.15 "Carmim" (atual)
+# DESIGN_SYSTEM — v0.16 "Carmim" (atual)
+
+## v0.16: abertura em grade, para todo mundo
+
+- **Abertura** (`sections/intro.js`), refeita a partir da colagem 23 (grade com caixas de código) e do xerox da 28: uma grade creme se desenha sobre a tinta, as células imprimem em degraus (fotos em cinza × carmim, xerox em papel, carmim chapado, a estrela carimbada), uma luz de scanner passa e a persona bate como adesivo. Um bloco de código a comanda linha por linha (`p.wake()`, `p.look(-1)`, `p.look(1)`, `p.smirk()`): o dev e o designer na mesma cena. No fim a folha rasga ao meio com fibra creme na borda, as metades saem para os lados e o adesivo perde o contorno no lugar da persona do hero. Grade 4×8 no celular, 8×5 no desktop.
+- **No celular ela aparece**: antes ela pulava com movimento reduzido do sistema (comum no Android), com a aba já vista na sessão, com a rolagem restaurada e em rede lenta. Agora roda a cada carregamento pelo topo (menos troca de idioma e link para seção), o `<head>` volta a página ao topo e já pede as fotos, a cortina espera até 9 s, e o modo reduzido mostra a mesma folha montada só por esmaecimento.
+- **Correção**: `.no-motion *` dava 1ms de transição a toda propriedade, e o GSAP lia valores no meio dela (opacidade 0, posição sem o `translate`). A abertura fica fora dessa regra e mede a persona do hero logo antes do adesivo entrar.
+
+# DESIGN_SYSTEM — v0.15 "Carmim" (anterior)
 
 ## v0.15: abertura em colagem, pranchas reais, marca legível
 
