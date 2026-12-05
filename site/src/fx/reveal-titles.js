@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { $, $$ } from '../core/dom.js';
 import { reduced, finePointer } from '../core/motion.js';
 
-/* ---------- Títulos com revelação magnética (padrão "Morphing Cursor" do 21st.dev) ---------- */
+/* ---------- Títulos com revelação magnética ---------- */
 // um círculo carmim segue o cursor dentro do título e mostra outra palavra por baixo dele
 export function initRevealTitles() {
   if (reduced || !finePointer) return;

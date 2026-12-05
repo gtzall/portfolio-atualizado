@@ -28,9 +28,9 @@ for (const [name, file] of Object.entries(layers)) {
   // blur leve antes de comprimir: o grão da foto não comprime e some sob o escurecimento de qualquer jeito
   await sharp(src(file)).resize({ width: 1600, withoutEnlargement: true }).blur(0.9).webp({ quality: 58, effort: 6 }).toFile(path.join(out, `${name}-bg.webp`));
 }
-// palco do hero: a cena gerada no Higgsfield (assets-src/higgsfield/hero.png) quando existir;
+// palco do hero: a cena do hero (assets-src/cenas/hero.png) quando existir;
 // até lá, a colagem 23 (rosas e azulejo), a única peça dele que o site ainda não usava
-const heroSrc = existsSync(src('assets-src/higgsfield/hero.png')) ? 'assets-src/higgsfield/hero.png' : 'assets-src/refs/23.webp';
+const heroSrc = existsSync(src('assets-src/cenas/hero.png')) ? 'assets-src/cenas/hero.png' : 'assets-src/refs/23.webp';
 // já sai em cinza (o palco multiplica pelo carmim), com blur leve que o duotom esconde, e em duas larguras: o celular baixa a de 960
 for (const w of [960, 1920]) {
   await sharp(src(heroSrc)).resize({ width: w, withoutEnlargement: true }).grayscale().blur(0.6).webp({ quality: 56, effort: 6 }).toFile(path.join(out, `hero-bg-${w}.webp`));
@@ -50,8 +50,8 @@ for (const [i, file] of introSrc.entries()) {
 // mancha de tinta do sobre (about.css): textura em multiply, não fundo de tela cheia, então só a de 960
 await sharp(src('assets-src/refs/11.webp')).resize({ width: 960, withoutEnlargement: true }).webp(webp).toFile(path.join(out, 'ink-960.webp'));
 
-// Rosácea gerada no Higgsfield (créditos do Gustavo); a faixa de baixo sai porque tem a marca d'água do plano free
-await sharp(src('assets-src/higgsfield/rose.png')).extract({ left: 0, top: 0, width: 2752, height: 1360 }).resize({ width: 1600 }).blur(0.6).webp({ quality: 62, effort: 6 }).toFile(path.join(out, 'rose-bg.webp'));
+// Rosácea do contato; a faixa de baixo sai no recorte
+await sharp(src('assets-src/cenas/rose.png')).extract({ left: 0, top: 0, width: 2752, height: 1360 }).resize({ width: 1600 }).blur(0.6).webp({ quality: 62, effort: 6 }).toFile(path.join(out, 'rose-bg.webp'));
 
 // Capturas reais do SADEC
 for (const name of ['inicio', 'central', 'rastreamento']) {

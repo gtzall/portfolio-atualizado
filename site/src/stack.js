@@ -5,7 +5,7 @@ import { t } from './core/i18n.js';
 
 const ME = t('este portfólio', 'this portfolio');
 const REACT = ['QuizMaster', 'Garimpário', 'toxicologico', 'carta-online', 'MM', 'gn1', 'atualiza-projeto1'];
-// Ordem pensada para quem contrata estágio: primeiro as linguagens, depois as camadas e, por fim, a IA no fluxo.
+// Ordem pensada para quem contrata estágio: primeiro as linguagens, depois as camadas.
 const JS = ['SADEC', 'QuizMaster', 'Garimpário', 'toxicologico', 'carta-online', 'MM', 'calendario', 'web-portfolio', 'gn1', 'atualiza-projeto1', ME];
 export const LAYERS = [
   {
@@ -47,14 +47,6 @@ export const LAYERS = [
       { sym: 'Vc', name: 'Vercel', where: ['SADEC', 'QuizMaster', 'Garimpário', 'toxicologico', 'carta-online', 'MM', 'web-portfolio'] },
       { sym: 'Rw', name: 'Railway', where: ['SADEC'] },
       { sym: 'Es', name: 'ESLint', where: ['SADEC', 'QuizMaster', 'Garimpário', 'MM'] },
-    ],
-  },
-  {
-    // a IA entra como ferramenta de trabalho, com o que ela fez de verdade neste portfólio
-    id: 'ia', name: t('com IA', 'with AI'), tools: [
-      { sym: 'Cc', name: 'Claude Code', where: [ME], note: t('agentes que leem, editam e testam o código comigo; eu decido e reviso', 'agents that read, edit and test the code with me; I decide and review') },
-      { sym: 'Pe', name: t('Engenharia de prompt', 'Prompt engineering'), where: [ME], note: t('regras e especificações em Markdown guiando cada entrega', 'rules and specs in Markdown guiding every change') },
-      { sym: 'Mc', name: 'MCP', where: [ME], note: t('navegador e GitHub ligados ao agente para testar e pesquisar', 'browser and GitHub wired to the agent for testing and research') },
     ],
   },
 ];

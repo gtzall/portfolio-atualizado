@@ -2,7 +2,7 @@
 
 /* ---------------- Contato ---------------- */
 .contact { position: relative; isolation: isolate; padding: 18vh var(--pad) 24px; overflow: hidden; }
-/* rosácea gerada no Higgsfield, em multiply com o carmim fundo */
+/* rosácea em multiply com o carmim fundo */
 .contact::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
