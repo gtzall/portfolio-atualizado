@@ -1,6 +1,7 @@
 /* Portfólio Gustavo Almeida, v0.13 "Persona / Carmim"
    Paleta e composição do hero tiradas do comp que o Gustavo desenhou. Tokens em docs/DESIGN_SYSTEM.md (na raiz do projeto) */
 @import "@fontsource/unifrakturmaguntia/400.css";
+@import "@fontsource-variable/grenze-gotisch/index.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource-variable/hanken-grotesk/index.css";

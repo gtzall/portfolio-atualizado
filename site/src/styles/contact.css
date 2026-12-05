@@ -15,7 +15,10 @@
   position: absolute; right: var(--pad); top: 4vh; width: clamp(100px, 13vw, 200px);
   fill: none; stroke: var(--paper); stroke-width: 1.6;
 }
-.contact__eye circle { fill: var(--blood-ink); stroke: none; }
+/* íris carmim com contorno de papel: segue o mouse (no toque, passeia sozinha) e o olho pisca */
+.contact__eye .iris__ring { fill: var(--red); stroke: var(--paper); stroke-width: 1.6; }
+.contact__eye .iris__pupil { fill: var(--blood-ink); stroke: none; }
+.contact__eye .iris__glint { fill: var(--paper); stroke: none; }
 .contact__eye .lid { transform-box: fill-box; transform-origin: center; }
 .contact__title { margin: 0; font: 400 clamp(4rem, 13vw, 12rem)/.8 var(--f-goth); color: var(--cream); }
 .contact__mail {

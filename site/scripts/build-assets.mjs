@@ -35,13 +35,17 @@ const heroSrc = existsSync(src('assets-src/higgsfield/hero.png')) ? 'assets-src/
 for (const w of [960, 1920]) {
   await sharp(src(heroSrc)).resize({ width: w, withoutEnlargement: true }).grayscale().blur(0.6).webp({ quality: 56, effort: 6 }).toFile(path.join(out, `hero-bg-${w}.webp`));
 }
-// faixa de Ferramentas (27, óculos com código) e 404 (25, nuvens): fundo, mesmo tratamento das camadas acima
-for (const [name, file] of Object.entries({ glasses: 'assets-src/refs/27.webp', clouds: 'assets-src/refs/25.webp' })) {
+// faixa de Ferramentas (27, óculos com código): na largura da fonte (903), sem blur e menos comprimida;
+// no PC ela aparece num painel do tamanho dela (stack.css), então o detalhe importa
+await sharp(src('assets-src/refs/27.webp')).grayscale().webp({ quality: 74, effort: 6 }).toFile(path.join(out, 'glasses-bg.webp'));
+// 404 (25, nuvens): fundo, mesmo tratamento das camadas acima
+for (const [name, file] of Object.entries({ clouds: 'assets-src/refs/25.webp' })) {
   await sharp(src(file)).resize({ width: 1600, withoutEnlargement: true }).blur(0.6).webp({ quality: 62, effort: 6 }).toFile(path.join(out, `${name}-bg.webp`));
 }
-// cartazes da prancha de design (página Designs): peças dele que o resto do site não usa
-for (const [name, file] of Object.entries({ paradise: 'assets-src/refs/26.webp', cross: 'assets-src/refs/28.webp', roses: 'assets-src/refs/22.webp' })) {
-  await sharp(src(file)).resize({ width: 900, withoutEnlargement: true }).webp(webp).toFile(path.join(out, `${name}-poster.webp`));
+// recortes da abertura (sections/intro.js): seis peças dele que o site usa, pequenas e já em cinza (a intro multiplica pelo carmim)
+const introSrc = ['assets-src/refs/30.webp', 'assets-src/refs/23.webp', 'assets-src/refs/24.webp', 'assets-src/refs/29.webp', 'assets-src/refs/27.webp', 'assets-src/refs/3.png'];
+for (const [i, file] of introSrc.entries()) {
+  await sharp(src(file)).resize({ width: 560, withoutEnlargement: true }).grayscale().webp({ quality: 58, effort: 6 }).toFile(path.join(out, `intro-${i + 1}.webp`));
 }
 // mancha de tinta do sobre (about.css): textura em multiply, não fundo de tela cheia, então só a de 960
 await sharp(src('assets-src/refs/11.webp')).resize({ width: 960, withoutEnlargement: true }).webp(webp).toFile(path.join(out, 'ink-960.webp'));

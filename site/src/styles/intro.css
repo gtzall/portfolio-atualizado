@@ -1,12 +1,29 @@
-/* Abertura (sections/intro.js): carmim chapado que vira uma grade de blocos; a persona fica por cima, no lugar exato da do hero.
-   Só aparece com .is-intro (marcada pelo <head>, antes do primeiro quadro) ou .is-on (o JS assumiu). */
+/* Abertura em colagem (sections/intro.js): tinta escura, recortes rasgados das fotos dele em cinza × carmim,
+   fita, um papel com a estrela e a persona como adesivo. Só aparece com .is-intro (marcada pelo <head>,
+   antes do primeiro quadro) ou .is-on (o JS assumiu). */
 .intro { display: none; }
-.is-intro .intro, .intro.is-on {
-  position: fixed; inset: 0; z-index: 250; display: grid; background: var(--red); cursor: pointer;
-  grid-template-columns: repeat(var(--cols, 12), 1fr); grid-template-rows: repeat(var(--rows, 8), 1fr);
+.is-intro .intro, .intro.is-on { position: fixed; inset: 0; z-index: 250; display: block; overflow: hidden; background: var(--ink); cursor: pointer; }
+/* as duas metades da tinta cobrem a tela; o fundo do próprio .intro sai para o rasgo abrir de verdade */
+.intro.is-on:has(.intro__half) { background: none; }
+.intro__half { position: absolute; inset: 0; background: var(--ink); }
+/* recorte: a foto em cinza multiplicada pelo carmim, como no resto do site */
+.intro__p {
+  position: absolute; background: var(--red) center / cover no-repeat; background-blend-mode: multiply;
+  box-shadow: 0 30px 40px -20px rgb(0 0 0 / .6);
 }
-.intro.is-split { background: none; }
-/* contorno da mesma cor: sem frestas de subpixel entre os blocos enquanto a grade está fechada */
-.intro i { background: var(--red); box-shadow: 0 0 0 1px var(--red); backface-visibility: hidden; }
-.intro__ava { position: fixed; pointer-events: none; }
-.intro__ava .persona { display: block; width: 100%; height: auto; }
+.intro__p:nth-of-type(3n) { background-color: var(--red-deep); }
+.intro__tape { position: absolute; width: clamp(70px, 9vw, 130px); height: 26px; background: rgb(239 228 214 / .72); rotate: -8deg; transform-origin: 0 50%; }
+.intro__paper {
+  position: absolute; left: 6%; bottom: 7%; display: grid; place-items: center;
+  width: clamp(90px, 11vw, 170px); aspect-ratio: 1; background: var(--cream); rotate: -7deg;
+}
+.intro__paper svg { width: 62%; fill: var(--red); }
+/* adesivo: contorno de papel em volta da persona; o JS leva --o a 0 e ela vira a persona do hero */
+.intro__ava { --o: 1; position: fixed; pointer-events: none; }
+.intro__ava .persona {
+  display: block; width: 100%; height: auto;
+  filter: drop-shadow(5px 0 0 rgb(239 228 214 / var(--o))) drop-shadow(-5px 0 0 rgb(239 228 214 / var(--o)))
+    drop-shadow(0 5px 0 rgb(239 228 214 / var(--o))) drop-shadow(0 -5px 0 rgb(239 228 214 / var(--o)))
+    drop-shadow(0 22px 24px rgb(0 0 0 / calc(.5 * var(--o))));
+}
+@media (max-width: 700px) { .intro__paper { left: auto; right: 6%; bottom: 4%; } }

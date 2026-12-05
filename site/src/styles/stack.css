@@ -14,6 +14,16 @@
   filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply;
   mask-image: linear-gradient(#000 40%, transparent);
 }
+/* no PC a foto (retrato, 903 px) não estica na largura toda: vira um painel à direita, no tamanho dela,
+   sumindo para a esquerda e para baixo atrás do título */
+@media (min-width: 900px) {
+  .stack::before {
+    left: auto; width: min(52vw, 820px); height: min(110vh, 1090px);
+    background-position: center 30%;
+    mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(#000 55%, transparent);
+    mask-composite: intersect;
+  }
+}
 .stack__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: 9vh; }
 .stack__title { color: var(--cream); }
 .stack__lead { max-width: 38ch; font: 500 clamp(1rem, 1.2vw, 1.15rem)/1.45 var(--f-sans); }

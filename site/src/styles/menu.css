@@ -12,7 +12,7 @@
   gap: 12px 4vw; padding: 14px var(--pad) 24px;
 }
 .menu__top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-.menu__logo { font: 400 2.2rem/1 var(--f-goth); }
+.menu__logo { font: 700 2.2rem/1 var(--f-mark); }
 .menu__close {
   display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border-radius: 999px;
   border: 2px solid var(--cream); background: none; color: inherit; font: 600 .95rem/1 var(--f-sans); cursor: pointer;

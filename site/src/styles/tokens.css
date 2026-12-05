@@ -21,6 +21,8 @@
   --paper-ink: var(--blood-ink);
 
   --f-goth: "UnifrakturMaguntia", "Old English Text MT", serif;
+  /* marca gt: gótico legível (o Maguntia em duas letras soltas vira "JA"); títulos continuam no Maguntia */
+  --f-mark: "Grenze Gotisch Variable", "UnifrakturMaguntia", serif;
   --f-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, monospace;
 

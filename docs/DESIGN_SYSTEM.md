@@ -1,4 +1,14 @@
-# DESIGN_SYSTEM — v0.14 "Carmim" (atual)
+# DESIGN_SYSTEM — v0.15 "Carmim" (atual)
+
+## v0.15: abertura em colagem, pranchas reais, marca legível
+
+- **Abertura** (`sections/intro.js`): sobre a tinta, seis recortes das fotos usadas no site (cinza × carmim, borda rasgada por `clip-path`) são colados um a um, com fita e um papel com a estrela; a persona entra como adesivo (contorno de papel por `drop-shadow`), acorda, olha e sorri. Os recortes voam para fora, a tinta rasga ao meio e o adesivo perde a borda no lugar exato da persona do hero. Uma vez por sessão, pulável, fade simples com movimento reduzido.
+- **Marca gt**: Grenze Gotisch (`--f-mark`). O UnifrakturMaguntia em duas letras soltas lia como "JA"; os títulos continuam nele.
+- **Designs**: uma prancha por projeto (portfólio, SADEC, QuizMaster, Garimpário, Conecta Campus) com capa, paleta, tipografia no próprio desenho, telas reais e a marca em três fundos. Cores, fontes e logos tirados do código de cada repositório; as fontes de fora só carregam quando a prancha abre. Os cartazes do portfólio usam as fotos que o site usa (colagem 23, medusa, rosácea).
+- **Olho do contato**: íris carmim com pupila e brilho; segue o mouse, passeia sozinha quando ele para (ou no toque) e pisca devagar o bastante para ser visto.
+- **Ferramentas no PC**: a foto dos óculos (retrato, 903 px) vira um painel à direita no tamanho dela, em vez de esticar na largura toda.
+
+# DESIGN_SYSTEM — v0.14 "Carmim" (anterior)
 
 ## v0.14: a persona abre o site, fotos no lugar dos pontos
 - **Abertura direto da persona** (`sections/intro.js`): carmim chapado, ela abre os olhos, olha para os lados, sorri de canto e uma grade de blocos (12×8; 6×10 no celular) vira em ondas a partir do rosto, revelando o hero com a persona já no mesmo lugar. Cerca de 2 s; clique, tecla ou toque acelera; uma vez por sessão e só para quem chega pelo topo; movimento reduzido vira um fade de 300 ms. Cada bloco vira uma vez só (nada pisca).

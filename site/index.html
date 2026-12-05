@@ -28,7 +28,7 @@
       if (stored ? stored === 'reduced' : matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-motion');
       // troca de idioma (src/core/i18n.js): a página recarrega já coberta pela cortina, que sai quando tudo montou
       try { if (sessionStorage.getItem('swap')) { root.classList.add('swapping'); root.dataset.swap = sessionStorage.getItem('swap-label') || ''; } } catch {}
-      // abertura da persona (src/sections/intro.js): uma vez por sessão, só para quem chega pelo topo; o carmim cobre antes do primeiro quadro
+      // abertura em colagem (src/sections/intro.js): uma vez por sessão, só para quem chega pelo topo; a tinta cobre antes do primeiro quadro
       try { if (!sessionStorage.getItem('intro-seen') && !sessionStorage.getItem('swap') && !location.hash) root.classList.add('is-intro'); } catch {}
       setTimeout(() => root.classList.remove('is-intro'), 6000);
       // se algum módulo falhar antes de levantar a cortina, ela sai sozinha: o idioma nunca prende a página
@@ -158,7 +158,8 @@
 
     <!-- CONTATO -->
     <section id="contato" class="contact" aria-labelledby="contact-title" data-tone="dark">
-      <svg class="contact__eye" viewBox="0 0 96 48" aria-hidden="true"><g class="lid"><path d="M2 24C24-4 72-4 94 24 72 52 24 52 2 24Z"/><circle cx="48" cy="24" r="12"/></g></svg>
+      <svg class="contact__eye" viewBox="0 0 96 48" aria-hidden="true"><defs><clipPath id="eye-clip"><path d="M2 24C24-4 72-4 94 24 72 52 24 52 2 24Z"/></clipPath></defs>
+        <g class="lid"><g clip-path="url(#eye-clip)"><g class="iris"><circle class="iris__ring" cx="48" cy="24" r="14"/><circle class="iris__pupil" cx="48" cy="24" r="6"/><circle class="iris__glint" cx="52.5" cy="19.5" r="2.2"/></g></g><path d="M2 24C24-4 72-4 94 24 72 52 24 52 2 24Z"/></g></svg>
       <h2 id="contact-title" class="contact__title sect-title" data-en="let's talk">vamos conversar</h2>
       <a class="contact__mail" href="mailto:ogustavo.ctt@gmail.com">ogustavo.ctt@gmail.com</a>
       <div class="contact__row">
@@ -168,7 +169,7 @@
       </div>
       <p class="contact__status" role="status" aria-live="polite"></p>
       <footer class="foot">
-        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.14.">Protótipo v0.14.</span></p>
+        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.15.">Protótipo v0.15.</span></p>
         <button class="foot__motion" type="button" aria-pressed="false" data-motion-toggle data-en="reduce motion">reduzir movimento</button>
         <a href="#inicio" data-en="back to top">voltar ao topo</a>
       </footer>
