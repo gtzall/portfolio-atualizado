@@ -21,7 +21,7 @@ A do portfólio, resumindo:
 - **marca**: `gt` em gótico com uma órbita cortando as letras, a mesma órbita em que os projetos giram no início do site
 - **cores**: carmim `#D7192D`, carmim fundo `#9A0F1F`, tinta `#240509` e papel `#EFE4D6`. Nada de rosa: foto em cima do carmim é sempre duotom
 - **fontes**: UnifrakturMaguntia nos títulos, Grenze Gotisch na marca e Hanken Grotesk no resto
-- **imagens**: colagens minhas e umas cenas que eu gerei no Higgsfield, uma por seção
+- **imagens**: colagens e fotos minhas, uma por seção
 
 Se eu fizer um projeto novo, é só adicionar uma entrada em `site/src/designs.js` que a página monta a prancha sozinha.
 
@@ -42,4 +42,3 @@ Vite e JavaScript puro, sem framework. GSAP com ScrollTrigger pras animações e
 
 O site fica no Railway.
 
-Anotei as decisões de design em [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) e as referências em [docs/REFERENCES.md](docs/REFERENCES.md).

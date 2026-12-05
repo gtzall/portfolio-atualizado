@@ -9,3 +9,8 @@ refs/
 refs-lote01/
 refs-lote01.zip
 assets-src/
+
+# anotações de trabalho, fora do repositório público
+PRODUCT.md
+docs/*.md
+docs/relatorio/
