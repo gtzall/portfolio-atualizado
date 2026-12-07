@@ -138,7 +138,7 @@ export function initWork() {
     const b = e.target.closest('[data-case-open]');
     if (b) open(PROJECTS.findIndex((p) => p.id === b.dataset.caseOpen));
   });
-  dlg.addEventListener('close', () => { lenis?.start(); history.replaceState(null, '', location.pathname); });
+  dlg.addEventListener('close', () => { lenis?.start(); history.replaceState(null, '', location.pathname + location.search); }); // mantém ?draft
   // link direto para um save (ex.: /#save-quizmaster)
   const fromHash = PROJECTS.findIndex((p) => location.hash === `#save-${p.id}`);
   if (fromHash >= 0) setTimeout(() => open(fromHash), 400);

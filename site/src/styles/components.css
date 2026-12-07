@@ -25,7 +25,8 @@
      A tinta troca na hora: no meio de uma transição o texto ficaria cinza sobre cinza */
   background: linear-gradient(135deg, rgb(251 247 239 / .86), rgb(251 247 239 / .72) 45%, rgb(251 247 239 / .8));
 }
-.pill__logo { margin-right: 6px; font: 700 1.6rem/1 var(--f-mark); text-transform: none; letter-spacing: 0; color: var(--blood); text-decoration: none; }
+/* área de toque de 32px (WCAG 2.5.8 pede 24): o "gt" sozinho tinha 20px de largura */
+.pill__logo { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; margin-right: 6px; font: 700 1.6rem/1 var(--f-mark); text-transform: none; letter-spacing: 0; color: var(--blood); text-decoration: none; }
 /* a seção onde a pessoa está: o nome rola quando troca (sections/nav.js) */
 .pill__here { margin: 0 8px 0 0; min-width: 6.5em; height: 1.2em; overflow: hidden; padding-left: 14px; border-left: 1px solid currentColor; }
 .pill__here span { display: block; }
