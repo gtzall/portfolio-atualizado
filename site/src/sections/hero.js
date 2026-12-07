@@ -92,7 +92,9 @@ function heroAmbient() {
     trigger: '.hero',
     start: 'top top',
     end: 'bottom top',
-    onUpdate: (s) => { if (s.progress > 0.04 && !heroPersona.busy) heroPersona.lookAt(0, s.progress, true); },
+    onUpdate: (s) => { if (s.progress > 0.04 && !heroPersona.busy) heroPersona.lookAt(0, s.progress * 0.5, true); },
+    onLeave: () => heroPersona.lookAt(0, 0, true),
+    onLeaveBack: () => heroPersona.lookAt(0, 0, true),
   });
 }
 

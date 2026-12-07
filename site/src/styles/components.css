@@ -5,7 +5,7 @@
 .glass {
   position: relative; isolation: isolate; overflow: hidden;
   background: linear-gradient(135deg, rgb(255 255 255 / .30), rgb(255 255 255 / .07) 45%, rgb(255 255 255 / .14));
-  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border: 1px solid rgb(255 255 255 / .42);
   box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), inset 0 -14px 24px -16px rgb(255 255 255 / .45), 0 22px 44px -20px rgb(36 5 9 / .6);
 }
@@ -29,7 +29,7 @@
 .pill__logo { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; margin-right: 6px; font: 700 1.6rem/1 var(--f-mark); text-transform: none; letter-spacing: 0; color: var(--blood); text-decoration: none; }
 /* a seção onde a pessoa está: o nome rola quando troca (sections/nav.js) */
 .pill__here { margin: 0 8px 0 0; min-width: 6.5em; height: 1.2em; overflow: hidden; padding-left: 14px; border-left: 1px solid currentColor; }
-.pill__here span { display: block; }
+.pill__here span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* vidro sobre fundo escuro: tinta mais fina e texto claro */
 .pill.on-dark {
   color: var(--cream);
@@ -86,9 +86,9 @@ html:has(dialog[open]) .cursor { display: none; }
 .edgeblur.is-on:not(.is-off) { opacity: 1; }
 .edgeblur i { position: absolute; inset: 0; backdrop-filter: blur(var(--b)); -webkit-backdrop-filter: blur(var(--b));
   -webkit-mask: linear-gradient(transparent var(--a), #000 var(--c)); mask: linear-gradient(transparent var(--a), #000 var(--c)); }
-.edgeblur i:nth-child(1) { --b: 1px; --a: 0%; --c: 40%; }
-.edgeblur i:nth-child(2) { --b: 3px; --a: 25%; --c: 65%; }
-.edgeblur i:nth-child(n+3) { display: none; }
+.edgeblur i:nth-child(1) { --b: 2px; --a: 0%; --c: 55%; }
+.edgeblur i:nth-child(n+2) { display: none; }
+@media (hover: none) { .edgeblur { display: none; } }
 
 /* ---------------- Fotos de fundo (as referências do Gustavo, tratadas igual) ---------------- */
 .bgph { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }

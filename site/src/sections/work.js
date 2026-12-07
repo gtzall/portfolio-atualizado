@@ -158,20 +158,4 @@ export function initWork() {
     });
   }
 
-  slotDistort();
-}
-
-/* ---------- Saves distorcem com a velocidade do scroll (vídeo de referência "Scroll Text Distortion") ---------- */
-function slotDistort() {
-  if (reduced || !lenis) return;
-  const sk = gsap.quickTo('.slot__name', 'skewX', { duration: 0.6, ease: 'expo.out' });
-  const sy = gsap.quickTo('.slot__name', 'scaleY', { duration: 0.6, ease: 'expo.out' });
-  // só reage com a seção na tela; ao sair, os nomes voltam ao normal em vez de ficarem tortos no meio do tween
-  const st = ScrollTrigger.create({ trigger: '#projetos', onToggle: (s) => { if (!s.isActive) { sk(0); sy(1); } } });
-  lenis.on('scroll', (e) => {
-    if (!st.isActive) return;
-    const v = gsap.utils.clamp(-1, 1, e.velocity / 50);
-    sk(v * -12);
-    sy(1 + Math.abs(v) * 0.18);
-  });
 }

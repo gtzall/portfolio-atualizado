@@ -17,7 +17,6 @@
 .no-motion .buddy { left: auto; top: auto; right: 14px; bottom: 14px; width: 84px; }
 .buddy__btn {
   pointer-events: auto; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
-  filter: drop-shadow(0 14px 18px rgb(20 5 7 / .45));
 }
 .buddy__btn:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 4px; border-radius: 50%; }
 .buddy__ava { display: block; width: 100%; pointer-events: none; transform-origin: 50% 90%; }

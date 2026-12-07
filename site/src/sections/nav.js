@@ -91,7 +91,7 @@ function spy() {
     spots.push({ link, word, st: ScrollTrigger.create({ trigger: hash, start: 'top 50%', end: 'bottom 50%', onToggle: update }) });
   });
   // o manifesto não está no menu, mas tem nome próprio na barra (senão ela seguia dizendo "início")
-  spots.push({ word: t('como trabalho', 'how I work'), st: ScrollTrigger.create({ trigger: '.manifesto', start: 'top 50%', end: 'bottom 50%', onToggle: update }) });
+  spots.push({ word: t('manifesto', 'manifesto'), st: ScrollTrigger.create({ trigger: '.manifesto', start: 'top 50%', end: 'bottom 50%', onToggle: update }) });
   // recarregar no meio da página restaura o scroll no refresh, sem onToggle: confere de novo depois de cada refresh
   ScrollTrigger.addEventListener('refresh', update);
 }

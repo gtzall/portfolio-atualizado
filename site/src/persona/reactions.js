@@ -1,5 +1,6 @@
 // Reações das personas ao que a pessoa faz na página (cursor, cliques, scroll, ócio, aba) e o balão de fala.
 // Também pausa cada persona quando ela sai da tela.
+import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$ } from '../core/dom.js';
 import { reduced, lenis } from '../core/motion.js';
@@ -92,10 +93,11 @@ export function initPersonaReactions() {
     frame = requestAnimationFrame(() => {
       frame = 0;
       watching().forEach((p) => {
+        if (p.holdUntil > performance.now()) return;
         const r = p.svg.getBoundingClientRect();
         // centro entre os olhos (não do desenho todo): o olhar mira o cursor de verdade
         const cx = r.left + r.width * 0.51, cy = r.top + r.height * 0.61;
-        p.lookAt((last.clientX - cx) / Math.max(160, innerWidth * 0.3), (last.clientY - cy) / Math.max(160, innerHeight * 0.32));
+        p.lookAt((last.clientX - cx) / Math.max(160, innerWidth * 0.3), gsap.utils.clamp(-0.6, 0.6, (last.clientY - cy) / Math.max(200, innerHeight * 0.5)));
       });
     });
   }, { passive: true });
@@ -157,9 +159,10 @@ export function initPersonaReactions() {
     slot.addEventListener('pointerenter', () => {
       if (buddy.busy) return;
       buddy.setFace('interested');
+      if (slot.dataset.id === 'portfolio') { buddy.holdUntil = performance.now() + 1800; buddy.lookAt(0, 1); }
       say(slot.dataset.id === 'portfolio' ? LINES.me : pick(LINES.card));
     });
-    slot.addEventListener('pointerleave', () => { if (!buddy.busy) buddy.setFace(buddy.base); });
+    slot.addEventListener('pointerleave', () => { buddy.holdUntil = 0; if (!buddy.busy) buddy.setFace(buddy.base); });
   });
   // narração: o companheiro comenta cada seção na primeira vez que ela aparece
   Object.entries(LINES.sections).forEach(([sel, line]) => ScrollTrigger.create({
