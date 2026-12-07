@@ -31,7 +31,7 @@ export const PROJECTS = [
     decisions: t('Next.js 15, React 19 e TypeScript, com Tailwind, Framer Motion e Radix UI. Estado em React Context e LocalStorage, validação com Zod. Funciona como PWA e tem recursos de acessibilidade. ESLint, Prettier, Husky e Commitlint no fluxo.',
       'Next.js 15, React 19 and TypeScript, with Tailwind, Framer Motion and Radix UI. State in React Context and LocalStorage, validation with Zod. Works as a PWA and has accessibility features. ESLint, Prettier, Husky and Commitlint in the workflow.'),
     pending: t('qual foi a sua parte no TCC e o resultado.', 'your part in the project and the result.'),
-    live: 'https://tcc-2-0-ten.vercel.app', repo: 'https://github.com/gtzall/tcc-QuizMaster-beta1',
+    live: 'https://tcc-2-0-ten.vercel.app', repo: 'https://github.com/gtzall/quizmaster',
     cover: 'quizmaster-inicio', widths: [400, 800], shots: [],
   },
   {
@@ -44,7 +44,7 @@ export const PROJECTS = [
     decisions: t('Banco PostgreSQL no Supabase com segurança por linha (RLS): a vitrine é pública, o carrinho de cada pessoa só é visível para ela, e só administradores mexem no catálogo.',
       'PostgreSQL on Supabase with row level security (RLS): the storefront is public, each cart is visible only to its owner, and only admins can change the catalog.'),
     pending: t('o que você construiu sozinho e o estado atual do projeto.', 'what you built yourself and where the project stands.'),
-    live: 'https://brecho-brown.vercel.app', repo: 'https://github.com/gtzall/projeto-brecho',
+    live: 'https://brecho-brown.vercel.app', repo: 'https://github.com/gtzall/garimpario',
     cover: 'garimpario-inicio', widths: [400, 800], shots: [],
   },
   {

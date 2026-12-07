@@ -25,7 +25,6 @@
 .idcard__clip { position: absolute; top: -18px; left: 46px; width: 22px; height: 64px; border: 3px solid var(--steel); border-radius: 12px; z-index: 2; }
 .about__text { grid-column: 6 / span 6; max-width: 62ch; display: grid; gap: 14px; font-size: 1.06rem; }
 .about__lead { font: 600 clamp(1.4rem, 2vw, 1.9rem)/1.2 var(--f-sans); letter-spacing: -.02em; }
-.about .pending { color: var(--paper-muted); }
 /* fatos do LinkedIn: formação, idioma e o que ele procura */
 .about__facts {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px;

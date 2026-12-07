@@ -39,7 +39,7 @@
         scrollTo(0, 0);
         for (let i = 1; i <= 6; i++) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: `/img/intro-${i}.webp` }));
       }
-      setTimeout(() => root.classList.remove('is-intro'), 9000);
+      setTimeout(() => root.classList.remove('is-intro'), 6000);
       // se algum módulo falhar antes de levantar a cortina, ela sai sozinha: o idioma nunca prende a página
       setTimeout(() => root.classList.remove('swapping', 'swap-in'), 5000);
     }
@@ -77,7 +77,7 @@
 
           <div class="vn" role="group" aria-labelledby="vn-line">
             <p class="vn__name" aria-hidden="true">gustavo</p>
-            <p id="vn-line" class="vn__line is-done" data-en="hi! I'm gustavo. I build web systems from the screen to the database. these around me are my projects.">oi! eu sou o gustavo. construo sistemas web da tela ao banco. esses aqui em volta são meus projetos.</p>
+            <p id="vn-line" class="vn__line is-done" data-en="hi! I'm gustavo, a full stack developer. I build web systems from the screen to the database. these around me are my projects.">oi! eu sou o gustavo, desenvolvedor full stack. construo sistemas web da tela ao banco. esses aqui em volta são meus projetos.</p>
             <div class="vn__choices">
               <a class="vn__choice" href="#projetos" data-en="see projects">ver projetos</a>
               <a class="vn__choice" href="#contato" data-en="talk to me">falar comigo</a>
@@ -91,11 +91,15 @@
           <svg class="logo__orbit" viewBox="-120 -40 240 80" aria-hidden="true"><ellipse rx="112" ry="26" transform="rotate(-10)"/></svg>
           <span class="logo__gt" aria-hidden="true">gt</span>
         </a>
-        <ul class="info">
-          <li data-en="Full Stack Developer">Desenvolvedor Full Stack</li>
-          <li data-en="Systems Analysis and Development, FIAP">ADS na FIAP</li>
-          <li>Guarulhos, SP</li>
-        </ul>
+        <div class="id">
+          <p class="id__name">Gustavo Almeida</p>
+          <p class="id__role" data-en="Full Stack Developer">Desenvolvedor Full Stack</p>
+          <p class="id__meta" data-en="Systems Analysis and Development at FIAP, Guarulhos, SP">ADS na FIAP, Guarulhos, SP</p>
+        </div>
+        <nav class="id__links" aria-label="Perfis" data-en-aria-label="Profiles">
+          <a class="id__link" href="https://github.com/gtzall" target="_blank" rel="noopener">GitHub<span class="sr-only" data-en=" (opens in a new tab)"> (abre em nova aba)</span></a>
+          <a class="id__link" href="https://www.linkedin.com/in/gustavo-almeida-rodrigues" target="_blank" rel="noopener">LinkedIn<span class="sr-only" data-en=" (opens in a new tab)"> (abre em nova aba)</span></a>
+        </nav>
         <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
@@ -174,7 +178,6 @@
             <div><dt data-en="English">Inglês</dt><dd data-en="Basic to intermediate">Básico a intermediário</dd></div>
             <div><dt data-en="Looking for">Procuro</dt><dd data-en="A developer role: on site, hybrid or remote">Uma vaga em desenvolvimento: presencial, híbrida ou remota</dd></div>
           </dl>
-          <p class="pending" data-en="Pending: a paragraph of yours, in first person, about what drives you.">Pendente: um parágrafo seu, em primeira pessoa, sobre o que te move.</p>
         </div>
       </div>
     </section>
@@ -192,7 +195,7 @@
       </div>
       <p class="contact__status" role="status" aria-live="polite"></p>
       <footer class="foot">
-        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.18.">Protótipo v0.18.</span></p>
+        <p>© 2026 Gustavo Almeida Rodrigues. <span data-en="Prototype v0.19.">Protótipo v0.19.</span></p>
         <button class="foot__motion" type="button" aria-pressed="false" data-motion-toggle data-en="reduce motion">reduzir movimento</button>
         <a href="#inicio" data-en="back to top">voltar ao topo</a>
       </footer>
