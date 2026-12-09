@@ -198,12 +198,12 @@ async function terminal() {
     ['', '', 'rule'],
     ['cargo', 'Desenvolvedor Full Stack'],
     ['curso', 'Análise e Desenvolvimento de Sistemas, FIAP'],
-    ['local', 'São Paulo, SP'],
+    ['local', 'Guarulhos, SP'],
     ['front', 'TypeScript, React, Next.js, Tailwind'],
     ['back', 'Node.js, Python, Java'],
     ['dados', 'PostgreSQL, Supabase, SQLite'],
     ['entrega', 'Git, Docker, Vercel, Railway'],
-    ['idiomas', 'Português, inglês intermediário'],
+    ['idiomas', 'Português, inglês básico a intermediário'],
     ['procura', 'Estágio presencial, híbrido ou remoto'],
   ];
   const x0 = 600, y0 = 150, lh = 29;
@@ -216,7 +216,7 @@ async function terminal() {
   }).join('');
   const sw = [C.ink, C.deep, C.red, C.redHi, C.muted, C.cream].map((c, i) => `<rect x="${x0 + i * 36}" y="${y0 + info.length * lh + 2}" width="32" height="14" rx="3" fill="${c}" stroke="${C.cream}" stroke-opacity=".2"/>`).join('');
   const art = ascii.map((l, i) => `<text x="96" y="${132 + i * 17}" xml:space="preserve">${esc(l)}</text>`).join('');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Resumo: Desenvolvedor Full Stack, ADS na FIAP, São Paulo, TypeScript, React, Next.js, Node.js, PostgreSQL">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Resumo: Desenvolvedor Full Stack, ADS na FIAP, Guarulhos SP, TypeScript, React, Next.js, Node.js, PostgreSQL">
 <style>
 ${F.mono()}${baseCss}
 text{font-family:Mono;font-size:17px}
