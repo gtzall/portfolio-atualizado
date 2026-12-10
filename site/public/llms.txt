@@ -1,0 +1,16 @@
+# Gustavo Almeida Rodrigues
+
+> Desenvolvedor full stack em Guarulhos, SP. Estuda Análise e Desenvolvimento de Sistemas na FIAP e fez o técnico em Desenvolvimento de Sistemas (2023 a 2025). Procura estágio em desenvolvimento, presencial, híbrido ou remoto.
+
+## Projetos
+
+- [Garimpário](https://brecho-brown.vercel.app): brechó online em React, TypeScript e Supabase, com carrinho, área do cliente e painel de produtos.
+- [QuizMaster](https://tcc-2-0-ten.vercel.app): plataforma de quizzes em Next.js e TypeScript, TCC do curso técnico.
+- [GuaruToxi](https://toxicologico.vercel.app): site de exames toxicológicos em Guarulhos, em Next.js.
+- [Martins Motors](https://mm-ten-blond.vercel.app): loja de veículos com catálogo e financiamento, em React.
+- [Conecta Campus](https://gtzall.github.io/conecta-campus-fiap-html-css/): guia da FIAP Paulista em HTML e CSS.
+
+## Links
+
+- [GitHub](https://github.com/gtzall)
+- [LinkedIn](https://www.linkedin.com/in/gustavo-almeida-rodrigues)
