@@ -31,23 +31,19 @@ initMotion();
 initPersonas();
 mountHeroArt();
 
+// fotos de fundo em CSS só baixam quando a seção chega a uma tela de distância (.is-near nos estilos)
+const near = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('is-near'); near.unobserve(e.target); }
+}), { rootMargin: '100% 0px' });
+document.querySelectorAll('main > section').forEach((s) => near.observe(s));
+
 /* ---------- Boot ---------- */
-document.fonts.ready.then(() => {
-  initHero();
-  initNav();
-  initMenu();
-  initManifesto();
-  initWork();
-  initStack();
-  initDesign();
-  initAbout();
-  initContact();
-  initPersonaReactions();
-  initTravel();
-  initSweep();
-  initMagnetic();
-  initRevealTitles();
-  initCursor();
+// a mesma ordem de sempre, mas com uma pausa entre os módulos: o navegador pinta e responde no meio,
+// em vez de uma tarefa longa só (a abertura cobre a tela enquanto isso)
+const pause = () => new Promise((r) => setTimeout(r));
+document.fonts.ready.then(async () => {
+  for (const init of [initHero, initNav, initMenu, initManifesto, initWork, initStack, initDesign, initAbout, initContact,
+    initPersonaReactions, initTravel, initSweep, initMagnetic, initRevealTitles, initCursor]) { init(); await pause(); }
   playIntro(revealHero);
   ScrollTrigger.refresh();
   finishSwap(lenis); // veio de uma troca de idioma: volta ao mesmo ponto e levanta a cortina

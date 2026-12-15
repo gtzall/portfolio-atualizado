@@ -43,17 +43,21 @@ function scrollFx() {
   // o vidro da nav troca de tinta conforme a seção que passa por baixo dela (data-tone="dark" no HTML).
   // Pergunta à página o que está sob a pílula em vez de guardar posições: o pin do manifesto e o filtro
   // dos projetos mudam a altura da página e deixariam gatilhos com posições velhas.
+  // Um observador numa linha de 1 px logo abaixo da pílula: o navegador avisa quem cruza a linha, sem ler o layout no scroll.
   const pill = $('[data-pill]');
-  let frame = 0;
-  const tone = () => {
-    frame = 0;
-    const y = pill.getBoundingClientRect().bottom + 2;
-    const under = document.elementsFromPoint(innerWidth / 2, Math.max(2, y)).find((el) => !pill.contains(el) && el.closest('section'));
-    pill.classList.toggle('on-dark', under?.closest('section')?.dataset.tone === 'dark');
+  const under = new Set();
+  let io;
+  const watch = () => {
+    io?.disconnect(); under.clear();
+    const y = Math.max(2, Math.round(pill.getBoundingClientRect().bottom + 2));
+    io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? under.add(e.target) : under.delete(e.target)));
+      pill.classList.toggle('on-dark', [...under].at(-1)?.dataset.tone === 'dark');
+    }, { rootMargin: `-${y}px 0px -${Math.max(0, innerHeight - y - 1)}px 0px` });
+    $$('main > section').forEach((s) => io.observe(s));
   };
-  addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(tone); }, { passive: true });
-  addEventListener('resize', tone, { passive: true });
-  tone();
+  addEventListener('resize', watch, { passive: true });
+  watch();
   if (reduced) return;
   gsap.to('[data-hero-stage]', {
     scale: 0.94,

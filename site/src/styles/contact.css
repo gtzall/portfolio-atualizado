@@ -10,7 +10,9 @@
     linear-gradient(var(--red-deep), var(--red-deep)),
     url("/img/rose-bg.webp") right center / cover no-repeat;
   background-blend-mode: normal, multiply, normal;
+  background-image: linear-gradient(var(--ink) 0%, transparent 15%), linear-gradient(var(--red-deep), var(--red-deep)), image-set(url("/img/rose-bg.avif") type("image/avif"), url("/img/rose-bg.webp") type("image/webp"));
 }
+.js .contact:not(.is-near)::before { background-image: linear-gradient(var(--ink) 0%, transparent 15%), linear-gradient(var(--red-deep), var(--red-deep)), none; }
 .contact__eye {
   position: absolute; right: var(--pad); top: 4vh; width: clamp(100px, 13vw, 200px);
   fill: none; stroke: var(--paper); stroke-width: 1.6;

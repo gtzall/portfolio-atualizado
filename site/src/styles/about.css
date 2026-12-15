@@ -5,7 +5,9 @@
 .about::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28; mix-blend-mode: multiply;
   background: url("/img/ink-960.webp") right -10% top -20% / min(70vw, 900px) no-repeat;
+  background-image: image-set(url("/img/ink-960.avif") type("image/avif"), url("/img/ink-960.webp") type("image/webp"));
 }
+.js .about:not(.is-near)::before { background-image: none; }
 .about__inner {
   position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px;
   max-width: 1320px; margin: 0 auto; align-items: start;

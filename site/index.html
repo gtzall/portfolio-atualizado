@@ -79,7 +79,7 @@
       <h1 id="hero-name" class="sr-only">Gustavo Almeida</h1>
       <div class="hero__stage" data-hero-stage>
         <div class="stage">
-          <div class="stage__photo" aria-hidden="true"><img src="/img/hero-bg-1920.webp" srcset="/img/hero-bg-960.webp 960w, /img/hero-bg-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+          <div class="stage__photo" aria-hidden="true"><picture><source type="image/avif" srcset="/img/hero-bg-640.avif 640w, /img/hero-bg-960.avif 960w" sizes="(max-aspect-ratio: 4/5) 90vh, 106vw"><img src="/img/hero-bg-960.webp" srcset="/img/hero-bg-640.webp 640w, /img/hero-bg-960.webp 960w" sizes="(max-aspect-ratio: 4/5) 90vh, 106vw" alt="" fetchpriority="high" decoding="async"></picture></div>
           <span class="stage__band" aria-hidden="true"></span>
           <div class="stage__ctrl">
             <button class="ctrl ctrl--pause" type="button" data-pause data-en="pause">pausar</button>
@@ -120,7 +120,7 @@
     <!-- MANIFESTO: frases presas ao scroll sobre as fotos de fundo (trocam a cada frase) -->
     <section class="manifesto" aria-label="Como eu trabalho" data-en-aria-label="How I work" data-tone="dark">
       <div class="manifesto__pin">
-        <div class="bgph manifesto__bg" aria-hidden="true"><img src="/img/lights-bg.webp" alt="" loading="lazy" data-step="0"><img src="/img/ruins-bg.webp" alt="" loading="lazy" data-step="1"><img src="/img/medusa-bg.webp" alt="" loading="lazy" data-step="2"></div>
+        <div class="bgph manifesto__bg" aria-hidden="true"><picture><source srcset="/img/lights-bg.avif" type="image/avif"><img src="/img/lights-bg.webp" alt="" loading="lazy" decoding="async" data-step="0"></picture><picture><source srcset="/img/ruins-bg.avif" type="image/avif"><img src="/img/ruins-bg.webp" alt="" loading="lazy" decoding="async" data-step="1"></picture><picture><source srcset="/img/medusa-bg.avif" type="image/avif"><img src="/img/medusa-bg.webp" alt="" loading="lazy" decoding="async" data-step="2"></picture></div>
         <p class="manifesto__line" data-step="0" data-en="I design the interface">eu desenho a interface</p>
         <p class="manifesto__line" data-step="1" data-en="and write the system">e escrevo o sistema</p>
         <p class="manifesto__line" data-step="2" data-en="that makes it work">que faz ela funcionar</p>
@@ -129,7 +129,7 @@
 
     <!-- PROJETOS: "saves" de jogo, montados de src/projects.js (repositórios públicos do GitHub) -->
     <section id="projetos" class="work" aria-labelledby="work-title" data-tone="dark">
-      <div class="bgph work__bg" aria-hidden="true"><img src="/img/flowers-bg.webp" alt="" loading="lazy"></div>
+      <div class="bgph work__bg" aria-hidden="true"><picture><source srcset="/img/flowers-bg.avif" type="image/avif"><img src="/img/flowers-bg.webp" alt="" loading="lazy" decoding="async"></picture></div>
       <header class="work__head">
         <h2 id="work-title" class="work__title sect-title" data-alt="saves" data-en="projects">projetos</h2>
         <p class="work__count" aria-live="polite"><span data-count>05</span> <span data-en="projects">projetos</span></p>

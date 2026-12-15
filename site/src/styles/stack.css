@@ -14,6 +14,9 @@
   filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply;
   mask-image: linear-gradient(#000 40%, transparent);
 }
+.stack::before { background-image: image-set(url("/img/glasses-bg.avif") type("image/avif"), url("/img/glasses-bg.webp") type("image/webp")); }
+/* a foto só baixa quando a seção chega perto da tela (main.js marca .is-near) */
+.js .stack:not(.is-near)::before { background-image: none; }
 /* no PC a foto (retrato, 903 px) não estica na largura toda: vira um painel à direita, no tamanho dela,
    sumindo para a esquerda e para baixo atrás do título */
 @media (min-width: 900px) {

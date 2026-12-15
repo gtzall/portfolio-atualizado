@@ -10,6 +10,7 @@
   background:
     radial-gradient(90% 70% at 50% 40%, rgb(20 5 7 / .2), var(--ink)),
     url("/img/clouds-bg.webp") center / cover no-repeat;
+  background-image: radial-gradient(90% 70% at 50% 40%, rgb(20 5 7 / .2), var(--ink)), image-set(url("/img/clouds-bg.avif") type("image/avif"), url("/img/clouds-bg.webp") type("image/webp"));
 }
 .nf__ava { width: min(70vw, 360px); }
 .nf__title { color: var(--red-hi); }
