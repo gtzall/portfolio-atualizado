@@ -138,4 +138,6 @@ html:has(dialog[open]) .cursor { display: none; }
 .no-motion .vn__choice::after, .no-motion .chip::after { display: none; }
 /* "pausar" no hero e quem pede menos movimento ao sistema param o brilho também (inclusive sem JS) */
 .fx-paused .vn__choice::after, .fx-paused .chip::after { animation-play-state: paused; }
+/* fora da tela (fx/sweep.js) */
+.vn__choice.is-still::after, .chip.is-still::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .vn__choice::after, .chip::after { display: none; } }

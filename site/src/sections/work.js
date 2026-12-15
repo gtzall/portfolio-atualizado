@@ -143,7 +143,8 @@ export function initWork() {
   const fromHash = PROJECTS.findIndex((p) => location.hash === `#save-${p.id}`);
   if (fromHash >= 0) setTimeout(() => open(fromHash), 400);
 
-  if (!reduced) {
+  // os gatilhos medem a página ao nascer: numa tarefa à parte, para não somar à montagem numa tarefa longa só
+  if (!reduced) setTimeout(() => {
     // cada nome se preenche da esquerda para a direita enquanto sobe pela tela
     $$('.slot__name', list).forEach((el) => gsap.fromTo(el, { '--fill': '0%' }, {
       '--fill': '100%',
@@ -156,6 +157,6 @@ export function initWork() {
       ease: 'power2.inOut',
       scrollTrigger: { trigger: '.work__head', start: 'top 85%' },
     });
-  }
+  });
 
 }

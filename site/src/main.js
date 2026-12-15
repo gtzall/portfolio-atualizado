@@ -45,6 +45,7 @@ document.fonts.ready.then(async () => {
   for (const init of [initHero, initNav, initMenu, initManifesto, initWork, initStack, initDesign, initAbout, initContact,
     initPersonaReactions, initTravel, initSweep, initMagnetic, initRevealTitles, initCursor]) { init(); await pause(); }
   playIntro(revealHero);
+  await pause(); // a abertura monta a folha (muitos elementos); medir os gatilhos fica para a tarefa seguinte
   ScrollTrigger.refresh();
   finishSwap(lenis); // veio de uma troca de idioma: volta ao mesmo ponto e levanta a cortina
 });

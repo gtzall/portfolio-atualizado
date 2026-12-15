@@ -18,7 +18,8 @@ export function initStack() {
     </li>`).join('')}</ul>
   </div>`).join('');
 
-  if (!reduced) shelvesIn();
+  // cada gatilho mede a página ao nascer: numa tarefa à parte, para não somar à montagem numa tarefa longa só
+  if (!reduced) setTimeout(shelvesIn);
 }
 
 /* ---------- As ferramentas caem nas prateleiras ---------- */

@@ -58,6 +58,8 @@ export function playIntro(reveal) {
   if (!root.classList.contains('is-intro') || scrollY > 10) { root.classList.remove('is-intro'); el.remove(); reveal(); return; }
   el.classList.add('is-on'); // daqui em diante o JS segura a cortina, não o tempo-limite do <head>
   root.classList.remove('is-intro');
+  // o Lenis parado também marca o <html>: as duas trocas de classe juntas custam um recálculo de estilo só, não dois
+  lenis?.stop();
 
   const spec = innerWidth < innerHeight ? SHEETS.tall : SHEETS.wide;
   const [left, right] = tear();
@@ -65,6 +67,9 @@ export function playIntro(reveal) {
   // Atrás de cada metade, uma tira creme com o mesmo recorte faz a fibra branca do papel rasgado.
   const half = (clip, side) => `<div class="intro__half intro__half--${side}"><i class="intro__fiber" style="clip-path:${clip}"></i><div class="intro__clip" style="clip-path:${clip}">${sheet(spec)}</div></div>`;
   el.innerHTML = half(left, 'l') + half(right, 'r') + '<i class="intro__scan"></i>' + `<div class="intro__ava">${personaMarkup()}</div>`;
+  // a folha fica invisível sob a tinta até a linha do tempo dela existir (tarefa seguinte): sem quadro com a folha pronta
+  const parts = [...el.children];
+  parts.forEach((c) => { c.style.visibility = 'hidden'; });
 
   // a persona da abertura fica exatamente onde está a do hero: quando a folha sai, não há salto.
   // Mede de novo logo antes de ela entrar: no modo reduzido a transição de 1ms (base.css) ainda corre no primeiro quadro
@@ -74,77 +79,80 @@ export function playIntro(reveal) {
   const p = createPersona($('.persona', ava), { interactive: false });
   p.setFace('sleepy', 0);
   heroPersona.setFace('smirk', 0);
-  lenis?.stop();
+  // montar a folha e montar a linha do tempo dela em tarefas separadas: cada metade recalcula o estilo de mil elementos
+  setTimeout(() => {
+    parts.forEach((c) => { c.style.visibility = ''; });
 
-  const n = spec.cells.length;
-  const cells = $$('.intro__c', el), vl = $$('.intro__vl', el), hl = $$('.intro__hl', el);
-  const halves = $$('.intro__half', el), fibers = $$('.intro__fiber', el), scan = $('.intro__scan', el);
-  const code0 = $$('[data-code="0"]', el), code1 = $$('[data-code="1"]', el);
-  const write = (els, text) => els.forEach((e) => { e.textContent = text; });
-  // mesma ordem de impressão nas duas cópias da folha, senão a célula que cruza o rasgo imprime em dois tempos
-  const order = gsap.utils.shuffle([...Array(n).keys()]);
-  const at = (i) => order[i % n] * (reduced ? 0.04 : 0.055);
+    const n = spec.cells.length;
+    const cells = $$('.intro__c', el), vl = $$('.intro__vl', el), hl = $$('.intro__hl', el);
+    const halves = $$('.intro__half', el), fibers = $$('.intro__fiber', el), scan = $('.intro__scan', el);
+    const code0 = $$('[data-code="0"]', el), code1 = $$('[data-code="1"]', el);
+    const write = (els, text) => els.forEach((e) => { e.textContent = text; });
+    // mesma ordem de impressão nas duas cópias da folha, senão a célula que cruza o rasgo imprime em dois tempos
+    const order = gsap.utils.shuffle([...Array(n).keys()]);
+    const at = (i) => order[i % n] * (reduced ? 0.04 : 0.055);
 
-  let driven = '// cena.js';
-  write(code1, driven);
-  const drive = (line, act) => () => { driven += `\n${line}`; write(code1, driven); act(); };
-  const acts = [
-    () => p.setFace('neutral', 0.25),
-    () => p.lookAt(-0.9, 0),
-    () => p.lookAt(0.9, 0),
-    () => { p.lookAt(0, 0); p.setFace('smirk', 0.3); },
-  ];
+    let driven = '// cena.js';
+    write(code1, driven);
+    const drive = (line, act) => () => { driven += `\n${line}`; write(code1, driven); act(); };
+    const acts = [
+      () => p.setFace('neutral', 0.25),
+      () => p.lookAt(-0.9, 0),
+      () => p.lookAt(0.9, 0),
+      () => { p.lookAt(0, 0); p.setFace('smirk', 0.3); },
+    ];
 
-  const events = ['pointerdown', 'keydown', 'touchstart'];
-  const skip = () => tl.timeScale(5);
-  const done = () => { events.forEach((e) => removeEventListener(e, skip)); el.remove(); lenis?.start(); };
-  const tl = gsap.timeline({ paused: true, onComplete: done });
-  const typed = { k: 0 };
+    const events = ['pointerdown', 'keydown', 'touchstart'];
+    const skip = () => tl.timeScale(5);
+    const done = () => { events.forEach((e) => removeEventListener(e, skip)); el.remove(); lenis?.start(); };
+    const tl = gsap.timeline({ paused: true, onComplete: done });
+    const typed = { k: 0 };
 
-  if (reduced) {
-    // sem deslocamento: grade, células e adesivo aparecem por esmaecimento, a folha inteira some no fim
-    gsap.set(fibers, { autoAlpha: 0 });
-    tl.from([...vl, ...hl], { autoAlpha: 0, duration: 0.4 }, 0)
-      .from(cells, { autoAlpha: 0, duration: 0.3, stagger: at }, 0.2)
-      .call(() => write(code0, CODE0), [], 0.4)
-      .call(place, [], 0.85)
-      .from(ava, { autoAlpha: 0, duration: 0.4 }, 0.9);
-    DRIVE.forEach(([line, t], i) => tl.call(drive(line, acts[i]), [], t - 0.2));
-    tl.call(() => reveal(), [], 2.6)
-      .to(el, { autoAlpha: 0, duration: 0.5 }, 2.6);
-  } else {
-    gsap.set(ava, { rotation: -3 });
-    tl
-      // a grade se desenha: linhas de corte creme atravessando a tinta
-      .from(hl, { scaleX: 0, duration: 0.55, ease: 'expo.inOut', stagger: (i) => (i % (spec.rows - 1)) * 0.05 }, 0)
-      .from(vl, { scaleY: 0, duration: 0.55, ease: 'expo.inOut', stagger: (i) => (i % (spec.cols - 1)) * 0.04 }, 0.08)
-      // as células imprimem de cima para baixo, em degraus, como uma copiadora
-      .from(cells, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.32, ease: 'steps(6)', stagger: at }, 0.38)
-      .to(typed, { k: CODE0.length, duration: 0.6, ease: 'none', onUpdate: () => write(code0, CODE0.slice(0, Math.round(typed.k))) }, 0.6)
-      // a luz do scanner passa uma vez por cima de tudo
-      .fromTo(scan, { yPercent: -100, autoAlpha: 1 }, { yPercent: 900, duration: 0.7, ease: 'power1.inOut' }, 0.9)
-      .set(scan, { autoAlpha: 0 }, 1.6)
-      // a estrela é carimbada
-      .from($$('.intro__c--star svg', el), { scale: 2.4, rotation: -40, autoAlpha: 0, duration: 0.3, ease: 'expo.out' }, 1.25)
-      // o adesivo bate na folha, que treme com o tapa
-      .call(place, [], 1.35)
-      .from(ava, { scale: 1.5, rotation: -14, autoAlpha: 0, duration: 0.36, ease: 'expo.out' }, 1.4)
-      .fromTo(halves, { x: 0 }, { x: 5, duration: 0.05, repeat: 3, yoyo: true, ease: 'none' }, 1.48);
-    DRIVE.forEach(([line, t], i) => tl.call(drive(line, acts[i]), [], t));
-    tl.call(() => reveal({ ava: false, delay: 0.5 }), [], 2.65)
-      // o rasgo: as metades se soltam um pouco, depois saem cada uma para um lado
-      .set(fibers, { autoAlpha: 1 }, 2.65)
-      .set(el, { backgroundColor: 'transparent' }, 2.65)
-      .to(halves[0], { xPercent: -3, rotation: -1.5, duration: 0.25, ease: 'power2.out' }, 2.65)
-      .to(halves[1], { xPercent: 3, rotation: 1.5, duration: 0.25, ease: 'power2.out' }, 2.65)
-      .to(halves[0], { xPercent: -110, rotation: -9, duration: 0.7, ease: 'power3.in' }, 2.9)
-      .to(halves[1], { xPercent: 110, rotation: 9, duration: 0.7, ease: 'power3.in' }, 2.9)
-      .to(ava, { rotation: 0, '--o': 0, duration: 0.45, ease: 'power2.out' }, 2.9)
-      .to(ava, { autoAlpha: 0, duration: 0.15 }, 3.6);
-  }
-  events.forEach((e) => addEventListener(e, skip, { once: true, passive: true }));
+    if (reduced) {
+      // sem deslocamento: grade, células e adesivo aparecem por esmaecimento, a folha inteira some no fim
+      gsap.set(fibers, { autoAlpha: 0 });
+      tl.from([...vl, ...hl], { autoAlpha: 0, duration: 0.4 }, 0)
+        .from(cells, { autoAlpha: 0, duration: 0.3, stagger: at }, 0.2)
+        .call(() => write(code0, CODE0), [], 0.4)
+        .call(place, [], 0.85)
+        .from(ava, { autoAlpha: 0, duration: 0.4 }, 0.9);
+      DRIVE.forEach(([line, t], i) => tl.call(drive(line, acts[i]), [], t - 0.2));
+      tl.call(() => reveal(), [], 2.6)
+        .to(el, { autoAlpha: 0, duration: 0.5 }, 2.6);
+    } else {
+      gsap.set(ava, { rotation: -3 });
+      tl
+        // a grade se desenha: linhas de corte creme atravessando a tinta
+        .from(hl, { scaleX: 0, duration: 0.55, ease: 'expo.inOut', stagger: (i) => (i % (spec.rows - 1)) * 0.05 }, 0)
+        .from(vl, { scaleY: 0, duration: 0.55, ease: 'expo.inOut', stagger: (i) => (i % (spec.cols - 1)) * 0.04 }, 0.08)
+        // as células imprimem de cima para baixo, em degraus, como uma copiadora
+        .from(cells, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.32, ease: 'steps(6)', stagger: at }, 0.38)
+        .to(typed, { k: CODE0.length, duration: 0.6, ease: 'none', onUpdate: () => write(code0, CODE0.slice(0, Math.round(typed.k))) }, 0.6)
+        // a luz do scanner passa uma vez por cima de tudo
+        .fromTo(scan, { yPercent: -100, autoAlpha: 1 }, { yPercent: 900, duration: 0.7, ease: 'power1.inOut' }, 0.9)
+        .set(scan, { autoAlpha: 0 }, 1.6)
+        // a estrela é carimbada
+        .from($$('.intro__c--star svg', el), { scale: 2.4, rotation: -40, autoAlpha: 0, duration: 0.3, ease: 'expo.out' }, 1.25)
+        // o adesivo bate na folha, que treme com o tapa
+        .call(place, [], 1.35)
+        .from(ava, { scale: 1.5, rotation: -14, autoAlpha: 0, duration: 0.36, ease: 'expo.out' }, 1.4)
+        .fromTo(halves, { x: 0 }, { x: 5, duration: 0.05, repeat: 3, yoyo: true, ease: 'none' }, 1.48);
+      DRIVE.forEach(([line, t], i) => tl.call(drive(line, acts[i]), [], t));
+      tl.call(() => reveal({ ava: false, delay: 0.5 }), [], 2.65)
+        // o rasgo: as metades se soltam um pouco, depois saem cada uma para um lado
+        .set(fibers, { autoAlpha: 1 }, 2.65)
+        .set(el, { backgroundColor: 'transparent' }, 2.65)
+        .to(halves[0], { xPercent: -3, rotation: -1.5, duration: 0.25, ease: 'power2.out' }, 2.65)
+        .to(halves[1], { xPercent: 3, rotation: 1.5, duration: 0.25, ease: 'power2.out' }, 2.65)
+        .to(halves[0], { xPercent: -110, rotation: -9, duration: 0.7, ease: 'power3.in' }, 2.9)
+        .to(halves[1], { xPercent: 110, rotation: 9, duration: 0.7, ease: 'power3.in' }, 2.9)
+        .to(ava, { rotation: 0, '--o': 0, duration: 0.45, ease: 'power2.out' }, 2.9)
+        .to(ava, { autoAlpha: 0, duration: 0.15 }, 3.6);
+    }
+    events.forEach((e) => addEventListener(e, skip, { once: true, passive: true }));
 
-  // as fotos são leves (≈160 KB juntas) e o <head> já pediu; espera decodificarem, mas nunca mais que 700 ms
-  const ready = Promise.all([1, 2, 3, 4, 5, 6].map((i) => { const im = new Image(); im.src = `/img/intro-${i}.webp`; return im.decode().catch(() => {}); }));
-  Promise.race([ready, new Promise((ok) => setTimeout(ok, 700))]).then(() => tl.play());
+    // as fotos são leves (≈160 KB juntas) e o <head> já pediu; espera decodificarem, mas nunca mais que 700 ms
+    const ready = Promise.all([1, 2, 3, 4, 5, 6].map((i) => { const im = new Image(); im.src = `/img/intro-${i}.webp`; return im.decode().catch(() => {}); }));
+    Promise.race([ready, new Promise((ok) => setTimeout(ok, 700))]).then(() => tl.play());
+  });
 }
