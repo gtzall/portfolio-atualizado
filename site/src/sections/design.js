@@ -47,9 +47,6 @@ const grade = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? t('AA grande',
 const num = (r) => t(r.toFixed(1).replace('.', ','), r.toFixed(1));
 const contrast = (name, c, bg) => { const r = ratio(c, bg); return `<li><span>${name}</span><span>${num(r)}:1 ${grade(r)}</span></li>`; };
 
-// cabeçalho de seção do manual: título à esquerda, o que a seção mostra embaixo
-const sec = (title, note, body, cls = '') => `<section class="bk__sec ${cls}"><header class="bk__h"><h4>${title}</h4><p>${note}</p></header><div class="bk__body">${body}</div></section>`;
-
 // ícone de aplicativo: o ícone do projeto, a gt, ou a inicial no desenho da marca
 function appIcon(d) {
   const [bg, fg] = d.surfaces[1], m = d.mark;
@@ -60,7 +57,10 @@ function appIcon(d) {
   return `<div class="bk-app" style="background:${bg}">${inner}</div>`;
 }
 
-function board(d) {
+// A apresentação de cada marca: sete telas, uma ideia por tela, como uma identidade mostrada a um cliente.
+// 1 a marca surge (cada projeto com a própria luz: d.intro), 2 o conceito numa palavra, 3 a construção,
+// 4 a cor, 5 a tipografia, 6 as aplicações, 7 o fechamento com a passagem para o próximo projeto.
+function board(d, next) {
   const [cbg, cfg] = d.cover, [pbg, pfg] = d.page;
   const ink = d.surfaces[0][1] || pfg;
   const title = d.type[0], text = d.type[d.type.length - 1];
@@ -70,45 +70,44 @@ function board(d) {
     [t('Não trocar a cor', 'Do not recolour'), 'filter:hue-rotate(140deg) saturate(1.6)'],
     [t('Não aplicar efeitos', 'Do not add effects'), 'filter:drop-shadow(4px 6px 0 rgb(0 0 0 / .45)) blur(.6px)'],
   ];
+  const page = `background:${pbg};color:${pfg}`;
+  const scene = (n, label, body, style = page) => `<section class="sc sc--${n}" aria-label="${label}" style="${style}">${body}</section>`;
   return `
-    <header class="board__head">
-      <h3 class="board__name" tabindex="-1">${d.name}</h3>
-      <p class="board__meta">${d.kind}, ${d.year}</p>
-      <p class="board__lead">${d.lead}</p>
-    </header>
-    <article class="bk" style="--pg:${pbg};--pi:${pfg};--ac:${d.accent}">
-      <section class="bk__cover" style="background:${cbg};color:${cfg}">
-        <div class="bk__cover-brand">${mark(d, cfg, true)}<p>${d.line}</p></div>
-        <dl class="bk__cover-meta">
-          <div><dt>${t('Projeto', 'Project')}</dt><dd>${d.name}</dd></div>
-          <div><dt>${t('Tipo', 'Type')}</dt><dd>${d.kind}</dd></div>
-          <div><dt>${t('Ano', 'Year')}</dt><dd>${d.year}</dd></div>
-        </dl>
-        ${shot(d.screens[0])}
-      </section>
+    <h3 class="board__name sr-only" tabindex="-1">${d.name}</h3>
+    <article class="bk" data-intro="${d.intro}" style="--pg:${pbg};--pi:${pfg};--ac:${d.accent};--cb:${cbg};--cf:${cfg}">
 
-      ${sec(t('Marca', 'Logo'), t('A marca em cor cheia, com a área de proteção em volta. Nada entra nesse espaço.', 'The logo in full colour, with its clear space around it. Nothing goes inside that space.'), `
-        <div class="bk-logo">
-          <div class="bk-logo__stage"><span class="bk-clear">${mark(d, ink, Boolean(d.mark.gt))}</span></div>
-          <div class="bk-logo__sizes">${[44, 30, 18].map((h) => `<div><span class="bk-size" style="font-size:${h}px">${mark(d, ink)}</span><small>${h} px</small></div>`).join('')}</div>
-        </div>`)}
+      ${scene('mark', t('Marca', 'Logo'), `
+        <div class="sc-mark__light" aria-hidden="true"></div>
+        <div class="sc-mark__brand">${mark(d, cfg, true)}</div>
+        <p class="sc-mark__meta">${d.kind}, ${d.year}</p>`, `background:${cbg};color:${cfg}`)}
 
-      ${sec(t('Versões', 'Versions'), t('A mesma marca no fundo claro, na cor da marca e no escuro.', 'The same logo on light, on the brand colour and on dark.'), `
-        <div class="bk-vers">${d.surfaces.map(([bg, fg]) => `<div style="background:${bg}">${mark(d, fg)}</div>`).join('')}</div>`)}
+      ${scene('idea', t('Conceito', 'Concept'), `
+        <p class="sc-idea__word" style="font-family:${q(title[1])}">${d.concept}</p>
+        <p class="sc-idea__lead">${d.lead}</p>`)}
 
-      ${sec(t('Usos incorretos', 'Incorrect use'), t('O que nunca fazer com a marca.', 'What never to do with the logo.'), `
-        <ul class="bk-dont">${misuse.map(([label, css]) => `<li><div><span style="${css}">${mark(d, ink)}</span></div><p>${label}</p></li>`).join('')}</ul>`)}
+      ${scene('build', t('Construção', 'Construction'), `
+        <h4 class="sc__h">${t('Construção', 'Construction')}</h4>
+        <div class="sc-build__stage">
+          <svg class="sc-build__lines" aria-hidden="true"></svg>
+          <span class="bk-clear" data-measure>${mark(d, ink, Boolean(d.mark.gt))}</span>
+        </div>
+        <p class="sc__note">${t('A marca em cor cheia e a área de proteção em volta. Nada entra nesse espaço.', 'The logo in full colour and its clear space. Nothing goes inside that space.')}</p>
+        <div class="bk-logo__sizes">${[44, 30, 18].map((h) => `<div><span class="bk-size" style="font-size:${h}px">${mark(d, ink)}</span><small>${h} px</small></div>`).join('')}</div>
+        <ul class="bk-dont" aria-label="${t('Usos incorretos', 'Incorrect use')}">${misuse.map(([label, css]) => `<li><div><span style="${css}">${mark(d, ink)}</span></div><p>${label}</p></li>`).join('')}</ul>`)}
 
-      ${sec(t('Cor', 'Colour'), t('Cores tiradas do código do projeto, com o contraste medido contra branco e preto.', 'Colours taken from the project\'s code, with contrast measured against white and black.'), `
-        <ul class="bk-pal" data-n="${d.palette.length}"${d.palette.length % 3 === 2 ? " data-lead" : ""}>${d.palette.map(([name, hex, css]) => {
+      ${scene('color', t('Cor', 'Colour'), `
+        <h4 class="sc__h">${t('Cor', 'Colour')}</h4>
+        <p class="sc__note">${t('Tiradas do código do projeto, com o contraste medido contra branco e preto.', 'Taken from the project\'s code, with contrast measured against white and black.')}</p>
+        <ul class="bk-pal" data-n="${d.palette.length}">${d.palette.map(([name, hex, css], i) => {
           const c = rgb(hex), on = ratio(c, WHITE) >= ratio(c, BLACK) ? '#fff' : '#111';
-          return `<li><div class="bk-pal__chip" style="background:${css || hex};color:${on}"><b>${name}</b></div>
+          return `<li style="--i:${i};background:${css || hex};color:${on}"><b>${name}</b>
             <dl><div><dt>HEX</dt><dd>${hex}</dd></div><div><dt>RGB</dt><dd>${c.join(' ')}</dd></div></dl>
             <ul class="bk-pal__ct">${contrast(t('Branco', 'White'), c, WHITE)}${contrast(t('Preto', 'Black'), c, BLACK)}</ul></li>`;
         }).join('')}</ul>`)}
 
-      ${sec(t('Tipografia', 'Typography'), t('As famílias do projeto no próprio desenho e a hierarquia de títulos e texto.', 'The project\'s typefaces in their own design, and the hierarchy of titles and text.'), `
-        <div class="bk-fam">${d.type.map(([fam, css, use]) => `<div class="bk-fam__it" style="font-family:${q(css)}">
+      ${scene('type', t('Tipografia', 'Typography'), `
+        <h4 class="sc__h">${t('Tipografia', 'Typography')}</h4>
+        <div class="bk-fam">${d.type.map(([fam, css, use], i) => `<div class="bk-fam__it" style="--i:${i};font-family:${q(css)}">
           <span class="bk-fam__aa" aria-hidden="true">Aa</span>
           <p class="bk-fam__name"><b>${fam}</b><small>${use}</small></p>
           <p class="bk-fam__abc" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div>`).join('')}</div>
@@ -118,17 +117,41 @@ function board(d) {
           <li><small>${t('Texto', 'Body')}, ${text[0]}</small><p style="font-family:${q(text[1])};font-size:1rem;line-height:1.55;max-width:62ch">${d.lead}</p></li>
         </ol>`)}
 
-      ${sec(t('Aplicações', 'Applications'), t('Telas reais do projeto e a marca em peças de exemplo: post e ícone de aplicativo.', 'Real screens of the project and the logo on sample pieces: a post and an app icon.'), `
+      ${scene('apps', t('Aplicações', 'Applications'), `
+        <h4 class="sc__h">${t('Aplicações', 'Applications')}</h4>
+        <div class="bk-apps__screens" data-n="${d.screens.length}">${d.screens.map(shot).join('')}</div>
+        <div class="bk-vers">${d.surfaces.map(([bg, fg]) => `<div style="background:${bg}">${mark(d, fg)}</div>`).join('')}</div>
         <div class="bk-apps">
-          <div class="bk-apps__screens" data-n="${d.screens.length}">${d.screens.map(shot).join('')}</div>
           <div class="bk-post" style="background:${d.surfaces[2][0]};color:${d.surfaces[2][1] || cfg}">${mark(d, d.surfaces[2][1] || cfg)}<p>${d.line}</p></div>
           <div class="bk-icons">${appIcon(d)}<small>${t('Ícone de aplicativo', 'App icon')}</small></div>
-        </div>`)}
+        </div>
+        ${d.faces ? `<div class="sc-apps__extra"><p class="sc__note">${t(`${d.faces.length} caras do rig de expressões. Passe o mouse para ela sorrir.`, `${d.faces.length} faces of the expression rig. Hover to make it smile.`)}</p><div class="bp__per" data-faces></div></div>` : ''}
+        ${d.posters ? `<div class="bk-posters">${d.posters.map(([src, line]) => `<div class="bp__poster"><img src="${src}" alt="" loading="lazy"><p>${line}</p><span aria-hidden="true">gt</span></div>`).join('')}</div>` : ''}`)}
 
-      ${d.faces ? sec(t('Persona', 'Persona'), t(`${d.faces.length} caras do rig de expressões. Passe o mouse para ela sorrir.`, `${d.faces.length} faces of the expression rig. Hover to make it smile.`), '<div class="bp__per" data-faces></div>') : ''}
-      ${d.posters ? sec(t('Cartazes', 'Posters'), t('As fotos que o site usa, em cinza com carmim cheio.', 'The photos the site uses, in grey with full carmine.'), `
-        <div class="bk-posters">${d.posters.map(([src, line]) => `<div class="bp__poster"><img src="${src}" alt="" loading="lazy"><p>${line}</p><span aria-hidden="true">gt</span></div>`).join('')}</div>`) : ''}
+      ${scene('end', t('Fechamento', 'Closing'), `
+        <div class="sc-end__brand">${mark(d, cfg)}</div>
+        <p class="sc-end__line">${d.line}</p>
+        <button type="button" class="sc-end__next" data-next="${next.i}" style="--nb:${next.d.cover[0]};--nf:${next.d.cover[1]}">
+          <small>${t('Próximo projeto', 'Next project')}</small><span>${next.d.name}</span>
+        </button>`, `background:${cbg};color:${cfg}`)}
     </article>`;
+}
+
+// a construção: linhas medidas na marca de verdade (caixa, meio, área de proteção e o círculo que a contém)
+function drawConstruction(host) {
+  const stage = $('.sc-build__stage', host), svg = $('.sc-build__lines', host), box = $('[data-measure]', host);
+  if (!stage || !svg || !box) return;
+  const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect(), m = (box.firstElementChild || box).getBoundingClientRect();
+  const x = (v) => (v - s.left).toFixed(1), y = (v) => (v - s.top).toFixed(1);
+  const cx = (m.left + m.right) / 2, cy = (m.top + m.bottom) / 2;
+  const lines = [
+    [0, y(m.top), s.width, y(m.top)], [0, y(cy), s.width, y(cy)], [0, y(m.bottom), s.width, y(m.bottom)],
+    [x(m.left), 0, x(m.left), s.height], [x(cx), 0, x(cx), s.height], [x(m.right), 0, x(m.right), s.height],
+  ];
+  svg.setAttribute('viewBox', `0 0 ${s.width.toFixed(1)} ${s.height.toFixed(1)}`);
+  svg.innerHTML = lines.map(([a, c, e, f], i) => `<line x1="${a}" y1="${c}" x2="${e}" y2="${f}" pathLength="1" style="--i:${i}"/>`).join('')
+    + `<rect class="clear" x="${x(b.left)}" y="${y(b.top)}" width="${b.width.toFixed(1)}" height="${b.height.toFixed(1)}" pathLength="1"/>`
+    + `<circle class="ring" cx="${x(cx)}" cy="${y(cy)}" r="${(Math.min(m.width, m.height) / 2).toFixed(1)}" pathLength="1"/>`;
 }
 
 // persona parada (é uma prancha): uma cara por expressão do rig; o hover sorri
@@ -147,26 +170,56 @@ function mountFaces(box, faces) {
 
 export function initDesign() {
   const dlg = $('#designs'), index = $('[data-designs-index]', dlg), host = $('[data-designs-board]', dlg);
-  let at = -1;
+  let at = -1, io, ro;
+
+  // cada tela ganha .in quando entra na janela; a animação de cada uma é só CSS (design.css), sem laço rodando
+  const watch = () => {
+    io?.disconnect();
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+      { root: dlg, rootMargin: '0px 0px -22% 0px' }); // pela borda e não por fração: telas mais altas que a janela também entram
+    $$('.sc', host).forEach((s) => (reduced ? s.classList.add('in') : io.observe(s)));
+  };
 
   const show = (i, focus) => {
     if (i === at) return;
     at = i;
-    const d = DESIGNS[i];
-    host.innerHTML = board(d);
-    loadFonts(d);
+    const d = DESIGNS[i], n = (i + 1) % DESIGNS.length;
+    host.innerHTML = board(d, { i: n, d: DESIGNS[n] });
     const faces = $('[data-faces]', host);
     if (faces) mountFaces(faces, d.faces);
     $$('button', index).forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
-    if (focus) $('.board__name', host).focus({ preventScroll: true });
     dlg.scrollTop = 0;
-    // a prancha entra de uma vez, numa cortina só
-    if (!reduced) gsap.fromTo($('.bk', host), { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expo.inOut', delay: 0.1, clearProps: 'clipPath' });
+    watch();
+    // as linhas da construção são medidas na marca já com a fonte do projeto, e refeitas se a janela mudar
+    loadFonts(d).then(() => document.fonts.ready).then(() => drawConstruction(host));
+    ro?.disconnect();
+    ro = new ResizeObserver(() => drawConstruction(host));
+    const stage = $('.sc-build__stage', host);
+    if (stage) ro.observe(stage);
+    $('[data-next]', host)?.addEventListener('click', (e) => go(n, e.currentTarget));
+    if (focus) $('.board__name', host).focus({ preventScroll: true });
+  };
+
+  // passagem contínua: a cor de capa do próximo projeto cresce a partir do botão até cobrir a tela,
+  // a apresentação troca por baixo e a nova capa já está no lugar quando o círculo some
+  const go = (i, from) => {
+    if (reduced || !from) { show(i, true); return; }
+    const r = from.getBoundingClientRect(), d = DESIGNS[i];
+    const veil = document.createElement('div');
+    veil.className = 'sc-veil';
+    veil.style.background = d.cover[0];
+    dlg.append(veil);
+    const at0 = `circle(0px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`;
+    const at1 = `circle(150% at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`;
+    gsap.fromTo(veil, { clipPath: at0 }, {
+      clipPath: at1, duration: 0.9, ease: 'expo.inOut',
+      onComplete: () => { show(i, true); gsap.to(veil, { opacity: 0, duration: 0.5, delay: 0.15, onComplete: () => veil.remove() }); },
+    });
   };
 
   // índice em texto: nome, tipo e ano de cada prancha
   index.innerHTML = `<ol>${DESIGNS.map((d, i) => `<li><button type="button" data-board="${i}"><span>${d.name}</span><small>${d.kind}, ${d.year}</small></button></li>`).join('')}</ol>`;
-  $$('[data-board]', index).forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.board), true)));
+  $$('[data-board]', index).forEach((b) => b.addEventListener('click', () => (at < 0 ? show : go)(Number(b.dataset.board), b)));
 
   const open = () => {
     if (dlg.open) return;

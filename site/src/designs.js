@@ -6,11 +6,12 @@
 //   cover: cores da capa [fundo, texto]. surfaces: os três fundos da linha "marca" [fundo, cor da marca].
 //   page: fundo e texto das páginas do manual [fundo, texto]. accent: cor dos títulos de seção e fios.
 //   type: [família, font-family do CSS, uso]. As fontes de fora só carregam quando a prancha abre.
+//   concept: a ideia da marca em uma palavra, tirada do texto real do projeto. intro: a luz da primeira tela (ink, grid, glow, paper, night).
 import { t } from './core/i18n.js';
 
 export const DESIGNS = [
   {
-    id: 'portfolio', name: t('Este portfólio', 'This portfolio'), year: '2026', kind: t('Identidade pessoal', 'Personal identity'),
+    id: 'portfolio', concept: t('Colagem.', 'Collage.'), intro: 'ink', name: t('Este portfólio', 'This portfolio'), year: '2026', kind: t('Identidade pessoal', 'Personal identity'),
     lead: t('O carmim e o cinza das minhas colagens viraram o site: fotos em duotom, gótico nos títulos, a marca gt com órbita e a persona que eu desenhei, com rig de expressões.',
       'The carmine and grey of my collages became the site: duotone photos, blackletter titles, the gt mark with its orbit and the persona I drew, with an expression rig.'),
     line: t('Sistemas web da tela ao banco, com cara de colagem.', 'Web systems from screen to database, with a collage look.'),
@@ -38,7 +39,7 @@ export const DESIGNS = [
     ],
   },
   {
-    id: 'sadec', name: 'SADEC', year: '2026', kind: t('Sistema de design / acadêmico', 'Design system / academic'),
+    id: 'sadec', concept: t('Precisão suave.', 'Soft precision.'), intro: 'grid', name: 'SADEC', year: '2026', kind: t('Sistema de design / acadêmico', 'Design system / academic'),
     lead: t('O sistema se chama Precisão suave: uma gramática só para as quatro áreas do portal, e cada área troca apenas o acento. Azul no Delivery, teal na Saúde, lilás no Drone Bot e o painel escuro na Central.',
       'The system is called Soft precision: one grammar for the four areas of the portal, and each area only swaps the accent. Blue for Delivery, teal for Health, lilac for the Drone Bot and the dark panel for the operations center.'),
     line: t('Rede de drones de entrega e cuidado, do portal ao banco.', 'A delivery and care drone network, from the portal to the database.'),
@@ -61,7 +62,7 @@ export const DESIGNS = [
     screens: ['sadec-inicio-1280', 'sadec-central-1280', 'sadec-rastreamento-1280'],
   },
   {
-    id: 'quizmaster', name: 'QuizMaster', year: '2025', kind: t('Web app / TCC', 'Web app / final project'),
+    id: 'quizmaster', concept: t('Estudar.', 'Study.'), intro: 'glow', name: 'QuizMaster', year: '2025', kind: t('Web app / TCC', 'Web app / final project'),
     lead: t('Tema escuro em ardósia, com o gradiente de azul para roxo no nome e o de ciano para azul nos botões. Tudo em Inter.',
       'A dark slate theme, with the blue to purple gradient on the name and the cyan to blue one on the buttons. All set in Inter.'),
     line: t('Plataforma de quizzes para estudar e se preparar para provas.', 'A quiz platform for studying and getting ready for exams.'),
@@ -80,7 +81,7 @@ export const DESIGNS = [
     screens: ['quizmaster-inicio-800'],
   },
   {
-    id: 'garimpario', name: 'Garimpário', year: '2026', kind: 'Full stack / e-commerce',
+    id: 'garimpario', concept: t('Garimpo.', 'Treasure hunt.'), intro: 'paper', name: 'Garimpário', year: '2026', kind: 'Full stack / e-commerce',
     lead: t('Garimpo vintage com cara de loja grande: papel quente, terracota, sálvia e mostarda. Playfair Display no nome e nos títulos, Space Grotesk no resto.',
       'Vintage thrifting that feels like a big store: warm paper, terracotta, sage and mustard. Playfair Display for the name and titles, Space Grotesk for the rest.'),
     line: t('Marketplace de moda circular, um brechó online com estética de garimpo.', 'A circular fashion marketplace, an online thrift store that feels like a treasure hunt.'),
@@ -101,7 +102,7 @@ export const DESIGNS = [
     screens: ['garimpario-inicio-800'],
   },
   {
-    id: 'conecta', name: 'Conecta Campus', year: '2026', kind: t('Site estático / acadêmico', 'Static site / academic'),
+    id: 'conecta', concept: t('Noite.', 'Night.'), intro: 'night', name: 'Conecta Campus', year: '2026', kind: t('Site estático / acadêmico', 'Static site / academic'),
     lead: t('Noite quase preta, carmim no acento e rosa nos links. O ícone CC com o sublinhado carmim abre a marca, e o site inteiro é Roboto, só HTML e CSS.',
       'Almost black night, carmine for the accent and pink for the links. The CC icon with its carmine underline opens the brand, and the whole site is Roboto, only HTML and CSS.'),
     line: t('Guia estudantil da FIAP Paulista em quatro páginas.', 'A student guide to FIAP Paulista in four pages.'),
