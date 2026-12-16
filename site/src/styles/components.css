@@ -75,8 +75,8 @@ html.swap-out::after { animation: swapOut 750ms cubic-bezier(.7, 0, .2, 1) both;
 .cursor.is-hot { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: rgb(239 228 214 / .12); box-shadow: 0 0 0 1.5px var(--cream), 0 0 0 3px var(--blood-ink); }
 .cursor.is-down { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
 /* o cursor nativo some só enquanto o ponto pode ser visto (um diálogo aberto fica na camada de cima e o esconderia) */
-html.has-cursor:not(:has(dialog[open])), html.has-cursor:not(:has(dialog[open])) * { cursor: none !important; }
-html:has(dialog[open]) .cursor { display: none; }
+html.has-cursor:not(.dlg-open), html.has-cursor:not(.dlg-open) * { cursor: none !important; }
+html.dlg-open .cursor { display: none; }
 
 /* Desfoque progressivo na borda inferior da tela (só depois do hero) */
 .edgeblur {

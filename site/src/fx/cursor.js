@@ -12,6 +12,11 @@ export function initCursor() {
   dot.setAttribute('aria-hidden', 'true');
   document.body.append(dot);
   document.documentElement.classList.add('has-cursor');
+  // com uma janela aberta volta o cursor do sistema. Uma classe no html, e não :has(dialog[open]) no CSS:
+  // o :has fazia o navegador recalcular a página inteira a cada elemento montado dentro da janela (5 s nos Designs)
+  const html = document.documentElement;
+  const sync = () => html.classList.toggle('dlg-open', Boolean(document.querySelector('dialog[open]')));
+  new MutationObserver(sync).observe(document.body, { subtree: true, attributeFilter: ['open'] });
   const x = gsap.quickTo(dot, 'x', { duration: 0.18, ease: 'power3.out' });
   const y = gsap.quickTo(dot, 'y', { duration: 0.18, ease: 'power3.out' });
   addEventListener('pointermove', (e) => {

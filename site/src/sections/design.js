@@ -185,8 +185,12 @@ export function initDesign() {
     at = i;
     const d = DESIGNS[i], n = (i + 1) % DESIGNS.length;
     host.innerHTML = board(d, { i: n, d: DESIGNS[n] });
+    // a persona (três rigs) só é montada quando a tela de aplicações chega perto: abrir a página fica leve
     const faces = $('[data-faces]', host);
-    if (faces) mountFaces(faces, d.faces);
+    if (faces) {
+      const fo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fo.disconnect(); mountFaces(faces, d.faces); } }, { root: dlg, rootMargin: '600px 0px' });
+      fo.observe(faces);
+    }
     $$('button', index).forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
     dlg.scrollTop = 0;
     watch();
