@@ -98,7 +98,7 @@ function board(d, next) {
       ${scene('color', t('Cor', 'Colour'), `
         <h4 class="sc__h">${t('Cor', 'Colour')}</h4>
         <p class="sc__note">${t('Tiradas do código do projeto, com o contraste medido contra branco e preto.', 'Taken from the project\'s code, with contrast measured against white and black.')}</p>
-        <ul class="bk-pal" data-n="${d.palette.length}">${d.palette.map(([name, hex, css], i) => {
+        <ul class="bk-pal" data-n="${d.palette.length}" style="--n:${d.palette.length}">${d.palette.map(([name, hex, css], i) => {
           const c = rgb(hex), on = ratio(c, WHITE) >= ratio(c, BLACK) ? '#fff' : '#111';
           return `<li style="--i:${i};background:${css || hex};color:${on}"><b>${name}</b>
             <dl><div><dt>HEX</dt><dd>${hex}</dd></div><div><dt>RGB</dt><dd>${c.join(' ')}</dd></div></dl>

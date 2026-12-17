@@ -16,10 +16,10 @@ const img = (name, widths, alt = '', sizes = '(max-width: 760px) 92vw, 34vw') =>
   const srcset = widths.map((w) => `/img/${name}-${w}.webp ${w}w`).join(', ');
   return `<img src="/img/${name}-${widths[0]}.webp" srcset="${srcset}" sizes="${sizes}" alt="${alt}" loading="lazy">`;
 };
-const pad = (n) => String(n).padStart(2, '0');
+const pad = (n) => String(n);
 // link externo; "of" entra só para o leitor de tela (vários "ver no ar" na mesma lista precisam dizer de qual projeto)
 const ext = (href, label, of = '', cls = 'chip') => href
-  ? `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${label}<span class="sr-only">${of ? ` ${t('do', 'for')} ${of}` : ''} ${t('(abre em nova aba)', '(opens in a new tab)')}</span> <span aria-hidden="true">↗</span></a>`
+  ? `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${label}<span class="sr-only">${of ? ` ${t('do', 'for')} ${of}` : ''} ${t('(abre em nova aba)', '(opens in a new tab)')}</span></a>`
   : '';
 
 export function initWork() {
@@ -101,7 +101,7 @@ export function initWork() {
     const cover = img(p.cover, p.widths, '', '(max-width: 1100px) 100vw, 1100px');
     // a capa também leva ao site no ar: é o primeiro lugar onde a pessoa clica
     body.innerHTML = `<div class="case__hero">${p.live
-      ? `<a href="${p.live}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${cover}<span class="case__go">${t('abrir o site', 'open the site')} ↗</span></a>`
+      ? `<a href="${p.live}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${cover}<span class="case__go">${t('abrir o site', 'open the site')}</span></a>`
       : cover}</div>
       <div class="case__body">
         <h2 id="case-title" class="case__title" tabindex="-1">${p.name}</h2>

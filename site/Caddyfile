@@ -9,6 +9,8 @@
 	respond /health 200
 
 	header {
+		# os dois sha256 são os scripts inline de index.html e 404.html: se um deles mudar, gere o hash de novo
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-VDqzORXGMy/WQlfrcfIFJwxGcEmZG4Ev+OT2816moTA=' 'sha256-bYbSeSaXxFi/oaCd+JBXSD5NUEaMT2dSyoK2X7nqKGI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Referrer-Policy "strict-origin-when-cross-origin"
