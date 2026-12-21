@@ -7,6 +7,7 @@ import { $, $$ } from '../core/dom.js';
 import { reduced, finePointer, lenis } from '../core/motion.js';
 import { PROJECTS } from '../projects.js';
 import { t } from '../core/i18n.js';
+import { assemble } from '../fx/fragments.js';
 
 gsap.registerPlugin(Flip);
 
@@ -127,8 +128,9 @@ export function initWork() {
       $('#case-title', body).focus({ preventScroll: true });
       dlg.scrollTop = 0;
     }));
-    if (dlg.open) return;
+    if (dlg.open) { assemble($('.case__hero', body)); return; }
     dlg.showModal();
+    assemble($('.case__hero', body));
     lenis?.stop();
     if (!reduced) gsap.fromTo(dlg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out' });
   };
