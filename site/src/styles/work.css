@@ -87,3 +87,17 @@
   .dock__filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .dock__filters button { flex: none; padding: 9px 8px; font-size: .76rem; }
 }
+
+/* prévia líquida (fx/liquid.js): a tela tem 8% de folga em volta para as bordas ondularem */
+.slot-preview.is-liquid { overflow: visible; box-shadow: none; border-radius: 0; }
+.slot-preview.is-on { pointer-events: auto; cursor: pointer; }
+.slot-preview canvas { position: absolute; inset: -8%; width: 116%; height: 116%; }
+.is-liquid img { display: none; }
+/* o projeto da vez: o nome avança e os outros recuam */
+/* a folga em cima evita cortar o acento (o texto é um recorte do fundo) */
+.slot__name { padding-top: .14em; margin-top: -.14em; }
+:is(.slot__name, .slot__meta) { transition: translate 700ms var(--ease-out); }
+.slot.is-active :is(.slot__name, .slot__meta) { translate: 14px 0; }
+.slot__open { transition: color var(--t-micro), padding 500ms var(--ease-out), opacity 500ms; }
+.slots:has(.is-active) .slot:not(.is-active, :hover, :focus-within) .slot__open { opacity: .62; }
+@media (max-width: 760px) { .slot.is-active :is(.slot__name, .slot__meta) { translate: none; } }

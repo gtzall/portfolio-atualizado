@@ -12,7 +12,6 @@ import { playIntro } from './sections/intro.js';
 import { initNav } from './sections/nav.js';
 import { initMenu } from './sections/menu.js';
 import { initManifesto } from './sections/manifesto.js';
-import { initDrum } from './sections/drum.js';
 import { initWork } from './sections/work.js';
 import { initStack } from './sections/stack.js';
 import { initDesign } from './sections/design.js';
@@ -43,7 +42,7 @@ document.querySelectorAll('main > section').forEach((s) => near.observe(s));
 // em vez de uma tarefa longa só (a abertura cobre a tela enquanto isso)
 const pause = () => new Promise((r) => setTimeout(r));
 document.fonts.ready.then(async () => {
-  for (const init of [initHero, initNav, initMenu, initManifesto, initDrum, initWork, initStack, initDesign, initAbout, initContact,
+  for (const init of [initHero, initNav, initMenu, initManifesto, initWork, initStack, initDesign, initAbout, initContact,
     initPersonaReactions, initTravel, initSweep, initMagnetic, initRevealTitles, initCursor]) { init(); await pause(); }
   playIntro(revealHero);
   await pause(); // a abertura monta a folha (muitos elementos); medir os gatilhos fica para a tarefa seguinte

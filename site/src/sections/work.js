@@ -7,6 +7,7 @@ import { $, $$ } from '../core/dom.js';
 import { reduced, finePointer, lenis } from '../core/motion.js';
 import { PROJECTS } from '../projects.js';
 import { t } from '../core/i18n.js';
+import { liquid } from '../fx/liquid.js';
 import { assemble } from '../fx/fragments.js';
 
 gsap.registerPlugin(Flip);
@@ -75,19 +76,54 @@ export function initWork() {
     });
   }));
 
-  // prévia da capa num painel fixo à direita (só mouse; no toque a capa aparece dentro do save)
+  // prévia da capa num painel fixo à direita (só mouse; no toque a capa aparece dentro do save):
+  // acompanha o projeto que está no meio da tela, e o mouse sobre uma linha passa na frente
   if (finePointer && !reduced) {
-    const prev = $('.slot-preview'), pimg = $('img', prev);
-    slots.forEach((li, i) => {
-      li.addEventListener('pointerenter', () => {
-        const p = PROJECTS[i];
-        pimg.src = `/img/${p.cover}${p.widths ? `-${p.widths.at(-1)}` : ''}.webp`;
-        prev.classList.add('is-on');
-        gsap.fromTo(pimg, { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'expo.out', overwrite: true });
+    const prev = $('.slot-preview'), pimg = $('img', prev), canvas = document.createElement('canvas');
+    const src = (p) => `/img/${p.cover}${p.widths ? `-${p.widths.at(-1)}` : ''}.webp`;
+    let glass, active = -1, hovering = false;
+    const set = (i) => {
+      if (i === active || i < 0) return;
+      active = i;
+      slots.forEach((li, k) => li.classList.toggle('is-active', k === i));
+      prev.dataset.caseOpen = PROJECTS[i].id;
+      if (glass) glass.go(i);
+      else pimg.src = src(PROJECTS[i]);
+    };
+    const nearest = () => {
+      let best = -1, dist = Infinity;
+      slots.forEach((li, i) => {
+        if (li.hidden) return;
+        const r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+        if (d < dist) { dist = d; best = i; }
       });
-      li.addEventListener('pointerleave', () => prev.classList.remove('is-on'));
+      return best;
+    };
+    const show = (v) => { prev.classList.toggle('is-on', v); glass?.show(v); };
+    // as capas só baixam quando a lista chega perto
+    ScrollTrigger.create({ trigger: list, start: 'top bottom+=60%', once: true, onEnter: () => {
+      prev.prepend(canvas);
+      glass = liquid(canvas, PROJECTS.map(src));
+      if (glass) { prev.classList.add('is-liquid'); if (active > 0) glass.go(active); glass.show(prev.classList.contains('is-on')); } else canvas.remove();
+    } });
+    ScrollTrigger.create({
+      trigger: list, start: 'top 55%', end: 'bottom 62%',
+      onToggle: (st) => { show(st.isActive); if (!st.isActive) slots.forEach((li) => li.classList.remove('is-active')), active = -1; else set(nearest()); },
+      onUpdate: (st) => { if (st.isActive && !hovering) set(nearest()); },
     });
+    slots.forEach((li, i) => {
+      li.addEventListener('pointerenter', () => { hovering = true; set(i); });
+      li.addEventListener('pointerleave', () => { hovering = false; });
+    });
+    // rolar com o mouse parado sobre a lista não prende a prévia numa linha só
+    addEventListener('wheel', () => { hovering = false; }, { passive: true });
   }
+
+  // no toque, cada capa entra se abrindo e desliza por dentro da moldura enquanto sobe
+  if (!finePointer && !reduced) $$('.slot__thumb', list).forEach((el) => {
+    gsap.from(el, { clipPath: 'inset(18% 12% 18% 12% round 18px)', duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%' } });
+    gsap.fromTo(el, { objectPosition: '50% 0%' }, { objectPosition: '50% 60%', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 
   // estudo de caso: um <dialog> só, preenchido com o projeto
   const dlg = $('#case'), body = $('[data-case-body]', dlg);
