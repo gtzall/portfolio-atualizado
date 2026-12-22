@@ -90,33 +90,52 @@ export function initWork() {
       if (glass) glass.go(i);
       else pimg.src = src(PROJECTS[i]);
     };
-    const nearest = () => {
-      let best = -1, dist = Infinity;
-      slots.forEach((li, i) => {
-        if (li.hidden) return;
-        const r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
-        if (d < dist) { dist = d; best = i; }
+    // roda: cada nome cresce e avança conforme chega ao centro, sem degrau. As posições são medidas no refresh,
+    // não a cada quadro, para o scroll não forçar layout.
+    const rows = slots.map((li) => ({ li, name: $('.slot__name', li), meta: $('.slot__meta', li), k: 0, y: 0, h: 1 }));
+    const measure = () => rows.forEach((r) => { const b = r.li.getBoundingClientRect(); r.y = b.top + scrollY + b.height / 2; r.h = b.height; });
+    ScrollTrigger.addEventListener('refresh', measure);
+    const off = (r) => (r.y - scrollY - innerHeight / 2) / innerHeight;
+    const nearest = () => rows.reduce((best, r, i) => (r.li.hidden || (best >= 0 && Math.abs(off(rows[best])) <= Math.abs(off(r))) ? best : i), -1);
+    let rolling = false, since = 0;
+    const roll = (time) => {
+      if (!rolling) return;
+      rows.forEach((r, i) => {
+        if (r.li.hidden) return;
+        const want = hovering ? Number(i === active) : Math.max(0, 1 - Math.abs(off(r)) * 2.4);
+        const d = want - r.k;
+        if (Math.abs(d) < 0.001) return;
+        r.k += d * 0.14;
+        const e = r.k * r.k * (3 - 2 * r.k);
+        r.name.style.transform = `translate3d(${e * 34}px,0,0) scale(${0.8 + e * 0.34})`;
+        r.meta.style.transform = `translate3d(${e * 34}px,0,0)`;
+        r.li.style.setProperty('--on', (0.5 + e * 0.5).toFixed(3));
       });
-      return best;
+      if (active < 0) return;
+      // o site rola dentro da tela: acompanha a linha; com o mouse parado em cima, desce sozinho e volta
+      const r = rows[active];
+      glass?.pan(active, hovering ? (1 - Math.cos((time - since) * 0.42)) / 2 : gsap.utils.clamp(0, 1, 0.5 - (off(r) * innerHeight) / (r.h * 0.9)));
     };
+    gsap.ticker.add(roll);
     const show = (v) => { prev.classList.toggle('is-on', v); glass?.show(v); };
     // as capas só baixam quando a lista chega perto
     ScrollTrigger.create({ trigger: list, start: 'top bottom+=60%', once: true, onEnter: () => {
       prev.prepend(canvas);
-      glass = liquid(canvas, PROJECTS.map(src));
+      glass = liquid(canvas, PROJECTS.map((p) => (p.tall ? `/img/${p.tall}.webp` : src(p))));
       if (glass) { prev.classList.add('is-liquid'); if (active > 0) glass.go(active); glass.show(prev.classList.contains('is-on')); } else canvas.remove();
     } });
     ScrollTrigger.create({
       trigger: list, start: 'top 55%', end: 'bottom 62%',
-      onToggle: (st) => { show(st.isActive); if (!st.isActive) slots.forEach((li) => li.classList.remove('is-active')), active = -1; else set(nearest()); },
+      onToggle: (st) => { rolling = st.isActive; if (rolling) measure(); show(st.isActive); if (!st.isActive) slots.forEach((li) => li.classList.remove('is-active')), active = -1; else set(nearest()); },
       onUpdate: (st) => { if (st.isActive && !hovering) set(nearest()); },
     });
     slots.forEach((li, i) => {
-      li.addEventListener('pointerenter', () => { hovering = true; set(i); });
+      li.addEventListener('pointerenter', () => { hovering = true; since = gsap.ticker.time; set(i); });
       li.addEventListener('pointerleave', () => { hovering = false; });
     });
     // rolar com o mouse parado sobre a lista não prende a prévia numa linha só
     addEventListener('wheel', () => { hovering = false; }, { passive: true });
+    list.classList.add('is-wheel');
   }
 
   // no toque, cada capa entra se abrindo e desliza por dentro da moldura enquanto sobe
@@ -128,6 +147,26 @@ export function initWork() {
   // estudo de caso: um <dialog> só, preenchido com o projeto
   const dlg = $('#case'), body = $('[data-case-body]', dlg);
   let at = 0;
+  // a tela que a pessoa clicou vira a capa do estudo de caso, e volta ao fechar (transição nativa do navegador)
+  const screenOf = (id) => {
+    const prev = $('.slot-preview');
+    if (prev.classList.contains('is-on') && prev.dataset.caseOpen === id) return prev;
+    const th = $(`.slot[data-id="${id}"] .slot__thumb`, list);
+    return th?.offsetWidth ? th : null;
+  };
+  const morph = async (from, to, change) => {
+    if (from) from.style.viewTransitionName = 'case-screen';
+    const vt = document.startViewTransition(async () => {
+      if (from) from.style.viewTransitionName = '';
+      await change();
+      const el = to();
+      if (el) el.style.viewTransitionName = 'case-screen';
+    });
+    vt.ready.catch(() => {}); // outra transição pode atropelar esta: a troca de tela acontece do mesmo jeito
+    await vt.finished.catch(() => {});
+    const el = to();
+    if (el) el.style.viewTransitionName = '';
+  };
   const open = (i) => {
     i = (i + PROJECTS.length) % PROJECTS.length; at = i;
     const p = PROJECTS[i];
@@ -165,11 +204,25 @@ export function initWork() {
       dlg.scrollTop = 0;
     }));
     if (dlg.open) { assemble($('.case__hero', body)); return; }
+    const hero = $('.case__hero img', body), from = screenOf(p.id);
+    lenis?.stop();
+    if (from && !reduced && document.startViewTransition) {
+      morph(from, () => hero, async () => { dlg.showModal(); await hero.decode().catch(() => {}); });
+      return;
+    }
     dlg.showModal();
     assemble($('.case__hero', body));
-    lenis?.stop();
-    if (!reduced) gsap.fromTo(dlg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out' });
+    if (!reduced) gsap.fromTo(dlg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out', clearProps: 'clipPath' });
   };
+  // fechar: a capa volta para a tela da lista. Só quando a capa e a tela estão à vista; senão fecha direto
+  const shut = (e) => {
+    const hero = $('.case__hero img', body), to = screenOf(PROJECTS[at].id);
+    if (!to || reduced || !document.startViewTransition || dlg.scrollTop > hero.offsetHeight) return;
+    e.preventDefault();
+    morph(hero, () => to, () => dlg.close());
+  };
+  dlg.addEventListener('cancel', shut);
+  dlg.addEventListener('submit', shut);
   $$('[data-case]', list).forEach((btn, i) => btn.addEventListener('click', () => open(i)));
   // cartões da órbita do hero (e qualquer outro gatilho fora da lista)
   document.addEventListener('click', (e) => {

@@ -18,7 +18,7 @@ export const PROJECTS = [
     pending: t('nota, feedback da banca ou o principal aprendizado.', 'grade, panel feedback or the main lesson.'),
     note: t('Projeto acadêmico: frota, pedidos e telemetria são fictícios.', 'Academic project: fleet, orders and telemetry are fictional.'),
     live: 'https://global-solution-site.vercel.app', repo: 'https://github.com/gtzall/global_solution-site',
-    cover: 'sadec-inicio', widths: [400, 640, 1280],
+    cover: 'sadec-inicio', tall: 'sadec-tall', widths: [400, 640, 1280],
     shots: [['sadec-central-1280', t('Central de operações do SADEC', 'SADEC operations center')], ['sadec-rastreamento-1280', t('Rastreamento de entrega do SADEC', 'SADEC delivery tracking')]],
   },
   {
@@ -58,7 +58,7 @@ export const PROJECTS = [
       'Only HTML and CSS, with no JavaScript, framework or backend. The home page uses a panoramic image with a graded overlay to keep the text readable.'),
     pending: t('qual parte foi sua no grupo.', 'which part of the group work was yours.'),
     live: 'https://gtzall.github.io/conecta-campus-fiap-html-css/', repo: 'https://github.com/gtzall/conecta-campus-fiap-html-css',
-    cover: 'conecta-inicio', widths: [400, 640, 1280],
+    cover: 'conecta-inicio', tall: 'conecta-tall', widths: [400, 640, 1280],
     shots: [['conecta-locais-1280', t('Diretório de locais do Conecta Campus', 'Conecta Campus directory of places')], ['conecta-detalhes-1280', t('Página de detalhes do Conecta Campus', 'Conecta Campus details page')]],
   },
   {

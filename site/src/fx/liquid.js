@@ -5,10 +5,10 @@ import { lenis } from '../core/motion.js';
 
 const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 const FRAG = `precision highp float;
-varying vec2 v;uniform sampler2D a,b;uniform vec2 ra,rb,m,mv;uniform float p,t,vel,dir,box;
+varying vec2 v;uniform sampler2D a,b;uniform vec2 ra,rb,m,mv;uniform float p,t,vel,dir,box,oa,ob;
 float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-vec2 fit(vec2 u,vec2 r){return vec2((u.x-.5)*r.x+.5,1.-(1.-u.y)*r.y);}
+vec2 fit(vec2 u,vec2 r,float o){return vec2((u.x-.5)*r.x+.5,1.-(1.-u.y)*r.y-o*(1.-r.y));}
 void main(){
   // a tela tem uma margem para as bordas poderem ondular
   vec2 u=(v-.5)*1.16+.5;
@@ -23,7 +23,7 @@ void main(){
   float q=smoothstep(0.,.45,p*1.9-y*.6-w);
   float bend=q*(1.-q)*4.;
   vec2 g=vec2(n(u*4.+t*.3)-.5,(n(u*4.+9.)-.5)-dir*.35)*bend*.22;
-  vec3 c=mix(texture2D(a,fit(u+g*q,ra)).rgb,texture2D(b,fit(u-g*(1.-q),rb)).rgb,q);
+  vec3 c=mix(texture2D(a,fit(u+g*q,ra,oa)).rgb,texture2D(b,fit(u-g*(1.-q),rb,ob)).rgb,q);
   c+=bend*vec3(.12,.02,.03);
   gl_FragColor=vec4(c*al,al);
 }`;
@@ -42,11 +42,11 @@ export function liquid(canvas, sources) {
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
-  const U = Object.fromEntries(['a', 'b', 'ra', 'rb', 'm', 'mv', 'p', 't', 'vel', 'dir', 'box'].map((k) => [k, gl.getUniformLocation(prog, k)]));
+  const U = Object.fromEntries(['a', 'b', 'ra', 'rb', 'm', 'mv', 'p', 't', 'vel', 'dir', 'box', 'oa', 'ob'].map((k) => [k, gl.getUniformLocation(prog, k)]));
   gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
 
   const tex = sources.map((src) => {
-    const o = { id: gl.createTexture(), ratio: 1, ready: null };
+    const o = { id: gl.createTexture(), ratio: 1, pan: 0, to: 0, ready: null };
     o.ready = (async () => {
       const im = new Image(); im.src = src; await im.decode();
       gl.activeTexture(gl.TEXTURE2);
@@ -75,11 +75,15 @@ export function liquid(canvas, sources) {
     if (!on) return;
     s.vel += (gsap.utils.clamp(-1, 1, (lenis?.velocity ?? 0) / 45) - s.vel) * 0.12;
     s.mvx *= 0.92; s.mvy *= 0.92;
-    const moving = s.p < 1 || Math.abs(s.vel) > 0.002 || Math.abs(s.mvx) + Math.abs(s.mvy) > 0.0005;
+    // a capa alta rola por dentro da tela, um pouco atrás do scroll
+    const step = (tex[s.to].to - tex[s.to].pan) * 0.09;
+    tex[s.to].pan += step;
+    const moving = s.p < 1 || Math.abs(step) > 0.0002 || Math.abs(s.vel) > 0.002 || Math.abs(s.mvx) + Math.abs(s.mvy) > 0.0005;
     still = moving ? 0 : still + 1;
     if (still > 3) return; // parado: a última imagem fica na tela sem custar nada
     [s.from, s.to].forEach((i, unit) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[i].id); });
     gl.uniform2fv(U.ra, cover(tex[s.from].ratio)); gl.uniform2fv(U.rb, cover(tex[s.to].ratio));
+    gl.uniform1f(U.oa, tex[s.from].pan); gl.uniform1f(U.ob, tex[s.to].pan);
     gl.uniform2f(U.m, s.mx, s.my); gl.uniform2f(U.mv, s.mvx, s.mvy);
     gl.uniform1f(U.p, s.p); gl.uniform1f(U.t, time % 1000); gl.uniform1f(U.vel, s.vel); gl.uniform1f(U.dir, s.dir); gl.uniform1f(U.box, box);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -97,6 +101,8 @@ export function liquid(canvas, sources) {
   });
 
   return {
+    // 0 é o topo do site, 1 é o fim da captura
+    pan(i, v) { if (Math.abs(tex[i].to - v) > 0.0005) { tex[i].to = v; still = 0; } },
     show(v) { on = v; still = 0; },
     // uma troca por vez: se pedirem outra no meio, a atual acelera e a última pedida vem em seguida (sem salto de imagem)
     async go(i) {

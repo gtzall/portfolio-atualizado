@@ -4,6 +4,7 @@
 .case {
   width: min(1100px, 100% - 2 * var(--pad)); max-height: calc(100% - 40px); padding: 0;
   border: 1px solid var(--line); background: var(--ink-2); color: var(--paper); overflow: auto;
+  color-scheme: dark; scrollbar-color: var(--red-deep) var(--ink-2);
 }
 .case::backdrop { background: rgb(20 5 7 / .55); backdrop-filter: blur(14px) saturate(140%); }
 .case__top {
@@ -46,3 +47,9 @@
 .case__hero { position: relative; overflow: hidden; }
 .frags { position: absolute; inset: 0; pointer-events: none; }
 .frags i { position: absolute; background-repeat: no-repeat; }
+
+/* a tela da lista cresce até virar a capa (e volta): sections/work.js */
+::view-transition-group(case-screen) { animation-duration: 720ms; animation-timing-function: cubic-bezier(.3, 1.12, .32, 1); }
+::view-transition-image-pair(case-screen) { overflow: clip; border-radius: 6px; }
+:is(::view-transition-old(case-screen), ::view-transition-new(case-screen)) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+:is(::view-transition-old(root), ::view-transition-new(root)) { animation-duration: 420ms; }
