@@ -12,7 +12,7 @@ export const LAYERS = [
     id: 'linguagens', name: t('linguagens', 'languages'), tools: [
       { sym: 'Jv', name: 'Java', where: ['SADEC'] },
       { sym: 'Py', name: 'Python', where: ['SADEC'], note: t('também no técnico', 'also in my technical course') },
-      { sym: 'Sq', name: 'SQL', where: ['SADEC', 'Garimpário'], note: t('SQLite e PostgreSQL', 'SQLite and PostgreSQL') },
+      { sym: 'Sq', name: 'SQL', where: ['SADEC'], note: 'SQLite' },
       { sym: 'Js', name: 'JavaScript', where: JS },
       { sym: 'Ts', name: 'TypeScript', where: ['QuizMaster', 'Garimpário', 'toxicologico', 'carta-online', 'gn1', 'atualiza-projeto1', 'conecta-cp2'] },
       { sym: 'Ht', name: t('HTML e CSS', 'HTML and CSS'), where: [...JS, 'Conecta Campus', 'conecta-cp2'] },
@@ -22,19 +22,18 @@ export const LAYERS = [
     id: 'front', name: 'front-end', tools: [
       { sym: 'Re', name: 'React', where: REACT },
       { sym: 'Nx', name: 'Next.js', where: ['QuizMaster', 'toxicologico', 'carta-online', 'gn1', 'atualiza-projeto1'] },
-      { sym: 'Tw', name: 'Tailwind', where: REACT },
-      { sym: 'Rx', name: 'Radix UI', where: REACT },
-      { sym: 'Fm', name: 'Framer Motion', where: ['QuizMaster', 'Garimpário', 'MM'] },
+      { sym: 'Tw', name: 'Tailwind', where: REACT.filter(r => r !== 'QuizMaster') },
+      { sym: 'Rx', name: 'Radix UI', where: REACT.filter(r => r !== 'QuizMaster' && r !== 'Garimpário') },
+      { sym: 'Fm', name: 'Framer Motion', where: ['MM'] },
       { sym: 'Gs', name: 'GSAP', where: [ME] },
     ],
   },
   {
     id: 'back', name: t('back-end e dados', 'back end and data'), tools: [
-      { sym: 'Nd', name: 'Node.js', where: ['SADEC'] },
+      { sym: 'Nd', name: 'Node.js', where: ['SADEC', 'QuizMaster', 'Garimpário'] },
       { sym: 'Nr', name: 'Node-RED', where: ['SADEC'] },
       { sym: 'Sl', name: 'SQLite', where: ['SADEC'] },
-      { sym: 'Pg', name: 'PostgreSQL', where: ['Garimpário'], note: t('com segurança por linha (RLS)', 'with row level security (RLS)') },
-      { sym: 'Sb', name: 'Supabase', where: ['Garimpário', 'gn1', 'atualiza-projeto1'] },
+      { sym: 'Sb', name: 'Supabase', where: ['gn1', 'atualiza-projeto1'] },
       { sym: 'Zd', name: 'Zod', where: REACT },
       { sym: 'Tq', name: 'TanStack Query', where: ['Garimpário'] },
     ],
