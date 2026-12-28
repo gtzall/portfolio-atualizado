@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gustavo-almeida.vercel.app/sitemap.xml
+Sitemap: https://gustavo-almeida-dev.vercel.app/sitemap.xml

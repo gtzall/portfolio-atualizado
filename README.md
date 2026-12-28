@@ -2,7 +2,7 @@
 
 Oi, eu sou o Gustavo. Estudo Análise e Desenvolvimento de Sistemas na FIAP e gosto de construir sistema web inteiro, da tela até o banco. Este é o meu portfólio.
 
-O site tá no ar: **https://gustavo-almeida.vercel.app**
+O site tá no ar: **https://gustavo-almeida-dev.vercel.app**
 
 ![A persona no palco carmim](docs/img/og.png)
 
