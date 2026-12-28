@@ -31,7 +31,7 @@ export const PROJECTS = [
     decisions: t('Só as questões do ENEM aparecem dentro do site; das outras bancas ele abre o PDF oficial, sem copiar o texto. O nível de dificuldade sai dos dados públicos do INEP. Contas e resultados ficam cifrados em armazenamento privado, com validação em Zod e testes em Jest.',
       'Only ENEM questions appear inside the site; for the other boards it opens the official PDF and copies no text. Difficulty comes from public INEP data. Accounts and results are encrypted in private storage, with Zod validation and Jest tests.'),
     pending: t('qual foi a sua parte no TCC e o resultado.', 'your part in the project and the result.'),
-    live: 'https://tcc-2-0-ten.vercel.app', repo: 'https://github.com/gtzall/quizmaster',
+    live: 'https://quizmaster-teste.vercel.app', repo: 'https://github.com/gtzall/quizmaster',
     cover: 'quizmaster-inicio', widths: [400, 800], shots: [],
   },
   {

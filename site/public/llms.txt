@@ -5,7 +5,7 @@
 ## Projetos
 
 - [Garimpário](https://brecho-brown.vercel.app): brechó online em React, TypeScript e Supabase, com carrinho, área do cliente e painel de produtos.
-- [QuizMaster](https://tcc-2-0-ten.vercel.app): plataforma de quizzes em Next.js e TypeScript, TCC do curso técnico.
+- [QuizMaster](https://quizmaster-teste.vercel.app): treino com provas oficiais do ENEM e de vestibulares, em Next.js e TypeScript, TCC do curso técnico.
 - [GuaruToxi](https://toxicologico.vercel.app): site de exames toxicológicos em Guarulhos, em Next.js.
 - [Martins Motors](https://mm-ten-blond.vercel.app): loja de veículos com catálogo e financiamento, em React.
 - [Conecta Campus](https://gtzall.github.io/conecta-campus-fiap-html-css/): guia da FIAP Paulista em HTML e CSS.
