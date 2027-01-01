@@ -2,6 +2,7 @@
    Paleta e composição do hero tiradas do comp que o Gustavo desenhou. Tokens em docs/DESIGN_SYSTEM.md (na raiz do projeto) */
 @import "@fontsource/unifrakturmaguntia/400.css";
 @import "@fontsource-variable/grenze-gotisch/index.css";
+@import "@fontsource/mea-culpa/latin-400.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource-variable/hanken-grotesk/index.css";
@@ -17,6 +18,8 @@
 @import "./styles/work.css";
 @import "./styles/stack.css";
 @import "./styles/design.css";
+@import "./styles/scenes.css";
+@import "./styles/mosaic.css";
 @import "./styles/about.css";
 @import "./styles/contact.css";
 @import "./styles/case.css";

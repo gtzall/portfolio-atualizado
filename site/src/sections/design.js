@@ -6,14 +6,21 @@ import { reduced, lenis } from '../core/motion.js';
 import { t } from '../core/i18n.js';
 import { personaMarkup, createPersona } from '../persona/persona.js';
 import { DESIGNS } from '../designs.js';
+import { SCENES, wireScenes } from './scenes.js';
+import { mosaic } from './mosaic.js';
 
 // fontes dos outros projetos: só carregam quando a prancha deles abre (o site não paga por elas)
 const FONTS = {
   '"Inter Variable"': () => import('@fontsource-variable/inter'),
   '"Inter Tight Variable"': () => import('@fontsource-variable/inter-tight'),
   '"JetBrains Mono Variable"': () => import('@fontsource-variable/jetbrains-mono'),
-  '"Playfair Display Variable"': () => import('@fontsource-variable/playfair-display'),
-  '"Space Grotesk Variable"': () => import('@fontsource-variable/space-grotesk'),
+  '"Caprasimo"': () => import('@fontsource/caprasimo'),
+  '"Literata Variable"': () => import('@fontsource-variable/literata'),
+  '"Courier Prime"': () => import('@fontsource/courier-prime'),
+  '"Gabarito Variable"': () => import('@fontsource-variable/gabarito'),
+  '"Figtree Variable"': () => import('@fontsource-variable/figtree'),
+  '"Host Grotesk Variable"': () => import('@fontsource-variable/host-grotesk'),
+  '"Fenda"': () => import('../styles/fenda.css'),
   '"Roboto Variable"': () => import('@fontsource-variable/roboto'),
 };
 const loadFonts = (d) => Promise.all([...new Set([d.mark.font, ...d.type.map((x) => x[1])])].map((k) => FONTS[k]?.()));
@@ -27,13 +34,11 @@ const orbit = '<svg class="bm__orbit" viewBox="-120 -40 240 80" aria-hidden="tru
 function mark(d, color, withOrbit = false) {
   const m = d.mark;
   if (m.gt) return `<span class="bm bm--gt" style="color:${color}">${withOrbit ? orbit : ''}<b>gt</b></span>`;
+  if (m.svg) return `<span class="bm bm--svg" style="color:${color}">${m.svg}</span>`;
   const paint = m.grad ? `background:${m.grad};-webkit-background-clip:text;background-clip:text;color:transparent` : `color:${color}`;
   const word = m.word ? `<b style="font-family:${q(m.font)};font-weight:${m.weight};${paint}">${m.word}</b>` : '';
   return `<span class="bm">${m.img ? `<img src="${m.img}" alt="">` : ''}${word}</span>`;
 }
-
-// tela real do projeto numa janela de navegador
-const shot = (name) => `<div class="bp__win"><i aria-hidden="true"><b></b><b></b><b></b></i><img src="/img/${name}.webp" alt="" loading="lazy"></div>`;
 
 // cor: RGB e contraste WCAG medidos a partir do hex (nada digitado à mão)
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -52,6 +57,8 @@ function appIcon(d) {
   const [bg, fg] = d.surfaces[1], m = d.mark;
   const paint = m.grad ? `background:${m.grad};-webkit-background-clip:text;background-clip:text;color:transparent` : `color:${fg || '#fff'}`;
   const inner = m.gt ? `<b class="bk-app__gt" style="color:${fg}">gt</b>`
+    : m.appImg ? `<img class="full" src="${m.appImg}" alt="">`
+    : m.icon ? `<span class="bk-app__svg" style="color:${fg};--eye:${bg}">${m.icon}</span>`
     : m.img ? `<img src="${m.img}" alt="">`
       : `<b style="font-family:${q(m.font)};font-weight:${m.weight};${paint}">${m.word[0]}</b>`;
   return `<div class="bk-app" style="background:${bg}">${inner}</div>`;
@@ -63,27 +70,31 @@ function appIcon(d) {
 function board(d, next) {
   const [cbg, cfg] = d.cover, [pbg, pfg] = d.page;
   const ink = d.surfaces[0][1] || pfg;
-  const title = d.type[0], text = d.type[d.type.length - 1];
+  const title = d.type[0], text = d.type[d.body ?? d.type.length - 1], sub = d.type[d.sub ?? 0], scenes = SCENES[d.id], own = scenes?.own && scenes;
   const misuse = [
     [t('Não distorcer', 'Do not stretch'), 'scale:1.45 .8'],
     [t('Não girar', 'Do not rotate'), 'rotate:-16deg'],
-    [t('Não trocar a cor', 'Do not recolour'), 'filter:hue-rotate(140deg) saturate(1.6)'],
+    [t('Não trocar a cor', 'Do not recolour'), d.recolor || 'filter:hue-rotate(140deg) saturate(1.6)'],
     [t('Não aplicar efeitos', 'Do not add effects'), 'filter:drop-shadow(4px 6px 0 rgb(0 0 0 / .45)) blur(.6px)'],
   ];
   const page = `background:${pbg};color:${pfg}`;
   const scene = (n, label, body, style = page) => `<section class="sc sc--${n}" aria-label="${label}" style="${style}">${body}</section>`;
   return `
     <h3 class="board__name sr-only" tabindex="-1">${d.name}</h3>
-    <article class="bk" data-intro="${d.intro}" style="--pg:${pbg};--pi:${pfg};--ac:${d.accent};--cb:${cbg};--cf:${cfg}">
+    <article class="bk" data-intro="${d.intro}" style="--pg:${pbg};--pi:${pfg};--ac:${d.accent};--cb:${cbg};--cf:${cfg};--eye:${pbg}${own ? `;--hf:${q(title[1])};--tf:${q(text[1])}` : ''}${d.no ? `;--no:${d.no}` : ''}" data-own="${own ? d.id : ''}">
 
       ${scene('mark', t('Marca', 'Logo'), `
-        <div class="sc-mark__light" aria-hidden="true"></div>
-        <div class="sc-mark__brand">${mark(d, cfg, true)}</div>
-        <p class="sc-mark__meta">${d.kind}, ${d.year}</p>`, `background:${cbg};color:${cfg}`)}
+        <div class="sc-mark__light" aria-hidden="true"></div>${scenes ? scenes.opening(d) : ''}
+        <div class="sc-mark__brand">${mark(d, d.markColor || cfg, true)}</div>
+        <p class="sc-mark__meta">${d.kind}, ${d.year}</p>`, `background:${cbg};color:${cfg};--eye:${cbg}`)}
 
       ${scene('idea', t('Conceito', 'Concept'), `
-        <p class="sc-idea__word" style="font-family:${q(title[1])}">${d.concept}</p>
+        ${d.id === 'quizmaster' ? `<div class="sc-idea__art" aria-hidden="true">${d.mark.icon}</div>` : ''}<p class="sc-idea__word" style="font-family:${q(title[1])}">${d.concept}</p>
         <p class="sc-idea__lead">${d.lead}</p>`)}
+
+      ${own ? scene('own', t('Só desta marca', 'Only in this brand'), own.own(d)) : ''}
+
+      ${scenes?.signature ? scene('sign', t('Assinatura', 'Signature'), scenes.signature(), 'background:#2A0509;color:#EFE4D6') : ''}
 
       ${scene('build', t('Construção', 'Construction'), `
         <h4 class="sc__h">${t('Construção', 'Construction')}</h4>
@@ -113,23 +124,18 @@ function board(d, next) {
           <p class="bk-fam__abc" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div>`).join('')}</div>
         <ol class="bk-scale">
           <li><small>${t('Título', 'Title')}, ${title[0]}</small><p style="font-family:${q(title[1])};font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:700;line-height:1">${d.name}</p></li>
-          <li><small>${t('Subtítulo', 'Subtitle')}, ${title[0]}</small><p style="font-family:${q(title[1])};font-size:clamp(1.3rem,2vw,1.7rem);font-weight:600;line-height:1.2">${d.line}</p></li>
+          <li><small>${t('Subtítulo', 'Subtitle')}, ${sub[0]}</small><p style="font-family:${q(sub[1])};font-size:clamp(1.3rem,2vw,1.7rem);font-weight:600;line-height:1.2">${d.line}</p></li>
           <li><small>${t('Texto', 'Body')}, ${text[0]}</small><p style="font-family:${q(text[1])};font-size:1rem;line-height:1.55;max-width:62ch">${d.lead}</p></li>
         </ol>`)}
 
       ${scene('apps', t('Aplicações', 'Applications'), `
         <h4 class="sc__h">${t('Aplicações', 'Applications')}</h4>
-        <div class="bk-apps__screens" data-n="${d.screens.length}">${d.screens.map(shot).join('')}</div>
-        <div class="bk-vers">${d.surfaces.map(([bg, fg]) => `<div style="background:${bg}">${mark(d, fg)}</div>`).join('')}</div>
-        <div class="bk-apps">
-          <div class="bk-post" style="background:${d.surfaces[2][0]};color:${d.surfaces[2][1] || cfg}">${mark(d, d.surfaces[2][1] || cfg)}<p>${d.line}</p></div>
-          <div class="bk-icons">${appIcon(d)}<small>${t('Ícone de aplicativo', 'App icon')}</small></div>
-        </div>
+        ${mosaic(d, mark, appIcon)}
         ${d.faces ? `<div class="sc-apps__extra"><p class="sc__note">${t(`${d.faces.length} caras do rig de expressões. Passe o mouse para ela sorrir.`, `${d.faces.length} faces of the expression rig. Hover to make it smile.`)}</p><div class="bp__per" data-faces></div></div>` : ''}
         ${d.posters ? `<div class="bk-posters">${d.posters.map(([src, line]) => `<div class="bp__poster"><img src="${src}" alt="" loading="lazy"><p>${line}</p><span aria-hidden="true">gt</span></div>`).join('')}</div>` : ''}`)}
 
       ${scene('end', t('Fechamento', 'Closing'), `
-        <div class="sc-end__brand">${mark(d, cfg)}</div>
+        <div class="sc-end__brand" style="--eye:${cbg}">${mark(d, d.markColor || cfg)}</div>
         <p class="sc-end__line">${d.line}</p>
         <button type="button" class="sc-end__next" data-next="${next.i}" style="--nb:${next.d.cover[0]};--nf:${next.d.cover[1]}">
           <small>${t('Próximo projeto', 'Next project')}</small><span>${next.d.name}</span>
@@ -170,7 +176,7 @@ function mountFaces(box, faces) {
 
 export function initDesign() {
   const dlg = $('#designs'), index = $('[data-designs-index]', dlg), host = $('[data-designs-board]', dlg);
-  let at = -1, io, ro;
+  let at = -1, io, ro, sign;
 
   // cada tela ganha .in quando entra na janela; a animação de cada uma é só CSS (design.css), sem laço rodando
   const watch = () => {
@@ -185,6 +191,18 @@ export function initDesign() {
     at = i;
     const d = DESIGNS[i], n = (i + 1) % DESIGNS.length;
     host.innerHTML = board(d, { i: n, d: DESIGNS[n] });
+    wireScenes(d, host, ratio, rgb, num);
+    sign?.();
+    sign = null;
+    const stage3d = $('[data-chrome]', host);
+    // o 3D pesa: só vem num computador que aceita movimento e WebGL, e só quando a prancha abre
+    if (stage3d && !reduced && matchMedia('(hover: hover) and (min-width: 900px)').matches) {
+      import('../fx/chrome.js').then(({ mountChrome }) => {
+        if (!dlg.open || !stage3d.isConnected) return;
+        sign = mountChrome(stage3d);
+        stage3d.classList.add('live');
+      }).catch(() => {}); // sem WebGL fica a imagem parada
+    }
     // a persona (três rigs) só é montada quando a tela de aplicações chega perto: abrir a página fica leve
     const faces = $('[data-faces]', host);
     if (faces) {
@@ -193,7 +211,10 @@ export function initDesign() {
     }
     $$('button', index).forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
     dlg.scrollTop = 0;
-    watch();
+    // a abertura só começa com as letras e as peças prontas, para nada trocar de forma no meio; no máximo 2,5 s de espera
+    const letters = loadFonts(d).then(() => Promise.all([...new Set(d.type.map((x) => x[1]))].filter((x) => FONTS[x]).map((x) => document.fonts.load(`1em ${x}`))));
+    const pieces = $$('.sc--mark img', host).map((im) => im.decode().catch(() => {}));
+    Promise.race([Promise.all([letters, ...pieces]), new Promise((ok) => setTimeout(ok, 2500))]).then(() => { if (at === i) watch(); });
     // as linhas da construção são medidas na marca já com a fonte do projeto, e refeitas se a janela mudar
     loadFonts(d).then(() => document.fonts.ready).then(() => drawConstruction(host));
     ro?.disconnect();
@@ -227,13 +248,15 @@ export function initDesign() {
 
   const open = () => {
     if (dlg.open) return;
-    show(at < 0 ? 0 : at);
+    const last = Math.max(0, at);
+    at = -1; // remonta a prancha: as entradas tocam de novo e o 3D, desligado ao fechar, volta
     dlg.showModal();
+    show(last);
     lenis?.stop();
     history.replaceState(null, '', '#designs');
     if (!reduced) gsap.fromTo(dlg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out' });
   };
-  dlg.addEventListener('close', () => { lenis?.start(); history.replaceState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('close', () => { sign?.(); sign = null; lenis?.start(); history.replaceState(null, '', location.pathname + location.search); });
 
   // o menu pede a página por evento (sections/menu.js); link direto /#designs também abre
   document.addEventListener('designs:open', open);
