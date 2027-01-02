@@ -35,7 +35,7 @@ export const DESIGNS = [
       ['Grenze Gotisch', 'var(--f-mark)', t('a marca gt', 'the gt mark')],
       ['Hanken Grotesk', 'var(--f-sans)', t('texto e interface', 'text and interface')],
     ],
-    site: 'gustavo-almeida-dev.vercel.app', plate: '#EFE4D6', hero: 'gtz-largo', screens: ['portfolio-capa-1280'],
+    site: 'gustavo-almeida-dev.vercel.app', plate: '#EFE4D6', hero: 'gtz', screens: ['portfolio-capa-1280'],
     faces: ['neutral', 'smirk', 'surprised'],
     // as fotos que o site usa de verdade: o palco do hero (colagem 23), a medusa do manifesto e a rosácea do contato
     posters: [

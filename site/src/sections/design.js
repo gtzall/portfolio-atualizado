@@ -176,7 +176,7 @@ function mountFaces(box, faces) {
 
 export function initDesign() {
   const dlg = $('#designs'), index = $('[data-designs-index]', dlg), host = $('[data-designs-board]', dlg);
-  let at = -1, io, ro, sign;
+  let at = -1, io, ro;
 
   // cada tela ganha .in quando entra na janela; a animação de cada uma é só CSS (design.css), sem laço rodando
   const watch = () => {
@@ -192,17 +192,6 @@ export function initDesign() {
     const d = DESIGNS[i], n = (i + 1) % DESIGNS.length;
     host.innerHTML = board(d, { i: n, d: DESIGNS[n] });
     wireScenes(d, host, ratio, rgb, num);
-    sign?.();
-    sign = null;
-    const stage3d = $('[data-chrome]', host);
-    // o 3D pesa: só vem num computador que aceita movimento e WebGL, e só quando a prancha abre
-    if (stage3d && !reduced && matchMedia('(hover: hover) and (min-width: 900px)').matches) {
-      import('../fx/chrome.js').then(({ mountChrome }) => {
-        if (!dlg.open || !stage3d.isConnected) return;
-        sign = mountChrome(stage3d);
-        stage3d.classList.add('live');
-      }).catch(() => {}); // sem WebGL fica a imagem parada
-    }
     // a persona (três rigs) só é montada quando a tela de aplicações chega perto: abrir a página fica leve
     const faces = $('[data-faces]', host);
     if (faces) {
@@ -249,14 +238,14 @@ export function initDesign() {
   const open = () => {
     if (dlg.open) return;
     const last = Math.max(0, at);
-    at = -1; // remonta a prancha: as entradas tocam de novo e o 3D, desligado ao fechar, volta
+    at = -1; // remonta a prancha: as entradas tocam de novo
     dlg.showModal();
     show(last);
     lenis?.stop();
     history.replaceState(null, '', '#designs');
     if (!reduced) gsap.fromTo(dlg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out' });
   };
-  dlg.addEventListener('close', () => { sign?.(); sign = null; lenis?.start(); history.replaceState(null, '', location.pathname + location.search); });
+  dlg.addEventListener('close', () => { lenis?.start(); history.replaceState(null, '', location.pathname + location.search); });
 
   // o menu pede a página por evento (sections/menu.js); link direto /#designs também abre
   document.addEventListener('designs:open', open);

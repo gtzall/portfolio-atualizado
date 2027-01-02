@@ -42,8 +42,8 @@ const shopOwn = () => `<h4 class="sc__h">${t('Mesma escala', 'Same scale')}</h4>
   <p class="sc__note">${t('As fotos vêm de celular, cada uma de uma distância. O recorte tira o fundo e põe todos no mesmo chão, do tamanho que têm um ao lado do outro.', 'The photos come from phones, each from its own distance. The cutout drops the background and stands every car on one floor, at the size they really have side by side.')}</p>
   <ul class="mc">${CARS.map(([n, name, mm], i) => `<li style="--i:${i}">${pic(`carro-${n}`)}<i style="width:${((mm / 4888) * 86).toFixed(1)}%"></i><p><b>${name}</b><span>${t((mm / 1000).toFixed(2).replace('.', ','), (mm / 1000).toFixed(2))} m</span></p></li>`).join('')}</ul>`;
 
-/* ---------- Este portfólio: o letreiro GTZ em cromo (fx/chrome.js); a imagem segura o lugar até o 3D chegar ---------- */
-const gtzOpening = `<div class="gz" data-chrome aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/img/gtz-alto.webp"><img src="/img/gtz-largo.webp" alt=""></picture></div>`;
+/* ---------- Este portfólio: o letreiro GTZ, feito à mão ---------- */
+const gtzOpening = `<div class="gz" aria-hidden="true"><img src="/img/gtz.webp" width="1493" height="640" alt=""></div>`;
 
 // a assinatura: nome à mão sobre a gótica, com papéis rasgados presos por fita. As peças andam um pouco com o mouse.
 const signature = () => `<h4 class="sr-only">${t('Assinatura em colagem', 'Collage signature')}</h4>
